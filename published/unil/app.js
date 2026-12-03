@@ -122,7 +122,7 @@ function renderHome() {
         <span class="cc-card-ic">${icon("leaf")}</span>
         <div class="cc-card-text">
           <h3 id="cc-card-h">Votre point bien-être de la semaine</h3>
-          <p>Quatre questions, moins d’une minute. Vos réponses restent sur votre téléphone.</p>
+          <p>Trois questions et une note facultative, moins d’une minute. Vos réponses restent sur votre téléphone.</p>
           <div class="cc-card-actions">
             <button type="button" class="app-btn" data-act="open">Commencer</button>
             <button type="button" class="app-link" data-act="later">Plus tard</button>
@@ -177,7 +177,7 @@ function renderHealth() {
       <p>${pageLink(URGENCES_URL, "Urgences UNIL")}</p>
 
       <h3 class="sec-h">Données du téléphone</h3>
-      <p class="sw-intro">Facultatif. Sans données, vos quatre réponses suffisent.</p>
+      <p class="sw-intro">Facultatif. Sans données, vos trois réponses suffisent.</p>
       ${switchRow("sleep", "Utiliser mes données de sommeil (facultatif)", "Durée du sommeil, lue et traitée uniquement sur le téléphone. Ajoute du contexte, ne change jamais le message.")}
 
       <details class="how">
@@ -186,7 +186,7 @@ function renderHealth() {
           <li>Tout est calculé sur votre téléphone. Rien ne quitte le téléphone.</li>
           <li>Ni CalmCampus ni l’UNIL ne reçoivent vos réponses ou vos données.</li>
           <li>Le sommeil ajoute seulement du contexte et ne change jamais le message. Ce sont vos réponses qui comptent.</li>
-          <li>Si vous refusez l’accès aux données, les quatre réponses suffisent.</li>
+          <li>Si vous refusez l’accès aux données, les trois réponses suffisent.</li>
           <li>CalmCampus n’utilise ni le nombre de pas ni le temps d’écran. Ce ne sont pas des signes de santé mentale.</li>
           <li>Une fois par semaine au plus. Vous pouvez toujours répondre «&#8239;Plus tard&#8239;».</li>
           <li>CalmCampus ne remplace pas un avis médical. C’est un point hebdomadaire pour faire le point sur comment vous allez. Les services existants de l’UNIL sont listés sur cette page, et vous pouvez les ouvrir si vous le souhaitez.</li>
@@ -224,7 +224,7 @@ function renderQuestion(i) {
   const last = i === QUESTIONS.length - 1;
   const answered = q.free ? true : Number.isInteger(val);
   return `<div class="sheet-head">
-      <p class="step" id="sheet-step">Question ${i + 1} sur 4</p>
+      <p class="step" id="sheet-step">${q.free ? "Note facultative" : `Question ${i + 1} sur 3`}</p>
       <button type="button" class="x" data-act="close" aria-label="Fermer, plus tard">${icon("close")}</button>
     </div>
     <div class="progress" data-step="${i + 1}" aria-hidden="true"><span></span></div>
@@ -248,7 +248,7 @@ function renderThanks() {
       <p class="small-txt">Si c’est urgent&#8239;: <a href="tel:144">144</a>, ou <a href="tel:+41216922000">021 692 20 00</a> sur le campus.</p>`,
   }[res];
   const noData = !state.data.sleep
-    ? `<p class="ctx">Sans données du téléphone&#8239;: vos quatre réponses suffisent.</p>`
+    ? `<p class="ctx">Sans données du téléphone&#8239;: vos trois réponses suffisent.</p>`
     : (res !== "calm" ? sleepNote() : "");
   return `<div class="sheet-head">
       <p class="step">Point de la semaine</p>
