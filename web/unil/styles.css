@@ -41,6 +41,7 @@ h2 { font-size: 21px; line-height: 1.25; }
 
 .sim { background: #FFF9EF; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; }
 .hint { color: var(--ink-soft); margin-top: 4px; }
+.notes { color: var(--ink-soft); margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .cases { border: 0; min-width: 0; display: grid; gap: 8px; margin-top: 14px; }
 .case { display: block; position: relative; }
 .case input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -127,7 +128,6 @@ button.app-row:hover { background: #F4F4F6; }
 .svc p { margin-top: 4px; }
 .svc-h { font-size: 16px; }
 .svc-c { overflow-wrap: anywhere; }
-.svc-list.compact { margin: 10px 0 4px; }
 .phone-screen a { color: var(--app-blue); }
 .ext { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-weight: 600; }
 .ext-ic { width: 16px; height: 16px; stroke-width: 2; }
@@ -140,7 +140,6 @@ button.app-row:hover { background: #F4F4F6; }
 .emg + p { margin-top: 8px; }
 
 .sw-intro { font-size: 15px; color: var(--app-muted); }
-.sw-group { font-size: 13px; color: var(--app-muted); margin-top: 14px; }
 .sw-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--app-line); }
 .sw-l { font-size: 15px; }
 .sw-d { font-size: 13px; color: var(--app-muted); }

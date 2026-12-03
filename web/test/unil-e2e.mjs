@@ -44,7 +44,7 @@ async function noOverflow(page, where) {
 const EXPECT = {
   A: { has: "À la semaine prochaine.", not: ["Une semaine difficile", "Ces dernières semaines"] },
   B: { has: "Une semaine difficile, ça arrive.", not: ["Ces dernières semaines", "Accueil Santé"] },
-  C: { has: "Ces dernières semaines semblent plus lourdes", also: ["Accueil Santé", "Consultation psychothérapeutique", "Service d’orientation et carrières"] },
+  C: { has: "Ces dernières semaines semblent plus lourdes", also: ["Voir le guide Santé et bien-être", "144", "021 692 20 00"], not: ["Accueil Santé", "Consultation psychothérapeutique", "attendre que ça aille plus mal"] },
   D: { has: "vos quatre réponses suffisent", not: ["Selon votre téléphone"] },
 };
 
@@ -108,7 +108,7 @@ for (const run of runs) {
       const sw = page.locator('.sw[data-key="sleep"]');
       const want = id === "D" ? "false" : "true";
       if ((await sw.getAttribute("aria-checked")) !== want) fail(where, `sleep switch should be ${want}`);
-      for (const k of ["steps", "screen"]) if ((await page.locator(`.sw[data-key="${k}"]`).getAttribute("aria-checked")) !== "false") fail(where, `${k} should be off`);
+      if (await page.locator('.sw[data-key="steps"], .sw[data-key="screen"]').count()) fail(where, "steps or screen-time switch still shown");
       await sw.focus(); await page.keyboard.press("Space");
       if ((await sw.getAttribute("aria-checked")) === want) fail(where, "switch did not toggle with Space");
       for (const a of await page.locator(".phone-screen a.ext").all()) {

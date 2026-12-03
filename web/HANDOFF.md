@@ -34,15 +34,15 @@ The Quivr files (`config/universities/quivr.json`, its QR and share image, `test
 | UNIL service names, descriptions, phones, e-mails and page links (verified below) | The UNIL Campus home screen (placeholder rows, no real data, rows are not interactive) |
 | The four questions and their wording | Previous weeks for each case (A, B, D: two ordinary weeks; C: two harder weeks) |
 | The message rule (`logic.js`), the same for every case | Sleep data ("Selon votre téléphone, sommeil …"), labelled **Exemple** |
-| Nothing is stored or sent: state lives in memory, gone on reload; CSP `connect-src 'none'`; no analytics | The phone-data switches (they change no real permission) |
+| Nothing is stored or sent: state lives in memory, gone on reload; CSP `connect-src 'none'`; no analytics | The sleep-data switch (it changes no real permission). Steps and screen time were removed (Orlan Moret's feedback, 2026-12): not used, not signs of mental health |
 
-**Rule:** a week counts as "harder" when the mean of the answered scale questions (1–5) is 2.5 or less. Skipped questions don't count, and the free text is never read. Calm week → thank-you only. One harder week → "Une semaine difficile, ça arrive." with a light link to the services. This week and the two before all harder → a calm suggestion with the services listed. **Phone data never changes the result** (as in the rest of CalmCampus); sleep only adds context. Case D (data declined) works on the four answers alone. The threshold and the three-week rule are a proposal for UNIL's psychologists to change. They are not a clinical cut-off.
+**Rule:** a week counts as "harder" when the mean of the answered scale questions (1–5) is 2.5 or less. Skipped questions don't count, and the free text is never read. Calm week → thank-you only. One harder week → "Une semaine difficile, ça arrive." with a light link to the services. This week and the two before all harder → a calm line in the spirit of case B, one link to the Santé et bien-être guide and the small urgent-numbers line (no service cards in the sheet). **Phone data never changes the result** (as in the rest of CalmCampus); sleep only adds context. Case D (data declined) works on the four answers alone. The threshold and the three-week rule are a proposal for UNIL's psychologists to change. They are not a clinical cut-off.
 
 Cases (control "Simuler un étudiant" next to the phone; `?cas=B` opens a case directly; "Voir directement l'écran final" skips the questions):
 
 - **A. Une semaine normale:** thank-you only, no nudge.
 - **B. Une semaine difficile:** "Une semaine difficile, ça arrive." plus a light link to the services, no push to consult.
-- **C. Plusieurs semaines difficiles:** a calm suggestion and the services listed with contact details, plus one small line with emergency numbers.
+- **C. Plusieurs semaines difficiles:** a calm line ("Si vous avez envie d'en parler, quand vous le souhaitez…"), one link to the Santé et bien-être guide, plus one small line with emergency numbers (144, 021 692 20 00).
 - **D. Refuse l'accès aux données:** sleep switch off; "Sans données du téléphone : vos quatre réponses suffisent."
 
 ## UNIL services: verified on unil.ch on 2026-11-18
