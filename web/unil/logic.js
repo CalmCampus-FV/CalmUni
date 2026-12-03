@@ -3,7 +3,7 @@
 // Règle : le message dépend des réponses de l'étudiant·e (humeur maintenant, semaine,
 // sommeil) et des semaines précédentes. Les données de sommeil du téléphone, si
 // l'étudiant·e les autorise, ajoutent seulement du contexte : elles ne changent jamais
-// le message. Sans elles, les quatre réponses suffisent. Le nombre de pas et le temps
+// le message. Sans elles, les trois réponses suffisent. Le nombre de pas et le temps
 // d'écran ne sont pas utilisés.
 
 /** Une semaine est « plus difficile » quand la moyenne des réponses données est de 2,5 ou moins (échelle 1 à 5). */
@@ -67,6 +67,6 @@ export const CASES = {
     previous: [{ low: false }, { low: false }],
     data: { sleep: false },
     sleepContext: null,
-    logic: "Sommeil désactivé, aucune donnée du téléphone : tout fonctionne avec les quatre réponses seules. Le message suit les mêmes règles que pour les autres cas. Les données de sommeil, quand elles sont activées, ne changent jamais le message.",
+    logic: "Sommeil désactivé, aucune donnée du téléphone : tout fonctionne avec les trois réponses seules. Le message suit les mêmes règles que pour les autres cas. Les données de sommeil, quand elles sont activées, ne changent jamais le message.",
   },
 };

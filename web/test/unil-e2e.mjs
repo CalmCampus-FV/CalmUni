@@ -45,7 +45,7 @@ const EXPECT = {
   A: { has: "À la semaine prochaine.", not: ["Une semaine difficile", "Ces dernières semaines"] },
   B: { has: "Une semaine difficile, ça arrive.", not: ["Ces dernières semaines", "Accueil Santé"] },
   C: { has: "Ces dernières semaines semblent plus lourdes", also: ["Voir le guide Santé et bien-être", "144", "021 692 20 00"], not: ["Accueil Santé", "Consultation psychothérapeutique", "attendre que ça aille plus mal"] },
-  D: { has: "vos quatre réponses suffisent", not: ["Selon votre téléphone"] },
+  D: { has: "vos trois réponses suffisent", not: ["Selon votre téléphone"] },
 };
 
 const runs = [
