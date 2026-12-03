@@ -163,7 +163,7 @@ function renderHealth() {
     ${appBar("Santé et bien-être", { back: true })}
     <div class="app-body pad">
       <p class="small-cap">Avec CalmCampus</p>
-      <p>Un point de moins d’une minute par semaine, et un guide vers l’aide de l’UNIL. Le but&#8239;: vous aider à faire le point sur comment vous allez et à trouver du soutien à l’UNIL.</p>
+      <p>Un point de moins d’une minute par semaine, pour faire le point sur comment vous allez. Cette page liste aussi les services existants de l’UNIL, que vous pouvez ouvrir si vous le souhaitez.</p>
       ${state.done
         ? `<p class="done-note">Point de la semaine fait. Le prochain vous sera proposé la semaine prochaine.</p>`
         : `<button type="button" class="app-btn wide" data-act="open">Faire le point de la semaine</button>`}
@@ -178,20 +178,18 @@ function renderHealth() {
 
       <h3 class="sec-h">Données du téléphone</h3>
       <p class="sw-intro">Facultatif. Sans données, vos quatre réponses suffisent.</p>
-      ${switchRow("sleep", "Utiliser mes données de sommeil (facultatif)", "Durée du sommeil, lue et traitée uniquement sur le téléphone.")}
-      <p class="sw-group">Autres données, désactivées par défaut</p>
-      ${switchRow("steps", "Nombre de pas (facultatif)")}
-      ${switchRow("screen", "Temps d’écran (facultatif)")}
+      ${switchRow("sleep", "Utiliser mes données de sommeil (facultatif)", "Durée du sommeil, lue et traitée uniquement sur le téléphone. Ajoute du contexte, ne change jamais le message.")}
 
       <details class="how">
         <summary>Comment ça marche</summary>
         <ul>
           <li>Tout est calculé sur votre téléphone. Rien ne quitte le téléphone.</li>
           <li>Ni CalmCampus ni l’UNIL ne reçoivent vos réponses ou vos données.</li>
-          <li>Le sommeil ajoute du contexte. Ce sont vos réponses qui comptent.</li>
+          <li>Le sommeil ajoute seulement du contexte et ne change jamais le message. Ce sont vos réponses qui comptent.</li>
           <li>Si vous refusez l’accès aux données, les quatre réponses suffisent.</li>
+          <li>CalmCampus n’utilise ni le nombre de pas ni le temps d’écran. Ce ne sont pas des signes de santé mentale.</li>
           <li>Une fois par semaine au plus. Vous pouvez toujours répondre «&#8239;Plus tard&#8239;».</li>
-          <li>CalmCampus ne remplace pas un avis médical. C’est un check-in hebdomadaire qui vous aide à faire le point sur comment vous allez et à trouver du soutien à l’UNIL.</li>
+          <li>CalmCampus ne remplace pas un avis médical. C’est un point hebdomadaire pour faire le point sur comment vous allez. Les services existants de l’UNIL sont listés sur cette page, et vous pouvez les ouvrir si vous le souhaitez.</li>
         </ul>
       </details>
       <p class="cc-disc">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p>
@@ -210,7 +208,7 @@ function renderQuestion(i) {
   let body;
   if (q.free) {
     body = `<label class="q" for="q-note">${q.q}</label>
-      <p class="q-sub" id="q-note-d">Facultatif. Reste sur votre téléphone.</p>
+      <p class="q-sub" id="q-note-d">Facultatif. Pour noter ce que les questions ne disent pas, par exemple un mal de tête ou du mal à vous lever. Reste sur votre téléphone.</p>
       <textarea id="q-note" rows="4" aria-describedby="q-note-d">${esc(val || "")}</textarea>`;
   } else {
     body = `<fieldset class="scale-f">
@@ -245,9 +243,8 @@ function renderThanks() {
       <p>Si vous avez envie d’en parler, l’UNIL propose des services gratuits et confidentiels.</p>
       <p><button type="button" class="app-link inline" data-act="health">Voir les services de l’UNIL</button></p>`,
     support: `<p class="msg">Ces dernières semaines semblent plus lourdes que d’habitude.</p>
-      <p>Vous n’avez pas à attendre que ça aille plus mal pour en parler. Ces services de l’UNIL sont là pour ça, gratuitement et en toute confidentialité&#8239;:</p>
-      <ul class="svc-list compact">${SERVICES.filter((s) => s.id !== "finance").map((s) => serviceCard(s, "h3")).join("")}</ul>
-      <p><button type="button" class="app-link inline" data-act="health">Tout le guide Santé et bien-être</button></p>
+      <p>Si vous avez envie d’en parler, quand vous le souhaitez, l’UNIL propose des services gratuits et confidentiels.</p>
+      <p><button type="button" class="app-link inline" data-act="health">Voir le guide Santé et bien-être</button></p>
       <p class="small-txt">Si c’est urgent&#8239;: <a href="tel:144">144</a>, ou <a href="tel:+41216922000">021 692 20 00</a> sur le campus.</p>`,
   }[res];
   const noData = !state.data.sleep
