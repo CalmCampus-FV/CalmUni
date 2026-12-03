@@ -21,7 +21,34 @@ test("each case leads to what it promises", () => {
   assert.equal(run("C"), "support");
   assert.equal(run("D"), "calm");
   assert.equal(CASES.D.data.sleep, false, "D declines data access");
-  for (const c of Object.values(CASES)) assert.equal(c.data.steps || c.data.screen, false, "steps and screen time stay off by default");
+  for (const c of Object.values(CASES)) assert.deepEqual(Object.keys(c.data), ["sleep"], "sleep is the only phone data");
+});
+
+test("steps and screen time are not used, and the page says so", () => {
+  assert.ok(!/data-key="(steps|screen)"|switchRow\("(steps|screen)"/.test(js), "no steps or screen-time switch");
+  assert.ok(!/Nombre de pas \(facultatif\)/.test(text));
+  assert.match(js, /CalmCampus n’utilise ni le nombre de pas ni le temps d’écran\. Ce ne sont pas des signes de santé mentale\./);
+  assert.match(html, /Le nombre de pas et le temps d’écran ne sont pas utilisés/);
+  assert.match(js, /ne change jamais le message/);
+});
+
+test("case C stays calm: one line, one link to the guide, the urgent numbers", () => {
+  const support = js.match(/support: `([\s\S]*?)`,\n/)[1];
+  assert.ok(!/attendre que ça aille plus mal/.test(text));
+  assert.ok(!/serviceCard|svc-list/.test(support), "no list of service cards in the thanks sheet");
+  assert.equal((support.match(/data-act="health"/g) || []).length, 1, "a single link to the guide");
+  assert.match(support, /Voir le guide Santé et bien-être/);
+  assert.match(support, /tel:144/);
+  assert.match(support, /tel:\+41216922000">021 692 20 00/);
+});
+
+test("reviewer notes and the optional note hint", () => {
+  assert.match(html, /c’est un point de départ\. Les questions et le ton seraient choisis avec les psychologues de l’UNIL\./);
+  assert.match(html, /tout le semestre, y compris les périodes plus chargées comme les examens, avec le même ton/);
+  assert.match(js, /Quelque chose à ajouter/);
+  assert.match(js, /par exemple un mal de tête ou du mal à vous lever/);
+  assert.match(html, /l’UNIL décide de l’intégration et valide chaque texte/);
+  assert.match(js, /const URGENCES_URL = U \+ "urgences\.html"/);
 });
 
 test("phone data never changes the result, skipped questions do not count", () => {
@@ -37,7 +64,8 @@ test("phone data never changes the result, skipped questions do not count", () =
 test("French only, gentle wording, no claims", () => {
   for (const w of [/\b(Next|Back|Skip|Submit|Cancel|Close|Open|Start|Later|Settings|Example|Mockup|Welcome|Privacy)\b/,
     /burn-?out/i, /diagnos(?!tic et ne soigne pas)/i, /d[ée]tect/i, /\bGDPR\b|\bRGPD\b/, /intelligence artificielle|\bIA\b|\bAI\b/,
-    /pilote|partenariat|utilisateurs|r[ée]compense|badge|s[ée]rie de|streak/i, /seconde/i, /urgent·e|alarm|danger|risque/i]) {
+    /pilote|partenariat|utilisateurs|r[ée]compense|badge|s[ée]rie de|streak/i, /seconde/i, /urgent·e|alarm|danger|risque/i,
+    /trouver (du |de l’|de l')?(soutien|aide)|guide vers l’aide/i, /signes? précoces?|early signs|stop(per)? (le )?burn/i, /\u2014/]) {
     assert.ok(!w.test(text), `forbidden wording ${w}`);
   }
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text), "no emoji");
