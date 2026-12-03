@@ -42,6 +42,15 @@ test("case C stays calm: one line, one link to the guide, the urgent numbers", (
   assert.match(support, /tel:\+41216922000">021 692 20 00/);
 });
 
+test("three 1 to 5 questions plus an optional note, never \"four\"", () => {
+  assert.ok(!/quatre|sur 4\b/i.test(text), "no 'quatre questions', 'Question n sur 4' or 'quatre réponses'");
+  assert.match(js, /Trois questions et une note facultative, moins d’une minute\./);
+  assert.match(js, /Question \$\{i \+ 1\} sur 3/);
+  assert.match(js, /"Note facultative"/);
+  assert.match(js, /vos trois réponses suffisent/);
+  assert.match(html, /Trois questions de 1 à 5 et une note facultative/);
+});
+
 test("reviewer notes and the optional note hint", () => {
   assert.match(html, /c’est un point de départ\. Les questions et le ton seraient choisis avec les psychologues de l’UNIL\./);
   assert.match(html, /tout le semestre, y compris les périodes plus chargées comme les examens, avec le même ton/);
