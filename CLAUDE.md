@@ -26,6 +26,7 @@ Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en
 ## Own Pages site at uni.calmcampus.app
 
 - `.github/workflows/pages.yml` publishes `published/` as this repo's own GitHub Pages site on every push to `main`, at **https://uni.calmcampus.app/<demo>/** (custom domain, HTTPS enforced; `calmcampus-fv.github.io/CalmUni/` redirects there). `published/index.html` is the landing page for the root; `published/CNAME` holds the domain.
+- Moving to Vercel (prepared, not switched yet): `vercel.json` makes Vercel serve the same `published/` folder, with `python3 scripts/check-published.py` as the build command (a failing check blocks the deploy), `trailingSlash: true`, `cleanUrls: false`, and an `X-Robots-Tag: noindex, nofollow` header on `/` and every demo path. Keep `pages.yml` and `published/CNAME` until the domain points at Vercel. When a page gets or loses a noindex tag, update the header rules in `vercel.json` to match.
 - The links already sent (`cc.braunf.com/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) keep being served by CalmWeb from its copies in `docs/<demo>/` (and keep working after the main site moves to calmcampus.app, through a path-preserving redirect). Keep syncing CalmWeb after every demo change.
 
 ## Commands
