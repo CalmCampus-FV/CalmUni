@@ -74,20 +74,18 @@ Checklist before sending to a university: every `todo` is resolved or accepted, 
 
 ## Deploying to uni.calmcampus.app
 
-The files that go live are kept in `published/<id>/` at the root of this repo. This repo's own Pages site serves them at `https://uni.calmcampus.app/<id>/` (the address in `publicUrl` and the QR codes), and the website in the [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb) repo keeps a copy in its `docs/<id>/`, so the links already sent on cc.braunf.com keep working. From the university's branch, copy only its folder, never all of `dist/` (that would mix every university into one folder):
+The files that go live are kept in `published/<id>/` at the root of this repo. Vercel serves them at `https://uni.calmcampus.app/<id>/` (the address in `publicUrl` and the QR codes), configured by `vercel.json` at the root of this repo. The links already sent on cc.braunf.com redirect to the same address there, so nothing is copied to another repo. From the university's branch, copy only its folder, never all of `dist/` (that would mix every university into one folder):
 
 ```bash
 cd web && npm run build                       # on the university's branch
 # then, on a branch made from main:
 rm -rf published/<id> && cp -R web/dist/<id> published/<id>
 python3 scripts/check-published.py            # open a PR, CI green, squash-merge
-# then in a CalmWeb checkout:
-bash scripts/sync-demos.sh                    # copies published/<demo>/ from CalmUni main into docs/<demo>/
 ```
 
 The general preview (the `default` config, linked from the site's home page) is published the same way, from `main` only, into `published/demo/` (copy `web/dist/` without the university folders).
 
-Pages publishes within a minute or two; then `E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e` (or `/demo/` with `E2E_UNI=default`) checks the live copy. Every preview is `noindex`: search engines index the site's home page, which links to the demo. Installed apps update themselves: the service worker fetches the new files past the browser cache, and the page reloads once the new version is ready (never during a check-in). The build version is shown at the bottom of About, so a tester can tell which build a phone runs.
+Vercel deploys `main` within a minute or two; then `E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e` (or `/demo/` with `E2E_UNI=default`) checks the live copy. Every preview is `noindex`: search engines index the site's home page, which links to the demo. Installed apps update themselves: the service worker fetches the new files past the browser cache, and the page reloads once the new version is ready (never during a check-in). The build version is shown at the bottom of About, so a tester can tell which build a phone runs.
 
 ## Accessibility
 
@@ -109,7 +107,7 @@ Pages publishes within a minute or two; then `E2E_URL=https://uni.calmcampus.app
 
 - Any static host works: Cloudflare Pages, Netlify, GitHub Pages, or a folder in an existing site repo.
 - Serve over HTTPS (required for install and offline).
-- `dist/_headers` sets no-cache on the service worker and a few safe headers on hosts that read the Netlify/Cloudflare format. GitHub Pages ignores it, which is why the service worker bypasses the HTTP cache itself.
+- `dist/_headers` sets no-cache on the service worker and a few safe headers on hosts that read the Netlify/Cloudflare format. GitHub Pages and Vercel ignore it (on uni.calmcampus.app the headers come from `vercel.json`), which is why the service worker bypasses the HTTP cache itself.
 
 ## Known limitations
 
