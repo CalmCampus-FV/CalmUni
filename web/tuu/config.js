@@ -51,7 +51,7 @@ export const support = [
 // ---------- Alle tekst op het scherm ----------
 export const copy = {
   banner: "Concept voor een gesprek met de TUU. Voorbeeld, geen echte app. De TUU heeft niets afgesproken of goedgekeurd.",
-  disclaimer: "Wij zijn geen medische professionals. CalmCampus stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan een arts of de studentbegeleiding te spreken.",
+  disclaimer: "Wij zijn studenten en geen medische professionals. CalmCampus stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan een arts of de studentbegeleiding te spreken.",
   example: "Voorbeeld",
   back: "Terug",
 

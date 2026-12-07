@@ -15,7 +15,7 @@ const read = (f, d = dir) => readFileSync(path.join(d, f), "utf8");
 const { questions, phoneData, support, copy } = config;
 
 const BANNER = "Concept voor een gesprek met de TUU. Voorbeeld, geen echte app. De TUU heeft niets afgesproken of goedgekeurd.";
-const DISCLAIMER = "Wij zijn geen medische professionals. CalmCampus stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan een arts of de studentbegeleiding te spreken.";
+const DISCLAIMER = "Wij zijn studenten en geen medische professionals. CalmCampus stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan een arts of de studentbegeleiding te spreken.";
 const KEYS = { yesno: ["yes", "no"], scale5: ["low", "mid", "high"] };
 
 // Every screen, and every question of the check-in.
