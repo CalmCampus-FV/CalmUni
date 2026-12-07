@@ -1,0 +1,97 @@
+/* TUU-concept. Kleuren en onderdelen komen uit de UNIL-demo (web/unil/styles.css). */
+:root {
+  --cream: #F5EAD8; --sand: #EBDDC5; --ink: #201E1D; --ink-soft: #4A4540; --terracotta-deep: #8E4818; --line: rgba(32, 30, 29, .16);
+  --app-ink: #1C1C1E; --app-muted: #5B5E66; --app-blue: #006AAE; --app-blue-dark: #00507F; --app-card: #EFEFF2; --app-line: #DCDCE0; --ok: #2F6B3A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--cream); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--terracotta-deep); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 8px; }
+
+/* ---------- Pagina: op een telefoon staat de app bovenaan en vult die het scherm ---------- */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); }
+#stage { order: -1; }
+#intro, #nav, #footer { padding: 24px 18px 0; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--terracotta-deep); }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.12; margin: 6px 0 10px; }
+h2 { font-size: 21px; line-height: 1.25; }
+.lead { font-size: 19px; color: var(--ink-soft); }
+.hint { color: var(--ink-soft); margin-top: 10px; }
+#nav ol { list-style: none; display: grid; gap: 8px; margin: 12px 0 14px; }
+#nav li a { display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-decoration: none; }
+#nav li a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-ghost { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; font-weight: 600; }
+#footer { color: var(--ink-soft); padding-bottom: 32px; }
+
+/* ---------- App ---------- */
+#app { background: #fff; color: var(--app-ink); font-size: 16px; line-height: 1.45; min-height: 100vh; min-height: 100svh; }
+.banner { background: var(--ink); color: #fff; font-size: 13px; line-height: 1.35; padding: 10px 16px; text-align: center; position: sticky; top: 0; z-index: 2; }
+.appbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; padding: 0 14px; }
+.appbar-title { font-size: 19px; color: var(--app-blue); text-align: center; }
+.appbar-btn { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+#app a { color: var(--app-blue); }
+#app :focus-visible { outline-color: var(--app-ink); }
+.app-body { padding: 4px 18px 28px; }
+.app-body > p + p { margin-top: 10px; }
+.app-body h3 { font-size: 17px; line-height: 1.3; margin: 20px 0 6px; }
+.line, .lead-line { font-size: 19px; line-height: 1.4; }
+.lead-line { font-weight: 600; }
+.box { background: var(--app-card); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+.box + p { margin-top: 14px; }
+.small-txt { font-size: 14px; color: var(--app-muted); margin-top: 6px; }
+.plain { padding-left: 20px; display: grid; gap: 6px; }
+.cc-disc { font-size: 14px; color: var(--app-ink); margin-top: 18px; border-top: 1px solid var(--app-line); padding-top: 14px; }
+.app-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; border: 0; border-radius: 10px; background: var(--app-blue); color: #fff; font-weight: 600; text-decoration: none; }
+#app a.app-btn { color: #fff; }
+.app-btn:hover { background: var(--app-blue-dark); }
+.app-btn.wide { width: 100%; margin-top: 20px; }
+.app-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--app-blue); font-weight: 600; text-decoration: none; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--app-card); color: var(--app-ink); border-radius: 4px; padding: 1px 6px; vertical-align: 1px; }
+
+.step { font-size: 14px; color: var(--app-muted); font-weight: 600; }
+.progress { display: flex; gap: 4px; margin: 8px 0 20px; }
+.progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--app-line); }
+.progress i.on { background: var(--app-blue); }
+fieldset { border: 0; min-width: 0; }
+.q { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 18px; }
+.opts { display: grid; gap: 8px; }
+.two { grid-template-columns: 1fr 1fr; }
+.five { grid-template-columns: repeat(5, 1fr); }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.opt input + span { display: grid; place-items: center; height: 56px; border-radius: 12px; border: 2px solid #8A8D94; font-size: 19px; font-weight: 600; }
+.opt input:checked + span { background: var(--app-blue); border-color: var(--app-blue); color: #fff; }
+.opt input:focus-visible + span { outline: 3px solid var(--app-ink); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--app-muted); margin-top: 8px; }
+.actions { display: grid; grid-template-columns: 1fr auto auto; justify-items: start; align-items: center; gap: 14px; margin-top: 24px; min-height: 48px; }
+
+.sw-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--app-line); }
+.sw-l { font-weight: 600; }
+.sw-d { font-size: 14px; color: var(--app-muted); }
+.sw { flex: none; width: 52px; height: 32px; border-radius: 16px; border: 0; background: #767680; position: relative; }
+.sw::after { content: ""; position: absolute; inset: -8px; }
+.sw span { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+.sw[aria-checked="true"] { background: var(--ok); }
+.sw[aria-checked="true"] span { transform: translateX(20px); }
+.svc-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+.svc { border: 1px solid var(--app-line); border-radius: 12px; padding: 12px 14px; }
+.svc h3 { margin: 0 0 2px; }
+
+/* ---------- Vanaf tablet: de app in een telefoon, uitleg ernaast ---------- */
+@media (min-width: 800px) {
+  .page { max-width: 1060px; margin: 0 auto; padding: 32px 24px 0; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; column-gap: 48px; }
+  #stage { order: 0; grid-column: 2; grid-row: 1 / span 2; }
+  #intro, #nav { grid-column: 1; padding: 0; }
+  #nav { margin-top: 28px; max-width: 420px; }
+  #footer { max-width: 1060px; margin: 0 auto; padding: 24px; }
+  .phone { background: #1D1D1F; border-radius: 46px; padding: 10px; box-shadow: 0 20px 50px rgba(32, 30, 29, .22); }
+  #app { border-radius: 37px; overflow: hidden; height: clamp(560px, 84vh, 760px); min-height: 0; display: flex; flex-direction: column; }
+  .banner { position: static; flex: none; padding: 16px 26px 10px; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; }
+}
