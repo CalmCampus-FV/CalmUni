@@ -1,11 +1,11 @@
 # CalmUni
 
-CalmUni is the source of truth for the CalmCampus university demos and prototypes: the reviewer preview web app (PWA) in `web/`, one config per university, and the published copies of every demo that is live on cc.braunf.com. Company demos live in [CalmCampus-FV/CalmBiz](https://github.com/CalmCampus-FV/CalmBiz), the website in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+CalmUni is the source of truth for the CalmCampus university demos and prototypes: the reviewer preview web app (PWA) in `web/`, one config per university, and the published copies of every demo that is live on uni.calmcampus.app. Company demos live in [CalmCampus-FV/CalmBiz](https://github.com/CalmCampus-FV/CalmBiz), the website in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
 ## Layout
 
 - `web/` - the reviewer preview PWA (vanilla JS, no runtime deps). One JSON config per university in `web/config/universities/`. History comes from `web/` in the CalmCampus repo. See `web/README.md`.
-- `published/<demo>/` - the exact files that are live at `https://cc.braunf.com/<demo>/` (`quivr`, `demo`, `epfl`, `unil`). CalmWeb serves them from its `docs/<demo>/`, copied from here by `scripts/sync-demos.sh` in CalmWeb.
+- `published/<demo>/` - the exact files that are live at `https://uni.calmcampus.app/<demo>/` (`quivr`, `demo`, `epfl`, `unil`), served by Vercel (`vercel.json`).
 - `scripts/check-published.py` - checks that the published copies are complete and load nothing from other hosts.
 
 ## Branches
@@ -15,18 +15,17 @@ CalmUni is the source of truth for the CalmCampus university demos and prototype
 
 ## Publishing a demo (links already sent must keep working)
 
-cc.braunf.com is the GitHub Pages site of CalmWeb (custom domain, behind Cloudflare). Pages from this repo would not appear under that domain, so CalmWeb keeps the served copy and this repo is the source:
+Vercel serves `published/` from `main` at uni.calmcampus.app. This repo is the only copy of the demos: nothing is synced to another repo.
 
 1. On the university branch: `cd web && npm run check && npm test && npm run build`.
-2. On a branch from `main`: copy only that demo's build into `published/<id>/` (for example `rm -rf published/<id> && cp -R web/dist/<id> published/<id>`; the general preview goes from `web/dist/` on `main` into `published/demo/`, without the university folders). Open a PR, CI green, squash-merge.
-3. In CalmWeb: `bash scripts/sync-demos.sh`, open a PR, CI green (its demo sync check compares `docs/<demo>/` with `published/<demo>/` here), squash-merge. Pages publishes within a few minutes.
+2. On a branch from `main`: copy only that demo's build into `published/<id>/` (for example `rm -rf published/<id> && cp -R web/dist/<id> published/<id>`; the general preview goes from `web/dist/` on `main` into `published/demo/`, without the university folders). Open a PR, CI green, squash-merge. Vercel deploys `main` within a minute or two.
 
-Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) have been sent to universities.
+Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) have been sent to universities, on uni.calmcampus.app and on cc.braunf.com.
 
 ## Hosting: Vercel at uni.calmcampus.app
 
 - This repo is hosted on **Vercel**, configured by `vercel.json`: Vercel runs `python3 scripts/check-published.py` as the build command (a failing check blocks the deploy) and serves `published/` at **https://uni.calmcampus.app/<demo>/** on every push to `main`. `trailingSlash: true`, `cleanUrls: false`, and an `X-Robots-Tag: noindex, nofollow` header on `/` and every demo path. `published/index.html` is the landing page for the root. When a page gets or loses a noindex tag, update the header rules in `vercel.json` to match. GitHub Pages is no longer used.
-- The links already sent (`cc.braunf.com/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) keep being served by CalmWeb from its copies in `docs/<demo>/` (and keep working after the main site moves to calmcampus.app, through a path-preserving redirect). Keep syncing CalmWeb after every demo change.
+- The links already sent on cc.braunf.com (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) redirect, keeping the path and query, to calmcampus.app and from there to the same address on uni.calmcampus.app (the redirect rules are in CalmWeb's `vercel.json`). CalmWeb keeps no copy of the demos, so there is nothing to sync there.
 
 ## Commands
 
