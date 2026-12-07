@@ -187,7 +187,7 @@ function renderHealth() {
           <li>Ni CalmCampus ni l’UNIL ne reçoivent vos réponses ou vos données.</li>
           <li>Le sommeil ajoute seulement du contexte et ne change jamais le message. Ce sont vos réponses qui comptent.</li>
           <li>Si vous refusez l’accès aux données, les trois réponses suffisent.</li>
-          <li>CalmCampus n’utilise ni le nombre de pas ni le temps d’écran. Ce ne sont pas des signes de santé mentale.</li>
+          <li>Cette démo n’utilise que le sommeil. L’app iPhone est conçue pour lire aussi le temps d’écran, les pas et la localisation, uniquement sur le téléphone, mais ce n’est pas encore dans la version actuelle de l’app.</li>
           <li>Une fois par semaine au plus. Vous pouvez toujours répondre «&#8239;Plus tard&#8239;».</li>
           <li>CalmCampus ne remplace pas un avis médical. C’est un point hebdomadaire pour faire le point sur comment vous allez. Les services existants de l’UNIL sont listés sur cette page, et vous pouvez les ouvrir si vous le souhaitez.</li>
         </ul>
