@@ -581,7 +581,7 @@ function pageLinks(ids) {
   return `<div class="link-list">${list.map((pg) => `<a class="link-row" href="#/${esc(pg.id)}"><span>${esc(Lt(pg.linkLabel ?? pg.title))}</span>${icon("arrow-right", 18)}</a>`).join("")}</div>`;
 }
 
-/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes. */
+/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes, link buttons. */
 function block(b) {
   if (b.h) return `<h2>${esc(Lt(b.h))}</h2>`;
   if (b.p) return `<p>${esc(Lt(b.p))}</p>`;
@@ -590,6 +590,7 @@ function block(b) {
   if (b.items) return `<ol class="timeline">${b.items.map((it) => `<li><strong>${esc(Lt(it.h))}</strong><span>${esc(Lt(it.p))}</span></li>`).join("")}</ol>`;
   if (b.box) return `<div class="card stack box">${b.box.map(block).join("")}</div>`;
   if (b.links) return pageLinks(b.links);
+  if (b.button) return `<a class="btn sage" href="${esc(b.button.href)}" target="_blank" rel="noopener">${esc(Lt(b.button.label))}</a>`;
   if (b.concept) return conceptMock(b.concept);
   if (b.frame) return frameMock(b.frame);
   if (b.table) {

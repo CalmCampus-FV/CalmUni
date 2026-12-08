@@ -57,7 +57,7 @@ test("reviewer notes and the optional note hint", () => {
   assert.match(html, /tout le semestre, y compris les périodes plus chargées comme les examens, avec le même ton/);
   assert.match(js, /Quelque chose à ajouter/);
   assert.match(js, /par exemple un mal de tête ou du mal à vous lever/);
-  assert.match(html, /l’UNIL décide de l’intégration et valide chaque texte/);
+  assert.match(html, /Nous construirions le module, l’UNIL déciderait de l’intégration et validerait chaque texte\./);
   assert.match(js, /const URGENCES_URL = U \+ "urgences\.html"/);
 });
 
@@ -82,7 +82,8 @@ test("French only, gentle wording, no claims", () => {
   assert.ok(!/!\s*</.test(html) && !/[a-zé]\s?!\s/i.test(html), "no exclamation marks in the page");
   assert.match(html, /moins d’une minute|<html lang="fr-CH">/);
   assert.match(js, /moins d’une minute/);
-  assert.match(html, /Ce n’est pas l’app officielle\./);
+  assert.ok(!html.includes("×"), "no co-branding with UNIL");
+  assert.match(html, /Ce n’est pas l’app officielle et CalmCampus n’est pas affilié à l’UNIL\./);
   assert.match(html, /<meta name="robots" content="noindex/);
   assert.match(html, /nLPD/);
 });
@@ -90,9 +91,11 @@ test("French only, gentle wording, no claims", () => {
 test("the disclaimer, contact and footer are there", () => {
   const disc = "CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.";
   assert.ok(html.includes(disc) && js.includes(disc));
-  assert.match(html, /mailto:florian@calm\.braunf\.com/);
+  assert.match(html, /mailto:helene@calmcampus\.app/);
   assert.match(html, /Florian Braùn/);
-  assert.ok(!/calendly|cal\.com|réserver|prendre rendez-vous avec nous/i.test(html), "no booking link");
+  const booking = '<a class="btn-ghost" href="https://calendar.app.google/NNy3jPpwusD2g5699" target="_blank" rel="noopener">Réserver un appel de 20 minutes</a>';
+  assert.equal(html.split(booking).length, 2, "exactly one booking link, in a new tab");
+  assert.ok(!/calendly|cal\.com|calendar\.app|réserver|prendre rendez-vous avec nous/i.test(html.replace(booking, "")), "no other booking link");
 });
 
 test("services link to unil.ch pages, in a new tab, with their language", () => {
@@ -100,6 +103,6 @@ test("services link to unil.ch pages, in a new tab, with their language", () => 
   assert.equal(urls.length, 5);
   assert.match(js, /const U = "https:\/\/www\.unil\.ch\/unil\/fr\/home\/"/);
   assert.match(js, /target="_blank" rel="noopener noreferrer" hreflang="fr"/);
-  assert.ok(!/https?:\/\/(?!www\.unil\.ch|uni\.calmcampus\.app)[a-z]/.test(text), "no other site is linked or loaded");
+  assert.ok(!/https?:\/\/(?!www\.unil\.ch|uni\.calmcampus\.app|calendar\.app\.google\/NNy3jPpwusD2g5699")[a-z]/.test(text), "no other site is linked or loaded, except the booking link");
   assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sendBeacon/.test(js), "no network, no storage");
 });

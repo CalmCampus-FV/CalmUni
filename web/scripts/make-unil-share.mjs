@@ -16,10 +16,10 @@ h1{font-size:64px;line-height:1.08;margin:18px 0 22px;letter-spacing:-.01em}p{fo
 .ti{color:#006AAE;font-weight:700;text-align:center;font-size:18px;margin-bottom:16px}.ti span{font-variant:small-caps}
 .c{background:#EFEFF2;border-radius:12px;padding:12px;font-size:14px;font-weight:600;line-height:1.3}.c small{display:block;font-weight:400;color:#5B5E66;margin-top:4px}
 .r{height:12px;background:#E6E6EA;border-radius:6px;margin:20px 6px 0}.r:nth-child(odd){width:70%}
-</style><div class="w"><div class="t"><div class="e">CalmCampus × UNIL</div>
+</style><div class="w"><div class="t"><div class="e">Démo non officielle</div>
 <h1>Un point bien-être discret, dans UNIL Campus</h1>
-<p>Une démo faite pour l’UNIL. Les données ne quittent jamais le téléphone.</p>
-<div class="m">Maquette, ce n’est pas l’app officielle</div></div>
+<p>Une démo faite par des étudiant·es. Les données ne quittent jamais le téléphone.</p>
+<div class="m">Maquette, sans affiliation avec l’UNIL</div></div>
 <div class="ph"><div class="sc"><div class="ti">UNIL <span>Campus</span></div>
 <div class="c">Votre point bien-être de la semaine<small>Moins d’une minute</small></div>
 <div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div></div></div></div>`;

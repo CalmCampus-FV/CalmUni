@@ -12,9 +12,9 @@
   },
   "logo": {
     "text": {
-      "nl": "voor Quivr-studenten",
-      "en": "for Quivr students",
-      "fr": "pour les étudiant·es de Quivr"
+      "nl": "onofficieel",
+      "en": "unofficial",
+      "fr": "non officiel"
     },
     "image": null,
     "todo": "Text placeholder on purpose. A Quivr logo needs Quivr's permission."
@@ -36,7 +36,7 @@
   "publicUrl": "https://uni.calmcampus.app/quivr/",
   "qr": "config/qr/quivr.svg",
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": {
       "nl": "Feedback op de CalmCampus-preview (Quivr)",
       "en": "Feedback on the CalmCampus preview (Quivr)",
@@ -44,9 +44,9 @@
     }
   },
   "welcomeNote": {
-    "nl": "Dit is een preview die we maakten zodat Quivr ze kan beoordelen. Het is geen functie van Quivr, en Quivr heeft met niets ingestemd.",
-    "en": "This is a preview made for Quivr to review. It is not a Quivr feature, and Quivr has not agreed to anything.",
-    "fr": "Ceci est un aperçu fait pour que Quivr l'examine. Ce n'est pas une fonction de Quivr, et Quivr n'a rien accepté."
+    "nl": "Dit is een onofficiële demo, gemaakt door studenten. Het is geen functie van Quivr, CalmCampus is niet verbonden aan Quivr, en Quivr heeft met niets ingestemd.",
+    "en": "This is an unofficial demo made by students. It is not a Quivr feature, CalmCampus is not affiliated with Quivr, and Quivr has not agreed to anything.",
+    "fr": "Ceci est une démo non officielle, faite par des étudiant·es. Ce n'est pas une fonction de Quivr, CalmCampus n'est pas affilié à Quivr, et Quivr n'a rien accepté."
   },
   "welcomeLinks": [
     "quivr-view"
@@ -164,9 +164,9 @@
         "fr": "Vois la phase 1 et la phase 2"
       },
       "p": {
-        "nl": "Nu zonder ontwikkelwerk, later in Quivr zelf: een concept om door te tikken.",
-        "en": "Now with no development, later inside Quivr: a concept you can tap through.",
-        "fr": "Maintenant sans développement, plus tard dans Quivr : un concept à parcourir."
+        "nl": "Eerst zonder ontwikkelwerk, later in Quivr zelf: een concept om door te tikken.",
+        "en": "First with no development, later inside Quivr: a concept you can tap through.",
+        "fr": "D'abord sans développement, plus tard dans Quivr : un concept à parcourir."
       }
     },
     {
@@ -1090,9 +1090,9 @@
         },
         {
           "p": {
-            "nl": "Geen download voor studenten en geen ontwikkelwerk voor Quivr: Quivr voegt één kaart of link toe in de app, en CalmCampus opent in de eigen browser van de Quivr-app.",
-            "en": "No download for students and no development for Quivr: Quivr adds one card or link in its app, and CalmCampus opens inside the Quivr app's own browser.",
-            "fr": "Aucun téléchargement pour les étudiant·es et aucun développement pour Quivr : Quivr ajoute une carte ou un lien dans son app, et CalmCampus s'ouvre dans le navigateur intégré de l'app Quivr."
+            "nl": "Geen download voor studenten en geen ontwikkelwerk voor Quivr: Quivr zou één kaart of link toevoegen in de app, en CalmCampus zou openen in de eigen browser van de Quivr-app.",
+            "en": "No download for students and no development for Quivr: Quivr would add one card or link in its app, and CalmCampus would open inside the Quivr app's own browser.",
+            "fr": "Aucun téléchargement pour les étudiant·es et aucun développement pour Quivr : Quivr ajouterait une carte ou un lien dans son app, et CalmCampus s'ouvrirait dans le navigateur intégré de l'app Quivr."
           }
         },
         {
@@ -1159,16 +1159,16 @@
         },
         {
           "h": {
-            "nl": "3. Een test van drie weken, met vooraf afgesproken doelen",
-            "en": "3. A three-week test, with targets agreed in advance",
-            "fr": "3. Un test de trois semaines, avec des objectifs convenus à l'avance"
+            "nl": "3. Een test van drie weken, met doelen om vooraf af te spreken",
+            "en": "3. A three-week test, with targets to agree in advance",
+            "fr": "3. Un test de trois semaines, avec des objectifs à convenir à l'avance"
           }
         },
         {
           "p": {
-            "nl": "Week 0: Quivr keurt de tekst van de kaart goed. Week 1 tot 3: de kaart staat online, met één herinnering. Daarna beslissen we samen: behouden, aanpassen of stoppen.",
-            "en": "Week 0: Quivr approves the card text. Weeks 1 to 3: the card is live, with one reminder. Then we decide together: keep, adjust or stop.",
-            "fr": "Semaine 0 : Quivr valide le texte de la carte. Semaines 1 à 3 : la carte est en ligne, avec un rappel. Ensuite, on décide ensemble : garder, ajuster ou arrêter."
+            "nl": "Week 0: Quivr zou de tekst van de kaart goedkeuren. Week 1 tot 3: de kaart zou online staan, met één herinnering. Daarna zou Quivr beslissen: behouden, aanpassen of stoppen.",
+            "en": "Week 0: Quivr would approve the card text. Weeks 1 to 3: the card would be live, with one reminder. Then Quivr would decide: keep, adjust or stop.",
+            "fr": "Semaine 0 : Quivr validerait le texte de la carte. Semaines 1 à 3 : la carte serait en ligne, avec un rappel. Ensuite, Quivr déciderait : garder, ajuster ou arrêter."
           }
         },
         {
@@ -1303,9 +1303,19 @@
             },
             {
               "p": {
-                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn (florian@calm.braunf.com) of Hélène David (helene@calm.braunf.com).",
-                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn (florian@calm.braunf.com) or Hélène David (helene@calm.braunf.com).",
-                "fr": "Si cela vaut la peine d'être testé, planifie un appel de 20 minutes avec Florian Braùn (florian@calm.braunf.com) ou Hélène David (helene@calm.braunf.com)."
+                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn of Hélène David.",
+                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn or Hélène David.",
+                "fr": "Si cela vaut la peine d'être testé, planifie un appel de 20 minutes avec Florian Braùn ou Hélène David."
+              }
+            },
+            {
+              "button": {
+                "href": "https://calendar.app.google/NNy3jPpwusD2g5699",
+                "label": {
+                  "nl": "Plan een gesprek van 20 minuten",
+                  "en": "Book a 20-minute call",
+                  "fr": "Réserver un appel de 20 minutes"
+                }
               }
             }
           ]
@@ -1332,27 +1342,27 @@
       "blocks": [
         {
           "h": {
-            "nl": "Fase 1. Nu: geen ontwikkelwerk voor Quivr",
-            "en": "Phase 1. Now: zero development for Quivr",
-            "fr": "Phase 1. Maintenant : aucun développement pour Quivr"
+            "nl": "Fase 1. Eerst: geen ontwikkelwerk voor Quivr",
+            "en": "Phase 1. First: zero development for Quivr",
+            "fr": "Phase 1. D'abord : aucun développement pour Quivr"
           }
         },
         {
           "list": {
             "nl": [
-              "De kaart of link in Quivr opent CalmCampus in de eigen browser van de Quivr-app.",
+              "De kaart of link in Quivr zou CalmCampus openen in de eigen browser van de Quivr-app.",
               "Als Quivr dat wil: één wekelijkse pushmelding of banner, met de middelen die Quivr al heeft.",
               "De test van drie weken.",
               "De antwoorden blijven op de telefoon. Geen download voor studenten."
             ],
             "en": [
-              "The card or link in Quivr opens CalmCampus inside the Quivr app's own browser.",
+              "The card or link in Quivr would open CalmCampus inside the Quivr app's own browser.",
               "Optional: one weekly push or banner that Quivr sends with the tools it already has.",
               "The three-week test.",
               "Answers stay on the phone. No download for students."
             ],
             "fr": [
-              "La carte ou le lien dans Quivr ouvre CalmCampus dans le navigateur intégré de l'app Quivr.",
+              "La carte ou le lien dans Quivr ouvrirait CalmCampus dans le navigateur intégré de l'app Quivr.",
               "En option : une notification ou une bannière par semaine, que Quivr envoie avec les outils qu'il a déjà.",
               "Le test de trois semaines.",
               "Les réponses restent sur le téléphone. Aucun téléchargement pour les étudiant·es."
@@ -1555,9 +1565,9 @@
         },
         {
           "h": {
-            "nl": "Wie doet wat in fase 2",
-            "en": "Who does what in Phase 2",
-            "fr": "Qui fait quoi en phase 2"
+            "nl": "Wie zou wat doen in fase 2",
+            "en": "Who would do what in Phase 2",
+            "fr": "Qui ferait quoi en phase 2"
           }
         },
         {
@@ -1646,9 +1656,9 @@
       "blocks": [
         {
           "note": {
-            "nl": "Geen download voor studenten en geen ontwikkelwerk voor Quivr: Quivr voegt één kaart of link toe in de app, en CalmCampus opent in de eigen browser van de Quivr-app.",
-            "en": "No download for students and no development for Quivr: Quivr adds one card or link in its app, and CalmCampus opens inside the Quivr app's own browser.",
-            "fr": "Aucun téléchargement pour les étudiant·es et aucun développement pour Quivr : Quivr ajoute une carte ou un lien dans son app, et CalmCampus s'ouvre dans le navigateur intégré de l'app Quivr."
+            "nl": "Geen download voor studenten en geen ontwikkelwerk voor Quivr: Quivr zou één kaart of link toevoegen in de app, en CalmCampus zou openen in de eigen browser van de Quivr-app.",
+            "en": "No download for students and no development for Quivr: Quivr would add one card or link in its app, and CalmCampus would open inside the Quivr app's own browser.",
+            "fr": "Aucun téléchargement pour les étudiant·es et aucun développement pour Quivr : Quivr ajouterait une carte ou un lien dans son app, et CalmCampus s'ouvrirait dans le navigateur intégré de l'app Quivr."
           }
         },
         {
@@ -1697,19 +1707,14 @@
         "fr": "Pour Quivr"
       },
       "title": {
-        "nl": "Hoe we lage betrokkenheid zoals vorig jaar vermijden",
-        "en": "How we avoid last year's low engagement",
-        "fr": "Comment éviter la faible participation de l'an dernier"
+        "nl": "Hoe we lage betrokkenheid vermijden",
+        "en": "How we avoid low engagement",
+        "fr": "Comment éviter une faible participation"
       },
       "linkLabel": {
         "nl": "Hoe we lage betrokkenheid vermijden",
         "en": "How we avoid low engagement",
         "fr": "Comment éviter une faible participation"
-      },
-      "lead": {
-        "nl": "Quivr vertelde ons dat een gelijkaardige campagne minder betrokkenheid kreeg dan gehoopt. We kennen de details niet, dus we beschrijven ze hier niet. Dit zijn de keuzes die we daarom maakten.",
-        "en": "Quivr told us that a similar campaign got lower engagement than hoped. We don't know its details, so we don't describe it here. These are the choices we made with that in mind.",
-        "fr": "Quivr nous a dit qu'une campagne similaire a eu moins de participation qu'espéré. Nous n'en connaissons pas les détails, donc nous ne la décrivons pas ici. Voici les choix que nous avons faits en conséquence."
       },
       "blocks": [
         {
@@ -1769,9 +1774,9 @@
         "fr": "Test de trois semaines"
       },
       "lead": {
-        "nl": "Een korte, afgebakende test, met vooraf afgesproken doelen en een eenvoudige beslissing op het einde.",
-        "en": "A short, bounded test, with targets agreed in advance and a simple decision at the end.",
-        "fr": "Un test court et limité, avec des objectifs convenus à l'avance et une décision simple à la fin."
+        "nl": "Een voorstel, niet afgesproken met Quivr: een korte, afgebakende test, met doelen om vooraf af te spreken en een eenvoudige beslissing op het einde.",
+        "en": "A proposal, not agreed with Quivr: a short, bounded test, with targets to agree in advance and a simple decision at the end.",
+        "fr": "Une proposition, pas convenue avec Quivr : un test court et limité, avec des objectifs à convenir à l'avance et une décision simple à la fin."
       },
       "blocks": [
         {
@@ -1783,9 +1788,9 @@
                 "fr": "Semaine 0"
               },
               "p": {
-                "nl": "Quivr bekijkt deze preview en keurt de tekst van de kaart goed (ongeveer 15 minuten voor Quivr).",
-                "en": "Quivr reviews this preview and approves the card text (about 15 minutes for Quivr).",
-                "fr": "Quivr examine cet aperçu et valide le texte de la carte (environ 15 minutes pour Quivr)."
+                "nl": "Quivr zou de demo bekijken en de tekst van de kaart goedkeuren (ongeveer 15 minuten voor Quivr).",
+                "en": "Quivr would review the demo and approve the card text (about 15 minutes for Quivr).",
+                "fr": "Quivr examinerait la démo et validerait le texte de la carte (environ 15 minutes pour Quivr)."
               }
             },
             {
@@ -1932,9 +1937,9 @@
         },
         {
           "p": {
-            "nl": "Drie weken die eindigen voor de volgende examenperiode. Precieze data: af te spreken met Quivr.",
-            "en": "Three weeks that end before the next exam period. Exact dates: to confirm with Quivr.",
-            "fr": "Trois semaines qui se terminent avant la prochaine période d'examens. Dates exactes : à confirmer avec Quivr."
+            "nl": "Drie weken die eindigen voor de volgende examenperiode. De precieze data zou Quivr kiezen.",
+            "en": "Three weeks that end before the next exam period. Exact dates would be up to Quivr.",
+            "fr": "Trois semaines qui se terminent avant la prochaine période d'examens. Quivr choisirait les dates exactes."
           }
         },
         {
@@ -2131,9 +2136,9 @@
     }
   ],
   "share": {
-    "title": "CalmCampus × Quivr: preview",
-    "description": "Een wekelijkse check-in van vier vragen, in minder dan een minuut, met de hulp van je eigen universiteit. Een preview gemaakt om door Quivr te laten bekijken: geen Quivr-functie.",
+    "title": "CalmCampus: onofficiële Quivr-mockup",
+    "description": "Een wekelijkse check-in van vier vragen, in minder dan een minuut. Een onofficiële demo, gemaakt door studenten: geen Quivr-functie en niet verbonden aan Quivr.",
     "image": "config/share/quivr.png",
-    "imageAlt": "CalmCampus × Quivr: preview. Een wekelijkse check-in van minder dan een minuut, gemaakt om door Quivr te laten bekijken."
+    "imageAlt": "CalmCampus: onofficiële Quivr-mockup. Een wekelijkse check-in van minder dan een minuut. Niet verbonden aan Quivr."
   }
 }
