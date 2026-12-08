@@ -376,6 +376,8 @@ async function languageFlows(name, browserType, device) {
     ok(credit.includes("Florian Braùn") && credit.includes("Hélène David"), `${L}: About credits Florian Braùn and Hélène David`);
     const mail = (await p.getAttribute('a.btn.sage[data-track="feedback"]', "href")) ?? "";
     ok(mail.startsWith(`mailto:${cfg.feedback.email}?subject=${encodeURIComponent(subject)}&body=`), `${L}: Send feedback opens an email to ${cfg.feedback.email}`);
+    const call = await p.$eval('a.btn[href="https://calendar.app.google/NNy3jPpwusD2g5699"]', (a) => ({ text: a.textContent.trim(), target: a.target, rel: a.rel })).catch(() => null);
+    ok(call?.text === T(lang, "more.talkButton") && call.target === "_blank" && call.rel.includes("noopener"), `${L}: About offers a 20-minute call, opened in a new tab`);
     await p.click('[data-delete="ask"]'); await settle();
     await p.click('[data-delete="yes"]'); await settle();
     ok(await h1() === T(lang, "welcome.title"), `${L}: Start over shows the welcome screen`);

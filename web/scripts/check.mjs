@@ -185,8 +185,8 @@ for (const f of files) {
     needLoc(f?.card?.text, `${w}.card.text`); needLoc(f?.card?.button, `${w}.card.button`);
   };
   const checkBlock = (b, w) => {
-    const kinds = ["h", "p", "note", "list", "items", "box", "links", "table", "concept", "frame"].filter((k) => b[k] !== undefined);
-    if (kinds.length !== 1) return err(w, "a block has exactly one of h, p, note, list, items, box, links, table, concept, frame");
+    const kinds = ["h", "p", "note", "list", "items", "box", "links", "button", "table", "concept", "frame"].filter((k) => b[k] !== undefined);
+    if (kinds.length !== 1) return err(w, "a block has exactly one of h, p, note, list, items, box, links, button, table, concept, frame");
     if (kinds[0] === "frame") return checkFrame(b.frame, `${w}.frame`);
     if (kinds[0] === "concept") {
       const cn = b.concept;
@@ -208,6 +208,7 @@ for (const f of files) {
     if (k === "list") for (const l of c.languages) if (!Array.isArray(b.list[l]) || !b.list[l].length) err(w, `list needs a "${l}" list`);
     if (k === "items") b.items.forEach((it, j) => { needLoc(it.h, `${w}.items[${j}].h`); needLoc(it.p, `${w}.items[${j}].p`); });
     if (k === "box") b.box.forEach((x, j) => checkBlock(x, `${w}.box[${j}]`));
+    if (k === "button") { if (!/^https:\/\//.test(b.button.href ?? "")) err(w, "button.href must be an https URL"); needLoc(b.button.label, `${w}.button.label`); }
     if (k === "links") for (const pid of b.links) if (!(c.pages ?? []).some((pg) => pg.id === pid)) err(w, `links to unknown page "${pid}"`);
     if (k === "table") {
       const tb = b.table;

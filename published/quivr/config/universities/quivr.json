@@ -32,7 +32,7 @@
   "publicUrl": "https://uni.calmcampus.app/quivr/",
   "qr": "config/qr/quivr.svg",
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": {
       "nl": "Feedback op de CalmCampus-preview (Quivr)",
       "en": "Feedback on the CalmCampus preview (Quivr)"
@@ -116,8 +116,8 @@
         "en": "See every possible result"
       },
       "p": {
-        "nl": "Open de lijst: elk resultaat en de dienst van {name} die het voorstelt.",
-        "en": "Open the list: each result and the service at {name} it suggests."
+        "nl": "Open de lijst: elk resultaat en wat het voorstelt.",
+        "en": "Open the list: each result and what it suggests."
       }
     },
     {
@@ -1118,8 +1118,17 @@
             },
             {
               "p": {
-                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn (florian@calm.braunf.com) of Hélène David (helene@calm.braunf.com).",
-                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn (florian@calm.braunf.com) or Hélène David (helene@calm.braunf.com)."
+                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn of Hélène David.",
+                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn or Hélène David."
+              }
+            },
+            {
+              "button": {
+                "href": "https://calendar.app.google/NNy3jPpwusD2g5699",
+                "label": {
+                  "nl": "Plan een gesprek van 20 minuten",
+                  "en": "Book a 20-minute call"
+                }
               }
             }
           ]
@@ -1265,8 +1274,8 @@
                   "en": "Your weeks"
                 },
                 "heading": {
-                  "nl": "Signalen per week",
-                  "en": "Signs each week"
+                  "nl": "Ja-antwoorden per week",
+                  "en": "Yes answers each week"
                 },
                 "text": {
                   "nl": "Voorbeeldweken, zodat het concept iets toont.",
@@ -1319,8 +1328,8 @@
                   "en": "All data stays on your phone and is never sent to Quivr or CalmCampus."
                 },
                 "caption": {
-                  "nl": "Vrijwillig, standaard uit, elk apart aan te zetten. Slaap, stappen en schermtijd zijn hier de voorbeeldsignalen. In dit concept wordt niets gelezen: de schakelaars tonen alleen het idee.",
-                  "en": "Opt-in, off by default, each switched on its own. Sleep, steps and screen time are the example signals here. In this concept nothing is read: the switches only show the idea."
+                  "nl": "Vrijwillig, standaard uit, elk apart aan te zetten. Slaap, stappen en schermtijd zijn hier de voorbeelden. In dit concept wordt niets gelezen: de schakelaars tonen alleen het idee.",
+                  "en": "Opt-in, off by default, each switched on its own. Sleep, steps and screen time are the examples here. In this concept nothing is read: the switches only show the idea."
                 }
               }
             ]

@@ -8,6 +8,8 @@ import { isoDate, weekKey, weekStart } from "./lib/week.js";
 import { SCENARIO_IDS, DEFAULT_SCENARIO, weekSignals, signalsFor, orderQuestions } from "./lib/signals.js";
 
 const $ = (id) => document.getElementById(id);
+/** The team's booking page, opened in a new tab from About. Nothing is loaded from it. */
+const BOOKING_URL = "https://calendar.app.google/NNy3jPpwusD2g5699";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const app = { config: null, store: null, lang: "en", ui: {}, answers: {}, confirmDelete: false, deleted: false, fellBack: false, screen: null, tabScroll: {}, advancing: false };
@@ -255,6 +257,7 @@ function viewWelcome() {
     <h1>${esc(t("welcome.title"))}</h1>
     <p class="lead">${esc(t("welcome.lead"))}</p>
     <ul class="points">${points}</ul>
+    ${app.config.welcomeNote ? `<div class="card"><p>${esc(Lt(app.config.welcomeNote))}</p></div>` : ""}
     ${installTip()}
     <p class="small">${esc(t("welcome.later"))}</p>
   </div>`;
@@ -473,10 +476,13 @@ function viewAbout() {
   return `<div class="stack">
     <h1>${esc(t(isPreview() ? "about.title" : "nav.about"))}</h1>
     ${isPreview() ? `<p class="lead">${esc(t("about.intro"))}</p>` : ""}
+    ${app.config.welcomeNote ? `<div class="card"><p>${esc(Lt(app.config.welcomeNote))}</p></div>` : ""}
     ${tries}
     <h2>${esc(t("more.languageHeading"))}</h2>${langButtons("lang")}
     <div class="card stack"><h3>${esc(t("more.feedbackHeading"))}</h3><p class="small">${esc(t("more.feedbackBody"))}</p>
       <a class="btn sage" href="${esc(mail)}" data-track="feedback">${icon("mail", 20)}${esc(t("more.feedbackButton"))}</a></div>
+    <div class="card stack"><h3>${esc(t("more.talkHeading"))}</h3><p class="small">${esc(t("more.talkBody"))}</p>
+      <a class="btn sage" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">${icon("external-link", 20)}${esc(t("more.talkButton"))}</a></div>
     <a class="link-row" href="#/privacy"><span class="row">${icon("shield-check", 20)}${esc(t("more.privacyLink"))}</span>${icon("arrow-right", 18)}</a>
     ${installTip()}
     ${demo}

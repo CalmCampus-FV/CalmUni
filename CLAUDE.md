@@ -17,14 +17,15 @@ CalmUni is the source of truth for the CalmCampus university demos and prototype
 
 Vercel serves `published/` from `main` at uni.calmcampus.app. This repo is the only copy of the demos: nothing is synced to another repo.
 
-1. On the university branch: `cd web && npm run check && npm test && npm run build`.
-2. On a branch from `main`: copy only that demo's build into `published/<id>/` (for example `rm -rf published/<id> && cp -R web/dist/<id> published/<id>`; the general preview goes from `web/dist/` on `main` into `published/demo/`, without the university folders). Open a PR, CI green, squash-merge. Vercel deploys `main` within a minute or two.
+1. The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL is built from `web/unil/` on `unil-web-demo` and its `published/unil/` copy is kept in step by hand. Make the same string changes in `web/src/i18n/` and `web/config/`, so the source does not bring old text back, and bump the `CACHE` string in that demo's `sw.js` so returning visitors get the new files.
+2. Work on a branch from `main`, run the checks below, open a PR into `main`, CI green, then merge. Vercel deploys `main` within a minute or two.
+3. Only for a brand-new demo whose `published/<id>/` folder does not exist yet: on its university branch run `cd web && npm run check && npm test && npm run build`, then on a branch from `main` copy that one build with `cp -R web/dist/<id> published/<id>`, and add `<id>` to the `X-Robots-Tag` rule in `vercel.json`. From then on, edit the published folder directly.
 
 Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) have been sent to universities, on uni.calmcampus.app and on cc.braunf.com.
 
 ## Hosting: Vercel at uni.calmcampus.app
 
-- This repo is hosted on **Vercel**, configured by `vercel.json`: Vercel runs `python3 scripts/check-published.py` as the build command (a failing check blocks the deploy) and serves `published/` at **https://uni.calmcampus.app/<demo>/** on every push to `main`. `trailingSlash: true`, `cleanUrls: false`, and an `X-Robots-Tag: noindex, nofollow` header on `/` and every demo path. `published/index.html` is the landing page for the root. When a page gets or loses a noindex tag, update the header rules in `vercel.json` to match. GitHub Pages is no longer used.
+- This repo is hosted on **Vercel**, configured by `vercel.json`: Vercel runs `python3 scripts/check-published.py` as the build command (a failing check blocks the deploy) and serves `published/` at **https://uni.calmcampus.app/<demo>/** on every push to `main`. `trailingSlash: true`, `cleanUrls: false`, and an `X-Robots-Tag: noindex, nofollow` header on `/` and every demo path. `vercel.json` also sends the security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) on every path and `Cache-Control: no-cache` on each `sw.js`. `published/index.html` is the landing page for the root. When a page gets or loses a noindex tag, update the header rules in `vercel.json` to match. GitHub Pages is no longer used.
 - The links already sent on cc.braunf.com (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) redirect, keeping the path and query, to calmcampus.app and from there to the same address on uni.calmcampus.app (the redirect rules are in CalmWeb's `vercel.json`). CalmWeb keeps no copy of the demos, so there is nothing to sync there.
 
 ## Commands

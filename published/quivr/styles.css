@@ -220,6 +220,9 @@ main { flex: 1; padding: 8px 20px calc(var(--dock-h) + 24px); outline: none; }
 .install .h3 { gap: 10px; }
 .steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
 .install.desktop { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.install.desktop p { overflow-wrap: anywhere; }
+.install.desktop .grow { min-width: 185px; }
+a.btn[target="_blank"] { text-align: center; text-wrap: balance; }
 
 .qr { flex: none; width: 132px; height: 132px; padding: 8px; border-radius: 12px; background: #fff; image-rendering: pixelated; }
 
@@ -398,7 +401,7 @@ body.qv-mode { background: #FFF7DC; }
 .qv-disc { padding: 4px 14px 8px; font-size: 11px; line-height: 1.3; color: #6C6C70; text-align: center; }
 .qv-ghost .qv-scroll { overflow: hidden; }
 .qv-tabs { flex: none; display: flex; background: #fff; border-top: 1px solid #D8D8DC; padding-bottom: env(safe-area-inset-bottom); position: relative; z-index: 3; }
-.qv-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; font-size: 10.5px; color: var(--qv-grey); cursor: default; text-decoration: none; }
+.qv-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; font-size: 10.5px; color: #6C6C70; cursor: default; text-decoration: none; }
 a.qv-tab { cursor: pointer; }
 .qv-tab .icon { stroke-width: 2; }
 .qv-tab.on { color: #000; font-weight: 600; }
@@ -634,3 +637,5 @@ a.pick { text-decoration: none; }
   /* The next heading waits below the soft fade instead of showing half a line at rest */
   #quivr .stack:has(> .level-head) > .card + h2 { margin-top: 30px; }
 }
+/* Keep the first and last tab labels clear of the phone frame's rounded corners. */
+@media (min-width: 600px) { .qv-tabs { padding-inline: 10px; } }

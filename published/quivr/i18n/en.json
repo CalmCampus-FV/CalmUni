@@ -46,7 +46,7 @@
   "result": {
     "kicker": "Your result",
     "noticedHeading": "What you noticed",
-    "noneNoticed": "None of the four signs this week.",
+    "noneNoticed": "No yes answers this week.",
     "nextHeading": "One next step",
     "steadyNext": "If something changes, support is there whenever you want it.",
     "seeSupport": "See support options",
@@ -58,22 +58,22 @@
       "steady": {
         "pill": "Steady",
         "title": "Things look steady this week",
-        "body": "You did not mark any of the four signs. That is good to know. A quick check-in each week helps you notice if this changes."
+        "body": "You did not answer yes to any of the four questions. That is good to know. A quick check-in each week lets you look back if this changes."
       },
       "notice": {
-        "pill": "One sign",
+        "pill": "Worth a pause",
         "title": "You noticed one thing",
-        "body": "One of the signs showed up this week. That is common, and worth a small pause. Talking it through with someone can make it lighter."
+        "body": "You answered yes to one question this week. That is common, and worth a small pause. Talking it through with someone can make it lighter."
       },
       "support": {
-        "pill": "Some signs",
-        "title": "A few signs are showing up",
-        "body": "Two signs showed up this week. This is a good moment to talk to someone before things build up. One conversation can help you sort out what to do first."
+        "pill": "Worth a conversation",
+        "title": "A few things stood out",
+        "body": "You answered yes to two questions this week. This could be a good moment to talk to someone. One conversation can help you sort out what to do first."
       },
       "care": {
-        "pill": "Many signs",
+        "pill": "Take care",
         "title": "This week sounds heavy",
-        "body": "Three or four signs showed up. You do not have to carry that alone. Someone who can look at the whole picture with you can help, and reaching out is a normal thing to do."
+        "body": "You answered yes to three or four questions. You do not have to carry that alone. Someone who can look at the whole picture with you can help, and reaching out is a normal thing to do."
       }
     },
     "exampleKicker": "Example result",
@@ -94,10 +94,10 @@
   "history": {
     "title": "Your weeks",
     "empty": "No check-ins yet. Your weeks will appear here after your first one.",
-    "signs": "{n} of {total} signs",
+    "signs": "{n} of {total} yes",
     "weekOf": "Week of {date}",
-    "chartLabel": "Signs noticed each week, from oldest to newest",
-    "trendHeading": "Signs each week",
+    "chartLabel": "Yes answers each week, from oldest to newest",
+    "trendHeading": "Yes answers each week",
     "listHeading": "Week by week",
     "open": "Open result",
     "examplesNote": "The earlier weeks are examples, so you can see how this page looks after a few weeks.",
@@ -114,6 +114,9 @@
     "feedbackHeading": "Send feedback",
     "feedbackBody": "Opens an email to the CalmCampus team, with a few questions to guide you. Nothing from the app is attached.",
     "feedbackButton": "Send feedback",
+    "talkHeading": "Talk to us",
+    "talkBody": "Would you like to see how this could work at your university? Book a 20-minute call.",
+    "talkButton": "Book a 20-minute call",
     "deleteHeading": "Delete my data",
     "deleteBody": "Removes every answer and setting stored on this phone. It cannot be undone.",
     "deleteButton": "Delete my data",
@@ -157,7 +160,7 @@
       "lateScreen": "About {value} on the phone after midnight, usually {usual}.",
       "steps": "About {value} steps a day, usually {usual}."
     },
-    "noSignal": "No phone signal for this one. Only you can tell.",
+    "noSignal": "No example phone data for this one. Only you can tell.",
     "youDecide": "You know best. Answer for how the week felt.",
     "resultHeading": "Example phone data",
     "resultNone": "Nothing unusual in sleep, late phone use or steps this week.",
@@ -221,7 +224,7 @@
   },
   "about": {
     "title": "About this preview",
-    "intro": "CalmCampus is a short weekly check-in at {name}. If you want to, it can point you to support that already exists. This preview shows how it would work. The past weeks and the phone data are examples. Your own answers stay on this phone.",
+    "intro": "CalmCampus is a short weekly check-in. If you want to, it can point you to support that already exists. This preview shows how it would work at {name}. The past weeks and the phone data are examples. Your own answers stay on this phone.",
     "tryHeading": "Things to try",
     "try": [
       {
@@ -293,7 +296,7 @@
   },
   "qv": {
     "mockNote": "Mockup: how this could look in the Quivr app.",
-    "mockSub": "Not a real Quivr build.",
+    "mockSub": "Unofficial demo, not affiliated with Quivr.",
     "title": "Dashboard",
     "bell": "Notifications",
     "tabsLabel": "Quivr tabs",
@@ -371,7 +374,7 @@
         }
       ],
       "free": "Free to test with real students, as long as Quivr wants. Students never pay.",
-      "note": "Mockup, not a real Quivr build.",
+      "note": "Unofficial mockup, not a real Quivr build and not affiliated with Quivr.",
       "langs": "Language"
     }
   }

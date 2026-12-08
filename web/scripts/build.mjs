@@ -93,7 +93,7 @@ function buildOne(id, out) {
   }, null, 2));
 
   // Service worker: precache every file, versioned by a hash of their contents.
-  const files = list(out).filter((f) => f !== "sw.js" && f !== "_headers" && f !== SHARE_IMAGE && !f.endsWith(".txt"));
+  const files = list(out).filter((f) => f !== "sw.js" && f !== SHARE_IMAGE && !f.endsWith(".txt"));
   const hash = createHash("sha256");
   for (const f of files.sort()) hash.update(f).update(readFileSync(path.join(out, f)));
   const shell = ["./", ...files.map((f) => f)];
@@ -112,13 +112,3 @@ mkdirSync(dist);
 // Default first, so its folder only ever holds its own files when the shell list is made.
 const targets = only ? [only] : [...ids].sort((a, b) => (a === "default" ? -1 : b === "default" ? 1 : a.localeCompare(b)));
 for (const id of targets) buildOne(id, id === "default" ? dist : path.join(dist, id));
-// Hosting headers (Netlify / Cloudflare Pages format): the service worker must never be cached.
-writeFileSync(path.join(dist, "_headers"), `/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-/sw.js
-  Cache-Control: no-cache
-/*/sw.js
-  Cache-Control: no-cache
-`);

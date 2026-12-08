@@ -55,6 +55,8 @@ h2 { font-size: 21px; line-height: 1.25; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn-ghost { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; font-weight: 600; }
 .btn-ghost:hover { background: var(--sand); }
+a.btn-ghost { display: inline-flex; align-items: center; color: inherit; text-align: center; text-decoration: none; }
+a.btn-ghost:focus-visible { border-radius: 999px; }
 
 .stage { display: grid; justify-items: center; gap: 12px; outline: none; }
 .disclaimer { max-width: 380px; font-size: 13px; color: var(--ink-soft); text-align: center; }
