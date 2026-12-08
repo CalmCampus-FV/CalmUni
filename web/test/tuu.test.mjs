@@ -57,8 +57,8 @@ test("Uw week: skipped questions and switched-off sources are left out", () => {
   assert.equal(weekSummary(questions, heavy, phoneData, off).lead, "heavy", "phone data never changes the opening line");
 });
 
-test("phone data: four sources, on by default, labelled as made-up examples and not built yet", () => {
-  assert.deepEqual(phoneData.map((s) => s.id), ["slaap", "stappen", "schermtijd", "locatie"]);
+test("phone data: three sources, on by default, labelled as made-up examples and not built yet", () => {
+  assert.deepEqual(phoneData.map((s) => s.id), ["slaap", "stappen", "schermtijd"]);
   assert.ok(phoneData.every((s) => s.on === true));
   const html = screens.find((s) => s.id === "telefoon").html;
   assert.match(html, /verzonnen voorbeelden/);

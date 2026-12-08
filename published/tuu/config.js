@@ -30,7 +30,6 @@ export const phoneData = [
   { id: "slaap", label: "Slaap", on: true, value: "Gemiddeld 6 uur en 50 minuten per nacht", week: "U sliep gemiddeld 6 uur en 50 minuten per nacht." },
   { id: "stappen", label: "Stappen", on: true, value: "Gemiddeld 5.200 per dag", week: "U zette gemiddeld 5.200 stappen per dag." },
   { id: "schermtijd", label: "Schermtijd", on: true, value: "Gemiddeld 4 uur en 10 minuten per dag", week: "U keek gemiddeld 4 uur en 10 minuten per dag op uw telefoon." },
-  { id: "locatie", label: "Locatie", on: true, value: "Vooral thuis en op de universiteit", week: "U was vooral thuis en op de universiteit." },
 ];
 
 // ---------- Hulp ----------
@@ -92,7 +91,7 @@ export const copy = {
   phone: {
     nav: "Telefoongegevens",
     title: "Telefoongegevens",
-    intro: "De app zou ook uw slaap, stappen, schermtijd en locatie meenemen, alleen op uw telefoon.",
+    intro: "De app zou ook uw slaap, stappen en schermtijd meenemen, alleen op uw telefoon.",
     planned: "Dit is gepland en zit nog niet in de huidige versie van de app. De waarden hieronder zijn verzonnen voorbeelden. Dit voorbeeld leest niets van uw telefoon.",
     choose: "U kiest zelf wat meetelt. Alles uitzetten mag ook.",
     off: "Staat uit",
