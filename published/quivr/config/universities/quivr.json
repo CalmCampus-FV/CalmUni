@@ -32,7 +32,7 @@
   "publicUrl": "https://cc.braunf.com/quivr/",
   "qr": "config/qr/quivr.svg",
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": {
       "nl": "Feedback op de CalmCampus-preview (Quivr)",
       "en": "Feedback on the CalmCampus preview (Quivr)"
@@ -1118,8 +1118,8 @@
             },
             {
               "p": {
-                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn (florian@calm.braunf.com) of Hélène David (helene@calm.braunf.com).",
-                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn (florian@calm.braunf.com) or Hélène David (helene@calm.braunf.com)."
+                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn of Hélène David.",
+                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn or Hélène David."
               }
             }
           ]

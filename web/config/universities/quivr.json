@@ -36,7 +36,7 @@
   "publicUrl": "https://uni.calmcampus.app/quivr/",
   "qr": "config/qr/quivr.svg",
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": {
       "nl": "Feedback op de CalmCampus-preview (Quivr)",
       "en": "Feedback on the CalmCampus preview (Quivr)",
@@ -1303,9 +1303,19 @@
             },
             {
               "p": {
-                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn (florian@calm.braunf.com) of Hélène David (helene@calm.braunf.com).",
-                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn (florian@calm.braunf.com) or Hélène David (helene@calm.braunf.com).",
-                "fr": "Si cela vaut la peine d'être testé, planifie un appel de 20 minutes avec Florian Braùn (florian@calm.braunf.com) ou Hélène David (helene@calm.braunf.com)."
+                "nl": "Lijkt dit een test waard? Plan een gesprek van 20 minuten met Florian Braùn of Hélène David.",
+                "en": "If this looks worth testing, book a 20-minute call with Florian Braùn or Hélène David.",
+                "fr": "Si cela vaut la peine d'être testé, planifie un appel de 20 minutes avec Florian Braùn ou Hélène David."
+              }
+            },
+            {
+              "button": {
+                "href": "https://calendar.app.google/NNy3jPpwusD2g5699",
+                "label": {
+                  "nl": "Plan een gesprek van 20 minuten",
+                  "en": "Book a 20-minute call",
+                  "fr": "Réserver un appel de 20 minutes"
+                }
               }
             }
           ]

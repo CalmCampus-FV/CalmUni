@@ -7,7 +7,7 @@
   "defaultLanguage": "en",
   "languages": ["en", "fr"],
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": { "en": "Feedback on the CalmCampus preview", "fr": "Retour sur l'aperçu CalmCampus" }
   },
   "questions": [

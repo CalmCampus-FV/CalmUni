@@ -81,7 +81,7 @@ test("it says what it is: a preview for Quivr to review, and a mockup", () => {
   assert.equal(frame.label.en, "Mockup: how this could look in Quivr, not a live Quivr feature");
   assert.equal(frame.card.text.en, "Weekly check-in: 4 questions, less than a minute. Private, stays on your phone.");
   assert.equal(cfg.logo.image, null, "no Quivr logo without permission");
-  assert.equal(cfg.feedback.email, "contact@calm.braunf.com");
+  assert.equal(cfg.feedback.email, "helene@calmcampus.app");
   assert.equal(cfg.feedback.subject.en, "Feedback on the CalmCampus preview (Quivr)");
 });
 
@@ -192,7 +192,7 @@ test("phone numbers in the Belgian national format", () => {
   for (const e of cfg.institutions.flatMap((i) => i.emergency ?? [])) assert.equal(e.tel, e.number.replace(/\s/g, ""));
 });
 
-test("the Quivr view: five things in order, ending with a 20-minute call and two addresses as plain text", () => {
+test("the Quivr view: five things in order, ending with a 20-minute call and a booking button", () => {
   const b = page("quivr-view").blocks;
   const heads = b.filter((x) => x.h).map((x) => x.h.en);
   assert.deepEqual(heads, ["1. What students see", "2. What Quivr gets", "3. A three-week test, with targets agreed in advance", "4. Phase 2: a concept, not built"]);
@@ -201,8 +201,9 @@ test("the Quivr view: five things in order, ending with a 20-minute call and two
   assert.ok(at((x) => x.table?.label === "target") > at((x) => x.h?.en.startsWith("3.")), "the targets are under the test");
   const last = b.at(-1).box;
   assert.equal(last[0].h.en, "Next step: a 20-minute call");
-  for (const l of cfg.languages) assert.ok(last[1].p[l].includes("florian@calm.braunf.com") && last[1].p[l].includes("helene@calm.braunf.com"), l);
-  assert.ok(!JSON.stringify(b).includes("mailto:"), "contact text only, no form or link");
+  for (const l of cfg.languages) assert.ok(!/@/.test(last[1].p[l]), `${l}: no email address in the text`);
+  assert.equal(last[2].button.href, "https://calendar.app.google/NNy3jPpwusD2g5699");
+  assert.ok(!JSON.stringify(b).includes("mailto:"), "no email link or form");
   const words = (l) => {
     const text = [];
     const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === l) text.push([].concat(v).join(" ")); else if (k !== "table" && k !== "frame") walk(v); } };

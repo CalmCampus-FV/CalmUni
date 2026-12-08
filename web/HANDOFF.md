@@ -68,7 +68,7 @@ All pages are in French (links carry `hreflang="fr"`, a visible "FR" tag, and "s
 6. **Lighthouse (mobile, live URL, one run, 2026-11-18):** Performance 98, Accessibility 100, Best practices 100. SEO 63, **only** because the page is `noindex` by design (`is-crawlable`).
 7. The link preview was checked by its tags and image only, not pasted into a real mail client or chat.
 8. Not tested on a real iPhone or Android phone, only in Playwright WebKit and Chromium.
-9. Make sure florian@calm.braunf.com receives mail before sending the link.
+9. Make sure helene@calmcampus.app receives mail before sending the link.
 10. Re-verify the services if the link goes out more than a week after 2026-11-18.
 
 ## Commands
@@ -79,5 +79,5 @@ npm run build:unil                                   # unit tests + build dist/u
 npm i --no-save playwright@1.48.2 axe-core@4.10.2    # once
 npm run e2e:unil                                     # local
 E2E_URL=https://uni.calmcampus.app/unil/ npm run e2e:unil # live
-rsync -a --delete dist/unil/ ../../_CalmWeb/docs/unil/   # deploy, then check-site.py, commit, push _CalmWeb
+# deploy: make the same change in published/unil/ on main, open a PR and merge it (Vercel serves published/ from main)
 ```
