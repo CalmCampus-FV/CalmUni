@@ -258,3 +258,6 @@ a.btn[target="_blank"] { text-align: center; text-wrap: balance; }
 }
 .redo { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--line); }
 .redo .btn { justify-self: start; }
+/* Narrow phones: keep "Non officiel" on one line. */
+.uni-chip { white-space: nowrap; }
+@media (max-width: 359px) { .brand { gap: 5px; } .uni-chip { padding-inline: 6px; font-size: 11px; letter-spacing: 0; } }

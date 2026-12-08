@@ -6,7 +6,10 @@
     "en": "EPFL"
   },
   "logo": {
-    "text": "EPFL",
+    "text": {
+      "fr": "Non officiel",
+      "en": "Unofficial"
+    },
     "image": null,
     "todo": "Text placeholder on purpose. Add an approved logo file only with EPFL's permission."
   },

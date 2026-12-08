@@ -847,7 +847,7 @@ function conceptMock(cn) {
     ${sc.caption ? `<p class="small">${esc(Lt(sc.caption))}</p>` : ""}</div>`;
 }
 
-/** A plainly generic phone with one CalmCampus card: how a partner app could show it. */
+/** A plainly generic phone with one CalmCampus card: how another app could show it. */
 function frameMock(f) {
   return `<figure class="mock">
     <figcaption class="mock-label">${esc(Lt(f.label))}</figcaption>

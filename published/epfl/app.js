@@ -52,7 +52,7 @@ function renderShell() {
   const c = app.config;
   const chip = c.logo?.image
     ? `<span class="uni-chip"><img src="${esc(c.logo.image)}" alt="${esc(c.name)}"></span>`
-    : c.logo?.text ? `<span class="uni-chip">${esc(c.logo.text)}</span>` : "";
+    : c.logo?.text ? `<span class="uni-chip">${esc(L(c.logo.text))}</span>` : "";
   const other = c.languages.length > 1 ? c.languages.find((l) => l !== app.lang) : null;
   const switcher = other
     ? `<button class="lang" id="lang-toggle" lang="${other}" aria-label="${esc(t("lang.switchTo"))}">${icon("languages", 18)}${esc(other.toUpperCase())}</button>`

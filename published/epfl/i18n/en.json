@@ -204,7 +204,7 @@
   },
   "welcome": {
     "title": "Welcome",
-    "lead": "CalmCampus is a weekly check-in that gives students a general picture of how they're doing. This is a preview for {name}: try it the way a student would. It takes about five minutes.",
+    "lead": "CalmCampus is a weekly check-in that gives students a general picture of how they're doing. This is a preview: try it the way a student would. It takes about five minutes.",
     "points": [
       "Answer four yes or no questions about your week. It takes less than a minute.",
       "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet. Here these are examples, not your real data.",

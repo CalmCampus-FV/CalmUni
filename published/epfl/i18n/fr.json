@@ -204,7 +204,7 @@
   },
   "welcome": {
     "title": "Bienvenue",
-    "lead": "CalmCampus est un check-in hebdomadaire qui donne aux étudiant·es une vue d'ensemble de comment ils et elles vont. Voici un aperçu pour {name} : essaie-le comme le ferait un·e étudiant·e. Cela prend environ cinq minutes.",
+    "lead": "CalmCampus est un check-in hebdomadaire qui donne aux étudiant·es une vue d'ensemble de comment ils et elles vont. Voici un aperçu : essaie-le comme le ferait un·e étudiant·e. Cela prend environ cinq minutes.",
     "points": [
       "Réponds à quatre questions par oui ou non sur ta semaine. Moins d'une minute.",
       "L'app iPhone est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d'écran, uniquement sur le téléphone. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle. Ici, ce sont des exemples, pas tes vraies données.",
