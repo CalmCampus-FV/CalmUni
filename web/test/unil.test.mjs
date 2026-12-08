@@ -27,8 +27,8 @@ test("each case leads to what it promises", () => {
 test("the demo uses sleep only, and the page says what the iPhone app is designed to read", () => {
   assert.ok(!/data-key="(steps|screen)"|switchRow\("(steps|screen)"/.test(js), "no steps or screen-time switch");
   assert.ok(!/Nombre de pas \(facultatif\)/.test(text));
-  assert.ok(js.includes("Cette démo n’utilise que le sommeil. L’app iPhone est conçue pour lire aussi le temps d’écran, les pas et la localisation, uniquement sur le téléphone, mais ce n’est pas encore dans la version actuelle de l’app."));
-  assert.ok(html.includes("Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone est conçue pour lire aussi le temps d’écran, les pas et la localisation, traités uniquement sur le téléphone. Ce n’est pas encore dans la version actuelle de l’app."));
+  assert.ok(js.includes("Cette démo n’utilise que le sommeil. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, uniquement sur le téléphone, mais ce n’est pas encore dans la version actuelle de l’app."));
+  assert.ok(html.includes("Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, traités uniquement sur le téléphone. Ce n’est pas encore dans la version actuelle de l’app."));
   assert.ok(!/signes? de santé mentale/i.test(text), "no claim about signs of mental health, either way");
   assert.match(js, /ne change jamais le message/);
 });
