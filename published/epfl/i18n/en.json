@@ -16,7 +16,7 @@
   },
   "demo": {
     "label": "Example",
-    "banner": "Made-up weeks and phone signals.",
+    "banner": "Made-up weeks and example phone data.",
     "exit": "Turn off",
     "toggleTitle": "Demo mode",
     "toggleOn": "On. Showing made-up weeks. Your real answers are kept apart and are not touched.",
@@ -27,7 +27,7 @@
   "home": {
     "greeting": "Hello",
     "title": "A quiet minute for you",
-    "lead": "Four yes or no questions about this past week. It takes less than a minute, and it helps you notice how you're doing and find support.",
+    "lead": "Four yes or no questions about this past week. It takes less than a minute. If you want to, it can point you to support that already exists.",
     "start": "Start this week's check-in",
     "doneTitle": "You checked in this week",
     "doneBody": "Thanks for taking a minute. You can redo it if something has changed.",
@@ -63,7 +63,7 @@
       "notice": {
         "pill": "One sign",
         "title": "You noticed one thing",
-        "body": "One of the signs showed up this week. That is common, and worth a small pause. Talking it through early often makes it lighter."
+        "body": "One of the signs showed up this week. That is common, and worth a small pause. Talking it through with someone can make it lighter."
       },
       "support": {
         "pill": "Some signs",
@@ -146,7 +146,7 @@
     },
     "hours": "{h} h {m} min",
     "minutes": "{m} min",
-    "noticedHeading": "Your phone noticed",
+    "noticedHeading": "Example from your phone",
     "hint": {
       "sleep": "About {value} of sleep a night, usually {usual}.",
       "lateScreen": "About {value} on the phone after midnight, usually {usual}.",
@@ -154,11 +154,11 @@
     },
     "noSignal": "No phone signal for this one. Only you can tell.",
     "youDecide": "You know best. Answer for how the week felt.",
-    "resultHeading": "What your phone noticed",
+    "resultHeading": "Example phone data",
     "resultNone": "Nothing unusual in sleep, late phone use or steps this week.",
-    "resultNote": "Phone signals only decide which questions come first. Your result comes from your answers alone.",
+    "resultNote": "In this web preview, the example phone data only changes which question comes first. The iPhone app is designed to read phone data on the phone and combine it with your answers into a general picture of your week.",
     "scenarioHint": "The check-in questions adapt to it.",
-    "unremarkable": "Your phone noticed nothing unusual for this one.",
+    "unremarkable": "Example phone data: nothing unusual for this one.",
     "redoPrompt": "You picked another example week. Redo the check-in to see how the questions change."
   },
   "privacy": {
@@ -201,10 +201,10 @@
   },
   "welcome": {
     "title": "Welcome",
-    "lead": "CalmCampus is a weekly check-in that helps students notice how they're doing and find support. This is a preview for {name}: try it the way a student would. It takes about five minutes.",
+    "lead": "CalmCampus is a weekly check-in that gives students a general picture of how they're doing. This is a preview for {name}: try it the way a student would. It takes about five minutes.",
     "points": [
       "Answer four yes or no questions about your week. It takes less than a minute.",
-      "The full app also looks at sleep, steps and late phone use. Here these are examples, not your real data.",
+      "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet. Here these are examples, not your real data.",
       "Nothing you enter leaves this phone."
     ],
     "start": "Start the preview",
@@ -216,7 +216,7 @@
   },
   "about": {
     "title": "About this preview",
-    "intro": "CalmCampus is a weekly check-in that helps students notice how they're doing and find support at {name}. This preview shows how it would work. The past weeks and the phone data are examples. Your own answers stay on this phone.",
+    "intro": "CalmCampus is a weekly check-in that gives students a general picture of how they're doing at {name}. This preview shows how it would work. The past weeks and the phone data are examples. Your own answers stay on this phone.",
     "tryHeading": "Things to try",
     "try": [
       {
@@ -253,7 +253,7 @@
   },
   "results": {
     "title": "Every possible result",
-    "lead": "The result depends only on how many of the four questions are answered yes. Each result suggests one next step. Tap one to see it as a student would.",
+    "lead": "In this preview, the result depends on how many of the four questions are answered yes. Each result suggests one next step. Tap one to see it as a student would.",
     "yes": "Yes answers: {range} of {total}",
     "suggests": "Suggests: {target}",
     "supportList": "the list of support options",

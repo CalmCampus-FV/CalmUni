@@ -5,9 +5,8 @@
 // own usual. A browser cannot read any of them, so this web demo uses three
 // made-up example weeks, always labelled Demo data and never mixed with real answers.
 //
-// Signals only change which questions come first and what context is shown. They
-// never answer a question and never change the result: the level comes from the
-// student's own answers alone.
+// In this web preview, signals only change which questions come first and what context is shown. They
+// never answer a question and never change the result shown here.
 
 export const SIGNAL_IDS = ["sleep", "lateScreen", "steps"];
 

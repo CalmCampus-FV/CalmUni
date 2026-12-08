@@ -66,6 +66,7 @@ main { flex: 1; padding: 8px 20px calc(var(--dock-h) + 24px); outline: none; }
 .row { display: flex; align-items: center; gap: 12px; }
 .row.wrap { flex-wrap: wrap; }
 .grow { flex: 1; min-width: 0; }
+.row.wrap > h2.grow { min-width: min-content; }
 
 /* Buttons and pills */
 .btn {

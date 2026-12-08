@@ -1288,8 +1288,8 @@
                   "en": "Phone data (optional)"
                 },
                 "intro": {
-                  "nl": "CalmCampus kan naar slaap kijken, het belangrijkste optionele signaal, om te kiezen welke vraag eerst komt. Stappen en schermtijd of laat telefoongebruik zijn ook optioneel. Alles staat uit tot jij het aanzet.",
-                  "en": "CalmCampus can look at sleep, its main optional signal, to choose which question comes first. Steps and screen time (late phone use) are optional too. Everything is off until you switch it on."
+                  "nl": "De iPhone-app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie. Hier zijn het voorbeelden, niet je echte gegevens.",
+                  "en": "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet. Here these are examples, not your real data."
                 },
                 "items": [
                   {
@@ -1470,7 +1470,7 @@
               "Timing voor en tijdens de examenperiode, niet in de eerste weken.",
               "Hoogstens één vriendelijke herinnering per week, alleen via een kanaal dat Quivr al heeft, als Quivr dat wil.",
               "Gewone, niet-klinische taal, in het Nederlands en het Engels.",
-              "Hulp wordt alleen getoond als de eigen antwoorden van de student daarop wijzen.",
+              "Hulp wordt getoond als mogelijkheid, naast het algemene beeld dat de student van de week krijgt.",
               "Resultaten wijzen naar een dienst van de eigen universiteit."
             ],
             "en": [
@@ -1481,7 +1481,7 @@
               "Timing before and during the exam period, not in the first weeks.",
               "At most one gentle weekly reminder, only through a channel Quivr already has, if Quivr wants.",
               "Plain, non-clinical language in Dutch and English.",
-              "Support shown only when the student's own answers suggest it.",
+              "Support shown as an option, next to the student's general picture of the week.",
               "Results that point to a service at their own university."
             ]
           }
