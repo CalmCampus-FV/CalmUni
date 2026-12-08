@@ -74,12 +74,13 @@ test("national lines verified on the operators' own sites; campus numbers first"
   assert.equal(institutionConfig(cfg, "uantwerpen").emergency[0].tel, "112", "UAntwerpen publishes no campus number");
 });
 
-test("it says what it is: a preview for Quivr to review, and a mockup", () => {
-  assert.equal(cfg.welcomeNote.en, "This is a preview made for Quivr to review. It is not a Quivr feature, and Quivr has not agreed to anything.");
+test("it says what it is: an unofficial demo and a mockup", () => {
+  assert.equal(cfg.welcomeNote.en, "This is an unofficial demo made by students. It is not a Quivr feature, CalmCampus is not affiliated with Quivr, and Quivr has not agreed to anything.");
   const view = cfg.pages.find((p) => p.id === "quivr-view");
   const frame = view.blocks.find((b) => b.frame).frame;
   assert.equal(frame.label.en, "Mockup: how this could look in Quivr, not a live Quivr feature");
   assert.equal(frame.card.text.en, "Weekly check-in: 4 questions, less than a minute. Private, stays on your phone.");
+  assert.ok(!/told us|vertelde ons|nous a dit|last year|vorig jaar|×/i.test(JSON.stringify(cfg)), "nothing suggests contact or a relationship with Quivr");
   assert.equal(cfg.logo.image, null, "no Quivr logo without permission");
   assert.equal(cfg.feedback.email, "helene@calmcampus.app");
   assert.equal(cfg.feedback.subject.en, "Feedback on the CalmCampus preview (Quivr)");
@@ -103,7 +104,7 @@ test("footer, time claim and names, in every language", () => {
 });
 
 const EN_PRIVACY = "Your answers stay on your phone. The only thing that could ever leave is an optional, anonymous ‘count me in’ tap (a single number, no answers), and that is a proposal, not built yet.";
-const EN_NO_DOWNLOAD = "No download for students and no development for Quivr: Quivr adds one card or link in its app, and CalmCampus opens inside the Quivr app's own browser.";
+const EN_NO_DOWNLOAD = "No download for students and no development for Quivr: Quivr would add one card or link in its app, and CalmCampus would open inside the Quivr app's own browser.";
 const page = (id) => cfg.pages.find((p) => p.id === id);
 const notes = (id) => (page(id).blocks ?? []).flatMap((b) => [b.note, ...(b.box ?? []).map((x) => x.note)]).filter(Boolean);
 
@@ -195,7 +196,7 @@ test("phone numbers in the Belgian national format", () => {
 test("the Quivr view: five things in order, ending with a 20-minute call and a booking button", () => {
   const b = page("quivr-view").blocks;
   const heads = b.filter((x) => x.h).map((x) => x.h.en);
-  assert.deepEqual(heads, ["1. What students see", "2. What Quivr gets", "3. A three-week test, with targets agreed in advance", "4. Phase 2: a concept, not built"]);
+  assert.deepEqual(heads, ["1. What students see", "2. What Quivr gets", "3. A three-week test, with targets to agree in advance", "4. Phase 2: a concept, not built"]);
   const at = (pred) => b.findIndex(pred);
   assert.ok(at((x) => x.frame) > at((x) => x.h?.en.startsWith("1.")) && at((x) => x.frame) < at((x) => x.h?.en.startsWith("2.")), "the card is under What students see");
   assert.ok(at((x) => x.table?.label === "target") > at((x) => x.h?.en.startsWith("3.")), "the targets are under the test");
@@ -215,7 +216,7 @@ test("the Quivr view: five things in order, ending with a 20-minute call and a b
 });
 
 test("link preview: Dutch by default, and still noindex", () => {
-  assert.equal(cfg.share.title, "CalmCampus × Quivr: preview");
+  assert.equal(cfg.share.title, "CalmCampus: onofficiële Quivr-mockup");
   assert.ok(cfg.share.description.includes("minder dan een minuut"));
   assert.ok(!/partner|samenwerking|pilot/i.test(cfg.share.description + cfg.share.imageAlt));
   assert.equal(cfg.share.image, "config/share/quivr.png");

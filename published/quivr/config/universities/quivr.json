@@ -39,8 +39,8 @@
     }
   },
   "welcomeNote": {
-    "nl": "Dit is een preview die we maakten zodat Quivr ze kan beoordelen. Het is geen functie van Quivr, en Quivr heeft met niets ingestemd.",
-    "en": "This is a preview made for Quivr to review. It is not a Quivr feature, and Quivr has not agreed to anything."
+    "nl": "Dit is een onofficiële demo, gemaakt door studenten. Het is geen functie van Quivr, CalmCampus is niet verbonden aan Quivr, en Quivr heeft met niets ingestemd.",
+    "en": "This is an unofficial demo made by students. It is not a Quivr feature, CalmCampus is not affiliated with Quivr, and Quivr has not agreed to anything."
   },
   "welcomeLinks": [
     "quivr-view"
@@ -146,8 +146,8 @@
         "en": "See Phase 1 and Phase 2"
       },
       "p": {
-        "nl": "Nu zonder ontwikkelwerk, later in Quivr zelf: een concept om door te tikken.",
-        "en": "Now with no development, later inside Quivr: a concept you can tap through."
+        "nl": "Eerst zonder ontwikkelwerk, later in Quivr zelf: een concept om door te tikken.",
+        "en": "First with no development, later inside Quivr: a concept you can tap through."
       }
     },
     {
@@ -983,8 +983,8 @@
         },
         {
           "p": {
-            "nl": "Geen download voor studenten: Quivr plaatst één banner op het dashboard, en CalmCampus opent als schermen binnen de Quivr-app, in Quivr-stijl. Hoe dat technisch ingebouwd wordt, bepalen we samen met Quivr.",
-            "en": "No download for students: Quivr places one banner on the dashboard, and CalmCampus opens as screens inside the Quivr app, in Quivr's own style. How that is built in technically, we decide together with Quivr."
+            "nl": "Geen download voor studenten: Quivr zou één banner op het dashboard plaatsen, en CalmCampus zou openen als schermen binnen de Quivr-app, in Quivr-stijl. Hoe dat technisch ingebouwd wordt, zou Quivr bepalen.",
+            "en": "No download for students: Quivr would place one banner on the dashboard, and CalmCampus would open as screens inside the Quivr app, in Quivr's own style. How to build that in would be up to Quivr."
           }
         },
         {
@@ -1026,27 +1026,27 @@
             "nl": [
               "Een wekelijkse welzijnscheck-in voor de eigen studenten, zonder ontwikkelkosten.",
               "Een wekelijkse reden om de app te openen.",
-              "Na de test kijken we samen naar Quivrs eigen aantal tikken op de banner, plus een korte vrijwillige feedbackvraag. Geen beloofde resultaten.",
+              "Na een test zou Quivr zijn eigen aantal tikken op de banner hebben, plus een korte vrijwillige feedbackvraag. Geen beloofde resultaten.",
               "Gemakkelijk te stoppen als studenten het niet gebruiken."
             ],
             "en": [
               "A weekly wellbeing check-in for its students, at no development cost.",
               "A weekly reason to open the app.",
-              "After the test, we look together at Quivr's own banner-tap numbers, plus a short optional feedback question. No promised outcomes.",
+              "After a test, Quivr would have its own banner-tap numbers, plus a short optional feedback question. No promised outcomes.",
               "An easy stop if students don't use it."
             ]
           }
         },
         {
           "h": {
-            "nl": "3. Een test van drie weken, met vooraf afgesproken doelen",
-            "en": "3. A three-week test, with targets agreed in advance"
+            "nl": "3. Een test van drie weken, met doelen om vooraf af te spreken",
+            "en": "3. A three-week test, with targets to agree in advance"
           }
         },
         {
           "p": {
-            "nl": "Week 0: Quivr keurt de tekst van de banner goed. Week 1 tot 3: de banner staat online, met één herinnering. Daarna beslissen we samen: behouden, aanpassen of stoppen.",
-            "en": "Week 0: Quivr approves the banner text. Weeks 1 to 3: the banner is live, with one reminder. Then we decide together: keep, adjust or stop."
+            "nl": "Week 0: Quivr zou de tekst van de banner goedkeuren. Week 1 tot 3: de banner zou online staan, met één herinnering. Daarna zou Quivr beslissen: behouden, aanpassen of stoppen.",
+            "en": "Week 0: Quivr would approve the banner text. Weeks 1 to 3: the banner would be live, with one reminder. Then Quivr would decide: keep, adjust or stop."
           }
         },
         {
@@ -1143,20 +1143,20 @@
       "blocks": [
         {
           "h": {
-            "nl": "Fase 1. Nu: geen ontwikkelwerk voor Quivr",
-            "en": "Phase 1. Now: zero development for Quivr"
+            "nl": "Fase 1. Eerst: geen ontwikkelwerk voor Quivr",
+            "en": "Phase 1. First: zero development for Quivr"
           }
         },
         {
           "list": {
             "nl": [
-              "De banner in Quivr opent CalmCampus als schermen binnen de Quivr-app.",
+              "De banner in Quivr zou CalmCampus openen als schermen binnen de Quivr-app.",
               "Als Quivr dat wil: één wekelijkse pushmelding of bannerherinnering, met de middelen die Quivr al heeft.",
               "De test van drie weken.",
               "De antwoorden blijven op de telefoon. Geen download voor studenten."
             ],
             "en": [
-              "The banner in Quivr opens CalmCampus as screens inside the Quivr app.",
+              "The banner in Quivr would open CalmCampus as screens inside the Quivr app.",
               "Optional: one weekly push or banner reminder that Quivr sends with the tools it already has.",
               "The three-week test.",
               "Answers stay on the phone. No download for students."
@@ -1328,8 +1328,8 @@
         },
         {
           "h": {
-            "nl": "Wie doet wat in fase 2",
-            "en": "Who does what in Phase 2"
+            "nl": "Wie zou wat doen in fase 2",
+            "en": "Who would do what in Phase 2"
           }
         },
         {
@@ -1400,8 +1400,8 @@
       "blocks": [
         {
           "note": {
-            "nl": "Geen download voor studenten: Quivr plaatst één banner op het dashboard, en CalmCampus opent als schermen binnen de Quivr-app, in Quivr-stijl. Hoe dat technisch ingebouwd wordt, bepalen we samen met Quivr.",
-            "en": "No download for students: Quivr places one banner on the dashboard, and CalmCampus opens as screens inside the Quivr app, in Quivr's own style. How that is built in technically, we decide together with Quivr."
+            "nl": "Geen download voor studenten: Quivr zou één banner op het dashboard plaatsen, en CalmCampus zou openen als schermen binnen de Quivr-app, in Quivr-stijl. Hoe dat technisch ingebouwd wordt, zou Quivr bepalen.",
+            "en": "No download for students: Quivr would place one banner on the dashboard, and CalmCampus would open as screens inside the Quivr app, in Quivr's own style. How to build that in would be up to Quivr."
           }
         },
         {
@@ -1448,16 +1448,12 @@
         "en": "For Quivr"
       },
       "title": {
-        "nl": "Hoe we lage betrokkenheid zoals vorig jaar vermijden",
-        "en": "How we avoid last year's low engagement"
+        "nl": "Hoe we lage betrokkenheid vermijden",
+        "en": "How we avoid low engagement"
       },
       "linkLabel": {
         "nl": "Hoe we lage betrokkenheid vermijden",
         "en": "How we avoid low engagement"
-      },
-      "lead": {
-        "nl": "Quivr vertelde ons dat een gelijkaardige campagne minder betrokkenheid kreeg dan gehoopt. We kennen de details niet, dus we beschrijven ze hier niet. Dit zijn de keuzes die we daarom maakten.",
-        "en": "Quivr told us that a similar campaign got lower engagement than hoped. We don't know its details, so we don't describe it here. These are the choices we made with that in mind."
       },
       "blocks": [
         {
@@ -1504,8 +1500,8 @@
         "en": "Three-week test"
       },
       "lead": {
-        "nl": "Een korte, afgebakende test, met vooraf afgesproken doelen en een eenvoudige beslissing op het einde.",
-        "en": "A short, bounded test, with targets agreed in advance and a simple decision at the end."
+        "nl": "Een voorstel, niet afgesproken met Quivr: een korte, afgebakende test, met doelen om vooraf af te spreken en een eenvoudige beslissing op het einde.",
+        "en": "A proposal, not agreed with Quivr: a short, bounded test, with targets to agree in advance and a simple decision at the end."
       },
       "blocks": [
         {
@@ -1516,8 +1512,8 @@
                 "en": "Week 0"
               },
               "p": {
-                "nl": "Quivr bekijkt deze preview en keurt de tekst van de banner goed (ongeveer 15 minuten voor Quivr).",
-                "en": "Quivr reviews this preview and approves the banner text (about 15 minutes for Quivr)."
+                "nl": "Quivr zou de demo bekijken en de tekst van de banner goedkeuren (ongeveer 15 minuten voor Quivr).",
+                "en": "Quivr would review the demo and approve the banner text (about 15 minutes for Quivr)."
               }
             },
             {
@@ -1597,8 +1593,8 @@
         },
         {
           "p": {
-            "nl": "Drie weken die eindigen voor de volgende examenperiode. Precieze data: af te spreken met Quivr.",
-            "en": "Three weeks that end before the next exam period. Exact dates: to confirm with Quivr."
+            "nl": "Drie weken die eindigen voor de volgende examenperiode. De precieze data zou Quivr kiezen.",
+            "en": "Three weeks that end before the next exam period. Exact dates would be up to Quivr."
           }
         },
         {
@@ -1698,15 +1694,15 @@
     }
   ],
   "share": {
-    "title": "CalmCampus × Quivr: preview",
+    "title": "CalmCampus: onofficiële Quivr-mockup",
     "description": {
-      "nl": "Een wekelijkse check-in van vier vragen, in minder dan een minuut, met de hulp van je eigen universiteit. Een preview gemaakt om door Quivr te laten bekijken: geen Quivr-functie.",
-      "en": "A weekly check-in of four questions, in less than a minute, with the help of your own university. A preview made for Quivr to review: not a Quivr feature."
+      "nl": "Een wekelijkse check-in van vier vragen, in minder dan een minuut. Een onofficiële demo, gemaakt door studenten: geen Quivr-functie en niet verbonden aan Quivr.",
+      "en": "A weekly check-in of four questions, in less than a minute. An unofficial demo made by students: not a Quivr feature and not affiliated with Quivr."
     },
     "image": "share.png",
     "imageAlt": {
-      "nl": "CalmCampus × Quivr: preview. Een wekelijkse check-in van minder dan een minuut, gemaakt om door Quivr te laten bekijken.",
-      "en": "CalmCampus × Quivr: preview. A weekly check-in of less than a minute, made for Quivr to review."
+      "nl": "CalmCampus: onofficiële Quivr-mockup. Een wekelijkse check-in van minder dan een minuut. Niet verbonden aan Quivr.",
+      "en": "CalmCampus: unofficial Quivr mockup. A weekly check-in of less than a minute. Not affiliated with Quivr."
     }
   }
 }
