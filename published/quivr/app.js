@@ -8,6 +8,8 @@ import { isoDate, weekKey, weekStart } from "./lib/week.js";
 import { SCENARIO_IDS, DEFAULT_SCENARIO, weekSignals, signalsFor, orderQuestions } from "./lib/signals.js";
 
 const $ = (id) => document.getElementById(id);
+/** The team's booking page, opened in a new tab from About. Nothing is loaded from it. */
+const BOOKING_URL = "https://calendar.app.google/NNy3jPpwusD2g5699";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const app = { base: null, config: null, store: null, pickReturn: null, pageBack: null, lang: "en", ui: {}, answers: {}, confirmDelete: false, deleted: false, fellBack: false, screen: null, tabScroll: {}, advancing: false };
@@ -342,7 +344,7 @@ function buildFrame() {
     <div class="qv-status" aria-hidden="true"><span>9:41</span><span class="qv-status-r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg></span></div>
     <header class="qv-head" id="qv-head"></header>
     <div class="qv-stage" id="qv-stage"><div class="qv-body" id="qv-body">
-      <div class="qv-scroll" id="qv-scroll"><main id="view" tabindex="-1"></main></div>
+      <div class="qv-scroll" id="qv-scroll" tabindex="0"><main id="view" tabindex="-1"></main></div>
       <div class="qv-bottom"><div id="actions" class="actions-bar"></div><p class="qv-disc" id="qv-disc"></p></div>
     </div></div>
     <nav class="qv-tabs" id="qv-tabs"></nav>`;
@@ -570,7 +572,7 @@ function viewResult(answers, { saved, example, phone, scenarioId, back } = {}) {
     : `<p class="lead">${esc(t("result.noneNoticed"))}</p>`;
   const next = lv.service && c.services[lv.service]
     ? serviceCard(lv.service)
-    : `<div class="card stack"><p>${esc(lv.minYes > 0 && c.advice ? Lt(c.advice) : t("result.steadyNext"))}</p><a class="btn sage" href="#/support">${esc(t("result.seeSupport"))}</a></div>`;
+    : `<div class="card stack"><p>${esc(lv.minYes > 0 && c.advice ? Lt(c.advice) : lv.minYes > 0 && isQuivr() ? t("qv.supportLead") : t("result.steadyNext"))}</p><a class="btn sage" href="#/support">${esc(t("result.seeSupport"))}</a></div>`;
   return `<div class="stack">
     ${back ? `<div>${backLink(back.href, back.label)}</div>` : ""}
     <div class="level-head">${isQuivr() ? `<svg class="qv-hero-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="90" cy="30" r="56"/><circle cx="108" cy="104" r="34"/></svg><span class="qv-hero-ic">${icon("sprout", 26)}</span>` : ""}<div class="row wrap"><span class="small">${esc(t(example ? "result.exampleKicker" : "result.kicker"))}</span>${pillFor(lv)}</div>
@@ -605,7 +607,7 @@ function viewResults() {
     <div>${backLink("#/about", t("checkin.back"))}</div>
     <h1>${esc(t("results.title"))}</h1>
     <p class="lead">${esc(t("results.lead"))}</p>
-    ${hasInstitutions() ? `<p class="small">${esc(t("results.forInstitution"))} <a href="#/pick">${esc(t("pick.change"))}</a></p>` : ""}
+    ${hasInstitutions() ? `<p class="small">${noUni() ? `<a href="#/pick">${esc(t("pick.title"))}</a>` : `${esc(t("results.forInstitution"))} <a href="#/pick">${esc(t("pick.change"))}</a>`}</p>` : ""}
     <ul class="level-list">${items}</ul>
     <p class="small row">${icon("siren", 18)}<span>${esc(t("results.emergencyNote"))}</span></p></div>`;
 }
@@ -711,7 +713,7 @@ function viewAbout() {
         }).join("")}</ol></section>`
     : "";
   const uni = hasInstitutions()
-    ? `<a class="link-row" href="#/pick"><span class="row">${icon("life-buoy", 20)}<span><span class="small">${esc(t("pick.current"))}</span><br><strong>${esc(typo(L(app.config.name)))}</strong></span></span><span class="small">${esc(t("pick.change"))}</span></a>`
+    ? `<a class="link-row" href="#/pick"><span class="row">${icon("life-buoy", 20)}${noUni() ? `<strong>${esc(t("pick.title"))}</strong></span>${icon("arrow-right", 18)}` : `<span><span class="small">${esc(t("pick.current"))}</span><br><strong>${esc(typo(L(app.config.name)))}</strong></span></span><span class="small">${esc(t("pick.change"))}</span>`}</a>`
     : "";
   const ap = app.base.aboutPages;
   const pages = ap?.ids?.length ? `<section class="stack"><h2>${esc(Lt(ap.heading))}</h2>${pageLinks(ap.ids)}</section>` : "";
@@ -724,12 +726,15 @@ function viewAbout() {
   return `<div class="stack">
     <h1>${esc(t(isPreview() ? "about.title" : "nav.about"))}</h1>
     ${isPreview() ? `<p class="lead">${esc(t("about.intro"))}</p>` : ""}
+    ${app.base.welcomeNote ? `<div class="card"><p>${esc(Lt(app.base.welcomeNote))}</p></div>` : ""}
     ${tryList}
     ${uni}
     ${pages}
     <h2>${esc(t("more.languageHeading"))}</h2>${langButtons("lang")}
     <div class="card stack"><h3>${esc(t("more.feedbackHeading"))}</h3><p class="small">${esc(t("more.feedbackBody"))}</p>
       <a class="btn sage" href="${esc(mail)}" data-track="feedback">${icon("mail", 20)}${esc(t("more.feedbackButton"))}</a></div>
+    <div class="card stack"><h3>${esc(t("more.talkHeading"))}</h3><p class="small">${esc(t("more.talkBody"))}</p>
+      <a class="btn sage" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">${icon("external-link", 20)}${esc(t("more.talkButton"))}</a></div>
     <a class="link-row" href="#/privacy"><span class="row">${icon("shield-check", 20)}${esc(t("more.privacyLink"))}</span>${icon("arrow-right", 18)}</a>
     ${installTip()}
     ${demo}
@@ -772,7 +777,7 @@ function pageLinks(ids) {
   return `<div class="link-list">${list.map((pg) => `<a class="link-row" href="#/${esc(pg.id)}"><span>${esc(Lt(pg.linkLabel ?? pg.title))}</span>${icon("arrow-right", 18)}</a>`).join("")}</div>`;
 }
 
-/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes. */
+/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes, link buttons. */
 function block(b) {
   if (b.h) return `<h2>${esc(Lt(b.h))}</h2>`;
   if (b.p) return `<p>${esc(Lt(b.p))}</p>`;
@@ -781,6 +786,7 @@ function block(b) {
   if (b.items) return `<ol class="timeline">${b.items.map((it) => `<li><strong>${esc(Lt(it.h))}</strong><span>${esc(Lt(it.p))}</span></li>`).join("")}</ol>`;
   if (b.box) return `<div class="card stack box">${b.box.map(block).join("")}</div>`;
   if (b.links) return pageLinks(b.links);
+  if (b.button) return `<a class="btn sage" href="${esc(b.button.href)}" target="_blank" rel="noopener">${esc(Lt(b.button.label))}</a>`;
   if (b.concept) return conceptMock(b.concept);
   if (b.frame) return frameMock(b.frame);
   if (b.table) {
@@ -841,7 +847,7 @@ function conceptMock(cn) {
     ${sc.caption ? `<p class="small">${esc(Lt(sc.caption))}</p>` : ""}</div>`;
 }
 
-/** A plainly generic phone with one CalmCampus card: how a partner app could show it. */
+/** A plainly generic phone with one CalmCampus card: how another app could show it. */
 function frameMock(f) {
   return `<figure class="mock">
     <figcaption class="mock-label">${esc(Lt(f.label))}</figcaption>

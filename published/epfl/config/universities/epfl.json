@@ -6,17 +6,24 @@
     "en": "EPFL"
   },
   "logo": {
-    "text": "EPFL",
+    "text": {
+      "fr": "Non officiel",
+      "en": "Unofficial"
+    },
     "image": null,
     "todo": "Text placeholder on purpose. Add an approved logo file only with EPFL's permission."
   },
   "preview": true,
+  "welcomeNote": {
+    "fr": "Ceci est une démo non officielle, faite par des étudiant·es. CalmCampus n'est pas affilié à l'EPFL.",
+    "en": "This is an unofficial demo made by students. CalmCampus is not affiliated with EPFL."
+  },
   "defaultLanguage": "fr",
   "languages": ["fr", "en"],
   "publicUrl": "https://uni.calmcampus.app/epfl/",
   "qr": "config/qr/epfl.svg",
   "feedback": {
-    "email": "contact@calm.braunf.com",
+    "email": "helene@calmcampus.app",
     "subject": {
       "fr": "Retour sur l'aperçu CalmCampus (EPFL)",
       "en": "Feedback on the CalmCampus preview (EPFL)"

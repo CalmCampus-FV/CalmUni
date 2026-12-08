@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the published demo copies, run by CI and by hand:  python3 scripts/check-published.py
 
-published/<demo>/ holds the exact files served at cc.braunf.com/<demo>/ (CalmWeb copies them
-into its docs/<demo>/). This checks that:
+published/<demo>/ holds the exact files Vercel serves at uni.calmcampus.app/<demo>/. This checks that:
 
 1. Every demo folder has an index.html.
 2. Every relative href/src in published/**/*.html points at a file inside the same demo folder.
@@ -27,7 +26,7 @@ for page in sorted(pub.rglob("*.html")):
     text = page.read_text()
     for ref in re.findall(r'(?:href|src)="([^"]+)"', text):
         if re.match(r"(https?:|mailto:|tel:|data:|blob:|#|/)", ref) or "{" in ref:
-            continue  # root-relative paths are served by CalmWeb (site-wide assets)
+            continue  # other hosts are checked below; root-relative paths start at published/
         target = ref.split("#")[0].split("?")[0]
         if target and not (page.parent / target).exists():
             bad.append(f"{page.relative_to(root)}: missing {ref}")

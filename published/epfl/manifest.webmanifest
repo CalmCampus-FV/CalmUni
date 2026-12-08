@@ -1,7 +1,7 @@
 {
   "name": "CalmCampus",
   "short_name": "CalmCampus",
-  "description": "A weekly check-in that gives students a general picture of how they're doing.",
+  "description": "Un check-in hebdomadaire qui donne aux étudiant·es une vue d'ensemble de comment ils et elles vont.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

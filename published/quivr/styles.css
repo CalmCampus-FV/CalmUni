@@ -220,6 +220,9 @@ main { flex: 1; padding: 8px 20px calc(var(--dock-h) + 24px); outline: none; }
 .install .h3 { gap: 10px; }
 .steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
 .install.desktop { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.install.desktop p { overflow-wrap: anywhere; }
+.install.desktop .grow { min-width: 185px; }
+a.btn[target="_blank"] { text-align: center; text-wrap: balance; }
 
 .qr { flex: none; width: 132px; height: 132px; padding: 8px; border-radius: 12px; background: #fff; image-rendering: pixelated; }
 
@@ -380,11 +383,11 @@ body.qv-mode { background: #FFF7DC; }
 .qv-note .lang { min-height: 30px; padding: 0 10px; border: 1.5px solid #fff; background: transparent; color: #fff; font: 700 11px var(--font-body); border-radius: 999px; cursor: pointer; }
 .qv-note .lang.on { background: #fff; color: #000; }
 .qv-note :focus-visible { outline-color: #fff; }
-.qv-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 8px 10px; background: var(--qv-yellow); color: #fff; }
-.qv-head h1 { font-size: 19px; font-weight: 700; color: #fff; line-height: 1.2; }
+.qv-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 8px 10px; background: var(--qv-yellow); color: #000; }
+.qv-head h1 { font-size: 19px; font-weight: 700; color: #000; line-height: 1.2; }
 .qv-head.sub h1 { font-size: 18px; }
 .qv-side { width: 40px; display: grid; place-items: center; }
-.qv-back { width: 44px; height: 44px; margin-left: -6px; display: grid; place-items: center; color: #fff; border-radius: 50%; text-decoration: none; }
+.qv-back { width: 44px; height: 44px; margin-left: -6px; display: grid; place-items: center; color: #000; border-radius: 50%; text-decoration: none; }
 .qv-back .icon { stroke-width: 2.6; }
 .qv-head :focus-visible { outline-color: #000; }
 .qv-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #F8F8F8; }
@@ -398,7 +401,7 @@ body.qv-mode { background: #FFF7DC; }
 .qv-disc { padding: 4px 14px 8px; font-size: 11px; line-height: 1.3; color: #6C6C70; text-align: center; }
 .qv-ghost .qv-scroll { overflow: hidden; }
 .qv-tabs { flex: none; display: flex; background: #fff; border-top: 1px solid #D8D8DC; padding-bottom: env(safe-area-inset-bottom); position: relative; z-index: 3; }
-.qv-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; font-size: 10.5px; color: var(--qv-grey); cursor: default; text-decoration: none; }
+.qv-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; font-size: 10.5px; color: #6C6C70; cursor: default; text-decoration: none; }
 a.qv-tab { cursor: pointer; }
 .qv-tab .icon { stroke-width: 2; }
 .qv-tab.on { color: #000; font-weight: 600; }
@@ -538,9 +541,10 @@ a.qv-tab { cursor: pointer; }
 .qv-feed > * { animation: qv-rise 0.45s var(--qv-ease) both; }
 .qv-feed > :nth-child(2) { animation-delay: 0.05s; } .qv-feed > :nth-child(3) { animation-delay: 0.1s; }
 .qv-feed > :nth-child(4) { animation-delay: 0.15s; } .qv-feed > :nth-child(5) { animation-delay: 0.2s; } .qv-feed > :nth-child(6) { animation-delay: 0.25s; }
-@keyframes qv-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Moves without fading, so text keeps its full contrast from the first frame. */
+@keyframes qv-rise { from { transform: translateY(10px); } to { transform: none; } }
 @keyframes qv-fill { from { transform: scaleX(0); } to { transform: none; } }
-@keyframes qv-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes qv-pop { from { transform: translateY(12px) scale(0.98); } to { transform: none; } }
 
 /* CalmCampus screens: same app, same surfaces */
 #quivr main { padding: 16px 14px 20px; }
@@ -600,12 +604,9 @@ a.qv-tab { cursor: pointer; }
 .qv-disc { padding: 3px 14px 6px; font-size: 10.5px; line-height: 1.28; }
 #quivr .qv-scroll { -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); }
 
-/* Round 4: white header like official Quivr. White on #FFD751 is well below WCAG AA, so only a
-   very light shadow is added (kept off the yellow itself); the focus ring stays black to stay visible. */
-.qv-head h1 { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15); }
-.qv-head .icon { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15)); }
+/* The header text is black: white on #FFD751 (1.39:1) is well below WCAG AA. */
 .qv-head :focus-visible { outline: 3px solid #000; outline-offset: 1px; }
-.qv-bell { color: #fff; }
+.qv-bell { color: #000; }
 
 /* Dashboard tab: a typographic Q (no search-style circle and handle) */
 .qv-q { display: grid; place-items: center; height: 24px; font: 700 18px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; letter-spacing: 0; }
@@ -634,3 +635,5 @@ a.pick { text-decoration: none; }
   /* The next heading waits below the soft fade instead of showing half a line at rest */
   #quivr .stack:has(> .level-head) > .card + h2 { margin-top: 30px; }
 }
+/* Keep the first and last tab labels clear of the phone frame's rounded corners. */
+@media (min-width: 600px) { .qv-tabs { padding-inline: 10px; } }

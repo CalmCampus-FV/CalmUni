@@ -8,6 +8,8 @@ import { isoDate, weekKey, weekStart } from "./lib/week.js";
 import { SCENARIO_IDS, DEFAULT_SCENARIO, weekSignals, signalsFor, orderQuestions } from "./lib/signals.js";
 
 const $ = (id) => document.getElementById(id);
+/** The team's booking page, opened in a new tab from About. Nothing is loaded from it. */
+const BOOKING_URL = "https://calendar.app.google/NNy3jPpwusD2g5699";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const app = { base: null, config: null, store: null, pickReturn: null, pageBack: null, lang: "en", ui: {}, answers: {}, confirmDelete: false, deleted: false, fellBack: false, screen: null, tabScroll: {}, advancing: false };
@@ -538,12 +540,15 @@ function viewAbout() {
   return `<div class="stack">
     <h1>${esc(t(isPreview() ? "about.title" : "nav.about"))}</h1>
     ${isPreview() ? `<p class="lead">${esc(t("about.intro"))}</p>` : ""}
+    ${app.base.welcomeNote ? `<div class="card"><p>${esc(Lt(app.base.welcomeNote))}</p></div>` : ""}
     ${tryList}
     ${uni}
     ${pages}
     <h2>${esc(t("more.languageHeading"))}</h2>${langButtons("lang")}
     <div class="card stack"><h3>${esc(t("more.feedbackHeading"))}</h3><p class="small">${esc(t("more.feedbackBody"))}</p>
       <a class="btn sage" href="${esc(mail)}" data-track="feedback">${icon("mail", 20)}${esc(t("more.feedbackButton"))}</a></div>
+    <div class="card stack"><h3>${esc(t("more.talkHeading"))}</h3><p class="small">${esc(t("more.talkBody"))}</p>
+      <a class="btn sage" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">${icon("external-link", 20)}${esc(t("more.talkButton"))}</a></div>
     <a class="link-row" href="#/privacy"><span class="row">${icon("shield-check", 20)}${esc(t("more.privacyLink"))}</span>${icon("arrow-right", 18)}</a>
     ${installTip()}
     ${demo}
@@ -581,7 +586,7 @@ function pageLinks(ids) {
   return `<div class="link-list">${list.map((pg) => `<a class="link-row" href="#/${esc(pg.id)}"><span>${esc(Lt(pg.linkLabel ?? pg.title))}</span>${icon("arrow-right", 18)}</a>`).join("")}</div>`;
 }
 
-/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes. */
+/** Blocks of a config page: headings, paragraphs, notes, lists, steps, tables, boxes, link buttons. */
 function block(b) {
   if (b.h) return `<h2>${esc(Lt(b.h))}</h2>`;
   if (b.p) return `<p>${esc(Lt(b.p))}</p>`;
@@ -590,6 +595,7 @@ function block(b) {
   if (b.items) return `<ol class="timeline">${b.items.map((it) => `<li><strong>${esc(Lt(it.h))}</strong><span>${esc(Lt(it.p))}</span></li>`).join("")}</ol>`;
   if (b.box) return `<div class="card stack box">${b.box.map(block).join("")}</div>`;
   if (b.links) return pageLinks(b.links);
+  if (b.button) return `<a class="btn sage" href="${esc(b.button.href)}" target="_blank" rel="noopener">${esc(Lt(b.button.label))}</a>`;
   if (b.concept) return conceptMock(b.concept);
   if (b.frame) return frameMock(b.frame);
   if (b.table) {

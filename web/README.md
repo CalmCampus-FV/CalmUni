@@ -11,7 +11,7 @@ npm test          # unit tests: scoring, weeks, storage, example data, phone sig
 npm run build     # check + build into dist/ (default at the root, one folder per university)
 npm run dev       # build and serve dist/ at http://localhost:8080
 npm run e2e       # end to end in WebKit and Chromium (phones, a desktop window, offline)
-E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e     # the same checks against a deployed copy
+E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e     # the same checks against a deployed copy that still matches its build
 ```
 
 Node 20+. No `npm install` is needed to build or run. Playwright is only needed for `npm run e2e` and `scripts/make-icons.mjs`; install it outside the project's dependencies with `npm i --no-save playwright && npx playwright install webkit chromium`. CI (`.github/workflows/ci.yml`, job `web`) runs check, test, build and e2e.
@@ -19,7 +19,7 @@ Node 20+. No `npm install` is needed to build or run. Playwright is only needed 
 ## Branches: one general version, one branch per university
 
 - `main` holds the general preview: the app and the `default` config ("your university", services without contact details, the European emergency number). It is what any university sees before it has its own version.
-- Each university gets its own branch, `<id>-web-demo`, created from `main`. It only adds what is specific to that university: `config/universities/<id>.json`, its QR code in `config/qr/`, `test/<id>.test.mjs` and a `HANDOFF.md` with the state of that pilot. Everything else stays identical to `main`.
+- Each university gets its own branch, `<id>-web-demo`, created from `main`. It only adds what is specific to that university: `config/universities/<id>.json`, its QR code in `config/qr/`, `test/<id>.test.mjs` and a `HANDOFF.md` with the state of that demo. Everything else stays identical to `main`.
 - App changes are made on `main` (or a feature branch into `main`) and then merged from `main` into each university branch. A university branch is never merged into `main`.
 - `npm run e2e` tests the university of the branch it runs on (the one config besides `default`, else `default`), with every expected text taken from that config.
 
@@ -31,7 +31,7 @@ Node 20+. No `npm install` is needed to build or run. Playwright is only needed 
 - **Result**: the level, what the student noticed (and how many questions were skipped), what the phone noticed in the example week the check-in was done with, one next step (a service from the config), the emergency numbers, and in a preview the next thing to try.
 - **My weeks**: the history, with the reviewer's own check-ins and the example weeks in separate groups.
 - **Support**: every service from the config and the emergency numbers.
-- **About**: "Things to try" (a five-step guide that ticks off what the reviewer has done), "Every possible result" (each level, the number of yes answers that leads to it and the service it suggests), language, feedback, privacy, Start over, and the build version.
+- **About**: "Things to try" (a five-step guide that ticks off what the reviewer has done), "Every possible result" (each level, the number of yes answers that leads to it and the service it suggests), language, feedback, a button to book a 20-minute call, privacy, Start over, and the build version.
 
 Opened inside another app's own browser (an iOS WKWebView or an Android WebView, for example from a student app's link), the app hides the home-screen steps, works without a service worker, and falls back to memory if storage is switched off. `npm run e2e` checks the check-in in both.
 
@@ -56,16 +56,16 @@ In the web preview, the result depends on the four answers and the phone data is
 8. Set `feedback.email` and `feedback.subject` (one text, or one per language). For the computer view, set `publicUrl` (the address the preview will have) and `qr` (an SVG QR code of that address in `config/qr/<id>.svg`, made once with any QR tool).
 9. Optional, for a preview that is not one university:
    - `institutions`: for students of several universities (for example a student app used across a region). Each entry has an `id`, a `name` (and optional `nameInText`, `hint`), its own `services`, `levels` and campus `emergency` numbers (shown before the config's own `emergency`, which then holds the national lines). An entry without services needs `advice`: what to do instead, shown on Support and as the next step. The student picks once ("Which university are you at?", stored as `cc:<id>:uni`) and can change it in About. Start over asks again.
-   - `pages`: extra screens at `#/<page id>` (also `#<page id>`), made of blocks: `h`, `p`, `note`, `list`, `items` (steps with `h` and `p`), `box` (blocks in a card), `links` (to other pages) and `table`. A table's `label` is `"example"` (made-up numbers, shown with the Example label) or `"target"` (with a `note` saying what the numbers are); the check refuses any other. A page can show a `frame`: a plainly generic phone with one CalmCampus `card` (`text`, `button`) and a `label` saying it is a mockup.
+   - `pages`: extra screens at `#/<page id>` (also `#<page id>`), made of blocks: `h`, `p`, `note`, `list`, `items` (steps with `h` and `p`), `box` (blocks in a card), `links` (to other pages), `button` (an outside https link, `href` and `label`, opened in a new tab) and `table`. A table's `label` is `"example"` (made-up numbers, shown with the Example label) or `"target"` (with a `note` saying what the numbers are); the check refuses any other. A page can show a `frame`: a plainly generic phone with one CalmCampus `card` (`text`, `button`) and a `label` saying it is a mockup.
    - A page block can also be a `concept`: an interactive phone mockup of something not built (screens of type `banner`, `questions`, `overview`, `permissions`), with its `label` ("Concept: not built") on every screen. It uses example data only, keeps its state in memory, and every permission switch starts off. A table can also be `"info"` (text only; the check refuses digits in it).
-   - `welcomeNote` (a card on the welcome screen), `welcomeLinks` and `aboutPages` (`heading` and page `ids`): where those pages are linked from.
+   - `welcomeNote` (a card on the welcome screen and in About; a demo named after a real organisation says here that it is unofficial and not affiliated), `welcomeLinks` and `aboutPages` (`heading` and page `ids`): where those pages are linked from.
    - `privacyNote`: the config's own privacy line, shown instead of the welcome screen's third point and at the top of the privacy page. `privacyPrinciples`: the privacy page's closing line (the shared one cites the GDPR; EPFL's config adds the Swiss nLPD).
    - `languageFromBrowser: false`: the first visit always opens in `defaultLanguage`, whatever the browser's language. `languageSwitch: "all"`: the header shows every language, with the active one marked.
    - Website buttons say when the page is not in the reader's language, for example "Open the website (Dutch only)" or "Ouvrir le site web (en anglais)": the page's language comes from its address (a `/nl/`, `/en/`, `/fr/` or `/english/` path segment), or from `contact.linkLang` (per reading language, for example `{"nl": "nl"}`) when the address does not say. `contact.linkNote` overrides the label with your own text. The link also gets `hreflang`, and `npm run e2e` fails if a page in another language has no label.
    - A `frame` can also be a page block, so it sits under its own heading.
    - `share`: the link preview when the address is pasted in an email or a chat app (`og:` and Twitter tags, in `defaultLanguage`): `title`, `description`, and optionally `image` (`config/share/<name>.png`, 1200 × 630, copied as `share.png` next to that build's `index.html` and not kept offline) with `imageAlt`. Needs `publicUrl`. The page stays `noindex`.
    - `tries`: the reviewer's guide in About, instead of the five generic steps. Each step has `id`, `href`, `h`, `p` and `marks`: it is ticked once every mark was recorded. Marks: `checkin`, `results`, `support`, `feedback`, `uni` (a university picked), `frame` (the mockup's card opened), `page:<id>` (a page opened).
-10. Add `test/<id>.test.mjs` for what matters at that university (routing, sources, emergency numbers) and a `HANDOFF.md` for the state of the pilot.
+10. Add `test/<id>.test.mjs` for what matters at that university (routing, sources, emergency numbers) and a `HANDOFF.md` for the state of that demo.
 11. Run `npm run check`. It fails on a missing translation, an unknown service, signal or page, a bad email or link, an exclamation mark, an emoji, a time in seconds (the check-in "takes less than a minute"), or a clinical word such as "disorder". TODOs show up as warnings. Then `npm test`, `npm run build` and `npm run e2e`.
 12. Run `npm run dev`, open `http://localhost:8080/<id>/` and go through About > Things to try yourself.
 13. Deploy (below).
@@ -74,18 +74,20 @@ Checklist before sending to a university: every `todo` is resolved or accepted, 
 
 ## Deploying to uni.calmcampus.app
 
-The files that go live are kept in `published/<id>/` at the root of this repo. Vercel serves them at `https://uni.calmcampus.app/<id>/` (the address in `publicUrl` and the QR codes), configured by `vercel.json` at the root of this repo. The links already sent on cc.braunf.com redirect to the same address there, so nothing is copied to another repo. From the university's branch, copy only its folder, never all of `dist/` (that would mix every university into one folder):
+The files that go live are kept in `published/<id>/` at the root of this repo. Vercel serves them at `https://uni.calmcampus.app/<id>/` (the address in `publicUrl` and the QR codes), configured by `vercel.json` at the root of this repo. The links already sent on cc.braunf.com redirect to the same address there, so nothing is copied to another repo.
+
+The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL is built from `web/unil/` on `unil-web-demo` and its `published/unil/` copy is kept in step by hand. Make the same string changes in `src/i18n/` and `config/` here, bump the `CACHE` string in that demo's `sw.js`, run `python3 scripts/check-published.py`, open a PR into `main` and merge it once CI is green.
+
+Only for a brand-new demo whose `published/<id>/` folder does not exist yet, start from a build. Copy only its own folder, never all of `dist/`:
 
 ```bash
-cd web && npm run build                       # on the university's branch
-# then, on a branch made from main:
-rm -rf published/<id> && cp -R web/dist/<id> published/<id>
-python3 scripts/check-published.py            # open a PR, CI green, squash-merge
+cd web && npm run build                       # on the new university's branch
+# then, on a branch made from main, from the root of the repo:
+test ! -e published/<id> && cp -R web/dist/<id> published/<id>
+python3 scripts/check-published.py            # add <id> to the X-Robots-Tag rule in vercel.json, open a PR, CI green, merge
 ```
 
-The general preview (the `default` config, linked from the site's home page) is published the same way, from `main` only, into `published/demo/` (copy `web/dist/` without the university folders).
-
-Vercel deploys `main` within a minute or two; then `E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e` (or `/demo/` with `E2E_UNI=default`) checks the live copy. Every preview is `noindex`: search engines index the site's home page, which links to the demo. Installed apps update themselves: the service worker fetches the new files past the browser cache, and the page reloads once the new version is ready (never during a check-in). The build version is shown at the bottom of About, so a tester can tell which build a phone runs.
+Vercel deploys `main` within a minute or two. `E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e` only fits a live copy that still matches its build; check the hand-maintained copies in a browser. Every preview is `noindex`: search engines index the site's home page, which links to the demo. Installed apps update themselves: the service worker fetches the new files past the browser cache, and the page reloads once the new version is ready (never during a check-in). The build version is shown at the bottom of About, so a tester can tell which build a phone runs.
 
 ## Accessibility
 
@@ -99,6 +101,7 @@ Vercel deploys `main` within a minute or two; then `E2E_URL=https://uni.calmcamp
 - Example weeks are written to their own key (`cc:<id>:demo`) and carry `demo: true`; the student's own check-ins never get that flag. Examples and example phone data are always labelled Example. This is the one place the product shows made-up data, as an exception to the "no synthetic data" rule, so a reviewer can see trends, adaptation and every result without waiting weeks.
 - The guide's progress (`cc:<id>:tried`) only records which preview steps were opened, on the device.
 - "Send feedback" opens a `mailto:` draft with a few neutral prompts. Nothing from the app is attached.
+- "Book a 20-minute call" is a plain link to the team's Google Calendar booking page, opened in a new tab. Nothing is loaded from Google until it is tapped.
 - Display text goes through `typography()` (`src/lib/i18n.js`): typographic apostrophes, French spacing before ? ! ; :, and no line break inside numbers, phone numbers or "24 h/24". Links never do.
 
 ## Hosting elsewhere
@@ -107,7 +110,7 @@ Vercel deploys `main` within a minute or two; then `E2E_URL=https://uni.calmcamp
 
 - Any static host works: Cloudflare Pages, Netlify, GitHub Pages, or a folder in an existing site repo.
 - Serve over HTTPS (required for install and offline).
-- `dist/_headers` sets no-cache on the service worker and a few safe headers on hosts that read the Netlify/Cloudflare format. GitHub Pages and Vercel ignore it (on uni.calmcampus.app the headers come from `vercel.json`), which is why the service worker bypasses the HTTP cache itself.
+- The build writes no header file. On uni.calmcampus.app the headers come from `vercel.json`; on another host, set `Cache-Control: no-cache` on `sw.js`. The service worker also bypasses the HTTP cache itself when it installs.
 
 ## Known limitations
 
@@ -115,4 +118,4 @@ Vercel deploys `main` within a minute or two; then `E2E_URL=https://uni.calmcamp
 - Clearing browser data deletes the answers. They are not backed up anywhere, by design.
 - Answers are not shared between a phone and a laptop.
 - Checked end to end in WebKit (iPhone SE, iPhone 14) and Chromium (Pixel 7, desktop), including offline. Emulators do not replace a pass on a real iPhone and a real Android phone before sending a version to a university.
-- cc.braunf.com runs through Cloudflare, which adds Network Error Logging headers: browsers that support it may report failed page loads to Cloudflare. It can be turned off in the Cloudflare dashboard.
+- The old cc.braunf.com links only redirect now. That redirect runs through Cloudflare, which adds Network Error Logging headers: browsers that support it may report a failed load of the old address to Cloudflare. It can be turned off in the Cloudflare dashboard.

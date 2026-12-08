@@ -19,7 +19,7 @@ Each university's version lives on its own branch, `<id>-web-demo`. `main` holds
 
 ## How a demo goes live
 
-The demos are live at [uni.calmcampus.app](https://uni.calmcampus.app/), hosted on Vercel (configured by [`vercel.json`](vercel.json)). Vercel deploys `published/` on every push to `main`, after `scripts/check-published.py` passes. To publish a demo: build here, copy the build into `published/<id>/`, open a PR and merge it. The links already sent on cc.braunf.com redirect to the same address on uni.calmcampus.app, so nothing has to be copied to another repo. Details in [AGENTS.md](AGENTS.md).
+The demos are live at [uni.calmcampus.app](https://uni.calmcampus.app/), hosted on Vercel (configured by [`vercel.json`](vercel.json)). Vercel deploys `published/` on every push to `main`, after `scripts/check-published.py` passes. The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL is built from `web/unil/` on `unil-web-demo` and its `published/unil/` copy is kept in step by hand. Open a PR into main and merge it. The links already sent on cc.braunf.com redirect to the same address on uni.calmcampus.app, so nothing has to be copied to another repo. Details in [AGENTS.md](AGENTS.md).
 
 ## Related repositories
 

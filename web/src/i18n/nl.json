@@ -47,7 +47,7 @@
   "result": {
     "kicker": "Je resultaat",
     "noticedHeading": "Wat je opmerkte",
-    "noneNoticed": "Geen van de vier signalen deze week.",
+    "noneNoticed": "Geen ja-antwoorden deze week.",
     "nextHeading": "Eén volgende stap",
     "steadyNext": "Als er iets verandert, is er ondersteuning wanneer je die wilt.",
     "seeSupport": "Bekijk waar je terechtkunt",
@@ -59,22 +59,22 @@
       "steady": {
         "pill": "Stabiel",
         "title": "Het ziet er deze week stabiel uit",
-        "body": "Je duidde geen van de vier signalen aan. Goed om te weten. Een korte check-in per week helpt je om op te merken als dat verandert."
+        "body": "Je antwoordde op geen van de vier vragen ja. Goed om te weten. Met een korte check-in per week kun je terugkijken als dat verandert."
       },
       "notice": {
-        "pill": "Eén signaal",
+        "pill": "Even stilstaan",
         "title": "Je merkte één ding op",
-        "body": "Eén van de signalen kwam deze week naar boven. Dat komt vaak voor en is een korte pauze waard. Erover praten met iemand kan het lichter maken."
+        "body": "Je antwoordde deze week op één vraag ja. Dat komt vaak voor en is een korte pauze waard. Erover praten met iemand kan het lichter maken."
       },
       "support": {
-        "pill": "Enkele signalen",
-        "title": "Er komen een paar signalen naar boven",
-        "body": "Deze week kwamen twee signalen naar boven. Dit is een goed moment om met iemand te praten voor het zich opstapelt. Eén gesprek kan je helpen om te bepalen wat je eerst doet."
+        "pill": "Een gesprek waard",
+        "title": "Een paar dingen vielen op",
+        "body": "Je antwoordde deze week op twee vragen ja. Dit kan een goed moment zijn om met iemand te praten. Eén gesprek kan je helpen om te bepalen wat je eerst doet."
       },
       "care": {
-        "pill": "Veel signalen",
+        "pill": "Zorg goed voor jezelf",
         "title": "Deze week klinkt zwaar",
-        "body": "Drie of vier signalen kwamen naar boven. Je hoeft dat niet alleen te dragen. Iemand die samen met jou naar het hele plaatje kijkt, kan helpen, en hulp vragen is heel gewoon."
+        "body": "Je antwoordde op drie of vier vragen ja. Je hoeft dat niet alleen te dragen. Iemand die samen met jou naar het hele plaatje kijkt, kan helpen, en hulp vragen is heel gewoon."
       }
     },
     "exampleKicker": "Voorbeeldresultaat",
@@ -96,10 +96,10 @@
   "history": {
     "title": "Jouw weken",
     "empty": "Nog geen check-ins. Je weken verschijnen hier na je eerste check-in.",
-    "signs": "{n} van {total} signalen",
+    "signs": "{n} van {total} keer ja",
     "weekOf": "Week van {date}",
-    "chartLabel": "Signalen per week, van oudste naar nieuwste",
-    "trendHeading": "Signalen per week",
+    "chartLabel": "Ja-antwoorden per week, van oudste naar nieuwste",
+    "trendHeading": "Ja-antwoorden per week",
     "listHeading": "Week per week",
     "open": "Open resultaat",
     "examplesNote": "De eerdere weken zijn voorbeelden, zodat je ziet hoe deze pagina er na een paar weken uitziet.",
@@ -116,6 +116,9 @@
     "feedbackHeading": "Feedback sturen",
     "feedbackBody": "Opent een e-mail aan het CalmCampus-team, met een paar vragen om je op weg te helpen. Er wordt niets uit de app bijgevoegd.",
     "feedbackButton": "Feedback sturen",
+    "talkHeading": "Praat met ons",
+    "talkBody": "Wil je zien hoe dit aan je universiteit zou kunnen werken? Plan een gesprek van 20 minuten.",
+    "talkButton": "Plan een gesprek van 20 minuten",
     "deleteHeading": "Mijn gegevens wissen",
     "deleteBody": "Verwijdert alle antwoorden en instellingen op deze telefoon. Dit kan niet ongedaan worden gemaakt.",
     "deleteButton": "Mijn gegevens wissen",
@@ -128,7 +131,7 @@
   },
   "signals": {
     "heading": "Deze week op je telefoon",
-    "simulated": "In de volledige app komt dit uit de eigen gezondheids- en schermtijdgegevens van de telefoon, vergeleken met je gewone week. Hier is het een voorbeeld.",
+    "simulated": "In de volledige app zou dit uit de eigen gezondheids- en schermtijdgegevens van de telefoon komen, vergeleken met je gewone week. Hier is het een voorbeeld.",
     "scenarioLabel": "Probeer een andere voorbeeldweek",
     "scenarios": {
       "steady": "Rustig",
@@ -159,7 +162,7 @@
       "lateScreen": "Ongeveer {value} op je telefoon na middernacht, meestal {usual}.",
       "steps": "Ongeveer {value} stappen per dag, meestal {usual}."
     },
-    "noSignal": "Geen telefoonsignaal voor deze vraag. Alleen jij kunt het zeggen.",
+    "noSignal": "Geen voorbeeldtelefoongegevens voor deze vraag. Alleen jij kunt het zeggen.",
     "youDecide": "Jij weet het best. Antwoord zoals de week aanvoelde.",
     "resultHeading": "Voorbeeldtelefoongegevens",
     "resultNone": "Niets ongewoons in slaap, laat telefoongebruik of stappen deze week.",
@@ -223,7 +226,7 @@
   },
   "about": {
     "title": "Over deze preview",
-    "intro": "CalmCampus is een wekelijkse check-in die studenten een algemeen beeld geeft van hoe het met hen gaat bij {name}. Deze preview toont hoe het zou werken. De voorbije weken en de telefoongegevens zijn voorbeelden. Je eigen antwoorden blijven op deze telefoon.",
+    "intro": "CalmCampus is een wekelijkse check-in die studenten een algemeen beeld geeft van hoe het met hen gaat. Deze preview toont hoe het zou werken bij {name}. De voorbije weken en de telefoongegevens zijn voorbeelden. Je eigen antwoorden blijven op deze telefoon.",
     "tryHeading": "Dingen om te proberen",
     "try": [
       {
