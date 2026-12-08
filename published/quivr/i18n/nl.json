@@ -15,7 +15,7 @@
   },
   "demo": {
     "label": "Voorbeeld",
-    "banner": "Verzonnen weken en telefoonsignalen.",
+    "banner": "Verzonnen weken en voorbeeldtelefoongegevens.",
     "exit": "Uitzetten",
     "toggleTitle": "Demomodus",
     "toggleOn": "Aan. Je ziet verzonnen weken. Je echte antwoorden worden apart bewaard en blijven onaangeroerd.",
@@ -63,7 +63,7 @@
       "notice": {
         "pill": "Eén signaal",
         "title": "Je merkte één ding op",
-        "body": "Eén van de signalen kwam deze week naar boven. Dat komt vaak voor en is een korte pauze waard. Er vroeg over praten maakt het vaak lichter."
+        "body": "Eén van de signalen kwam deze week naar boven. Dat komt vaak voor en is een korte pauze waard. Erover praten met iemand kan het lichter maken."
       },
       "support": {
         "pill": "Enkele signalen",
@@ -151,7 +151,7 @@
     },
     "hours": "{h} u {m} min",
     "minutes": "{m} min",
-    "noticedHeading": "Je telefoon merkte op",
+    "noticedHeading": "Voorbeeld van je telefoon",
     "hint": {
       "sleep": "Ongeveer {value} slaap per nacht, meestal {usual}.",
       "lateScreen": "Ongeveer {value} op je telefoon na middernacht, meestal {usual}.",
@@ -159,11 +159,11 @@
     },
     "noSignal": "Geen telefoonsignaal voor deze vraag. Alleen jij kunt het zeggen.",
     "youDecide": "Jij weet het best. Antwoord zoals de week aanvoelde.",
-    "resultHeading": "Wat je telefoon opmerkte",
+    "resultHeading": "Voorbeeldtelefoongegevens",
     "resultNone": "Niets ongewoons in slaap, laat telefoongebruik of stappen deze week.",
-    "resultNote": "Telefoonsignalen bepalen alleen welke vragen eerst komen. Je resultaat komt enkel uit je antwoorden.",
+    "resultNote": "In deze webpreview veranderen de voorbeeldtelefoongegevens alleen welke vraag eerst komt. De iPhone-app is ontworpen om telefoongegevens op de telefoon zelf te lezen en ze met je antwoorden te combineren tot een algemeen beeld van je week.",
     "scenarioHint": "De vragen van de check-in passen zich eraan aan.",
-    "unremarkable": "Je telefoon merkte hier niets ongewoons op.",
+    "unremarkable": "Voorbeeldtelefoongegevens: niets ongewoons voor deze vraag.",
     "redoPrompt": "Je koos een andere voorbeeldweek. Doe de check-in opnieuw om te zien hoe de vragen veranderen."
   },
   "privacy": {
@@ -209,7 +209,7 @@
     "lead": "Dit is een preview voor {name}: probeer het zoals een student het zou doen. Het duurt ongeveer vijf minuten.",
     "points": [
       "Beantwoord vier ja-of-neevragen over je week. Het duurt minder dan een minuut.",
-      "De volledige app kan ook naar slaap kijken, het belangrijkste optionele signaal. Stappen en laat telefoongebruik zijn ook optioneel. Alles staat uit tot jij het aanzet. Hier zijn het voorbeelden, niet je echte gegevens.",
+      "De iPhone-app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie. Hier zijn het voorbeelden, niet je echte gegevens.",
       "Niets wat je invult, verlaat deze telefoon."
     ],
     "start": "Start de preview",
@@ -259,7 +259,7 @@
   },
   "results": {
     "title": "Elk mogelijk resultaat",
-    "lead": "Het resultaat hangt alleen af van hoeveel van de vier vragen met ja beantwoord worden. Elk resultaat stelt één volgende stap voor. Tik op een resultaat om het te zien zoals een student het ziet.",
+    "lead": "In deze preview hangt het resultaat af van hoeveel van de vier vragen met ja beantwoord worden. Elk resultaat stelt één volgende stap voor. Tik op een resultaat om het te zien zoals een student het ziet.",
     "yes": "Ja-antwoorden: {range} van {total}",
     "suggests": "Stelt voor: {target}",
     "supportList": "de lijst met hulpmogelijkheden",
