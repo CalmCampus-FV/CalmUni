@@ -82,6 +82,7 @@ test("French only, gentle wording, no claims", () => {
   assert.ok(!/!\s*</.test(html) && !/[a-zé]\s?!\s/i.test(html), "no exclamation marks in the page");
   assert.match(html, /moins d’une minute|<html lang="fr-CH">/);
   assert.match(js, /moins d’une minute/);
+  assert.ok(!html.includes("×"), "no co-branding with UNIL");
   assert.match(html, /Ce n’est pas l’app officielle et CalmCampus n’est pas affilié à l’UNIL\./);
   assert.match(html, /<meta name="robots" content="noindex/);
   assert.match(html, /nLPD/);
