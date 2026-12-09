@@ -5,23 +5,29 @@ CalmUni is the source of truth for the CalmCampus university demos and prototype
 ## Layout
 
 - `web/` - the reviewer preview PWA (vanilla JS, no runtime deps). One JSON config per university in `web/config/universities/`. History comes from `web/` in the CalmCampus repo. See `web/README.md`.
-- `published/<demo>/` - the exact files that are live at `https://uni.calmcampus.app/<demo>/` (`quivr`, `demo`, `epfl`, `unil`), served by Vercel (`vercel.json`).
+- `web/shared/` - the CalmCampus house style for the presentation pages: `tokens.css` (colours, radii, fonts, the same values as `web/src/styles.css`), `components.css` (header with wordmark and language pill, banner, buttons, cards, disclaimer, footer, phone frame) and `fonts/` (Figtree and Caprasimo with their OFL licences). `npm run build:tuu` and `npm run build:unil` copy them into `published/tuu/`, `published/unil/` and `published/` (the landing page), so each folder stays self contained.
+- `web/unil/` - the UNIL showcase (a staff-facing page with a mockup of CalmCampus inside UNIL Campus), in French (default) and English: all text in `strings.fr.js` and `strings.en.js`, the HTML in `views.js`. Built into `published/unil/` (and the English entry page `published/unil/en/`) with `npm run build:unil`.
+- `web/tuu/` - the TUU concept page, in Dutch (default) and English: settings without text in `config.js`, all text in `strings.nl.js` and `strings.en.js`. Built into `published/tuu/` (and `published/tuu/en/`) with `npm run build:tuu`. Unlisted: noindex and not linked from any page.
+- `published/<demo>/` - the exact files that are live at `https://uni.calmcampus.app/<demo>/` (`quivr`, `demo`, `epfl`, `unil`, `tuu`), served by Vercel (`vercel.json`). `published/index.html` is the landing page, with its own copy of the shared styles and fonts.
 - `scripts/check-published.py` - checks that the published copies are complete and load nothing from other hosts.
 
 ## Branches
 
 - `main` holds the general preview (`default` config), the published copies and the repo docs.
-- Each university has its own branch `<id>-web-demo` (today `epfl-web-demo`, `quivr-web-demo`, `unil-web-demo`), made from `main`. It only adds its config, QR code, `test/<id>.test.mjs` and `web/HANDOFF.md`. Make app changes on `main` and merge `main` into the university branches, never the other way.
+- Each university has its own branch `<id>-web-demo` (today `epfl-web-demo`, `quivr-web-demo`, `unil-web-demo`), made from `main`. It only adds its config, QR code, `test/<id>.test.mjs` and `web/HANDOFF.md`. Make app changes on `main` and merge `main` into the university branches, never the other way. The UNIL showcase source now lives on `main` in `web/unil/`; `unil-web-demo` keeps an older copy and is not the source any more.
 
 ## Publishing a demo (links already sent must keep working)
 
 Vercel serves `published/` from `main` at uni.calmcampus.app. This repo is the only copy of the demos: nothing is synced to another repo.
 
-1. The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL is built from `web/unil/` on `unil-web-demo` and its `published/unil/` copy is kept in step by hand. Make the same string changes in `web/src/i18n/` and `web/config/`, so the source does not bring old text back, and bump the `CACHE` string in that demo's `sw.js` so returning visitors get the new files.
+1. The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. Make the same string changes in `web/src/i18n/` and `web/config/`, so the source does not bring old text back, and bump the `CACHE` string in that demo's `sw.js` so returning visitors get the new files. They keep their own `styles.css`; `web/test/shared.test.mjs` checks that their `:root` tokens still equal `web/shared/tokens.css`.
+   UNIL and TUU are built, not hand-edited: change `web/unil/` or `web/tuu/` (or the shared styles in `web/shared/`), then run `cd web && npm run build:unil` or `npm run build:tuu`. Each copies its folder, the shared styles and fonts into `published/<id>/` (UNIL also `config/share/unil.png` as `share.png`) and runs its tests. Both have no service worker, so there is no `CACHE` string to bump.
 2. Work on a branch from `main`, run the checks below, open a PR into `main`, CI green, then merge. Vercel deploys `main` within a minute or two.
 3. Only for a brand-new demo whose `published/<id>/` folder does not exist yet: on its university branch run `cd web && npm run check && npm test && npm run build`, then on a branch from `main` copy that one build with `cp -R web/dist/<id> published/<id>`, and add `<id>` to the `X-Robots-Tag` rule in `vercel.json`. From then on, edit the published folder directly.
 
-Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) have been sent to universities, on uni.calmcampus.app and on cc.braunf.com.
+Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/`) have been sent to universities, on uni.calmcampus.app and on cc.braunf.com. The same goes for `/tuu/`, `/unil/en/`, `/unil/?lang=en`, `/tuu/en/` and `/tuu/?lang=en`.
+
+UNIL and TUU switch language with the `.lang` pill in the page header or `?lang=en`, in memory only: they store nothing (no localStorage, cookies or IndexedDB) and their CSP has `connect-src 'none'`. The `en/index.html` entry pages are generated by the build (`web/scripts/entry-page.mjs`) for English link previews; never edit them by hand.
 
 ## Hosting: Vercel at uni.calmcampus.app
 
@@ -33,6 +39,7 @@ Never rename or remove a published folder: the URLs (`/quivr/`, `/quivr/?lang=en
 ```bash
 python3 scripts/check-published.py
 cd web && npm run check && npm test && npm run build   # then npm run e2e (needs Playwright, see web/README.md)
+cd web && npm run build:unil && npm run build:tuu      # UNIL and TUU into published/, then npm run e2e:unil && npm run e2e:tuu
 ```
 
 CI (`.github/workflows/ci.yml`) runs both on every branch. `.github/workflows/claude.yml` is the Claude Code action (write access, triggered by `@claude`); it needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret.

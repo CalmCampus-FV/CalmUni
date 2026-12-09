@@ -32,3 +32,6 @@ jobs:
           npm i --no-save playwright@1.48.2 axe-core@4.10.2
           npx playwright install --with-deps webkit chromium
           npm run e2e
+      - name: UNIL and TUU pages end-to-end (served from published/)
+        working-directory: web
+        run: npm run e2e:unil && npm run e2e:tuu

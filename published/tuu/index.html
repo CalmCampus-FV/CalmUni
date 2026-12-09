@@ -4,24 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CalmCampus: concept voor een gesprek</title>
+  <meta name="description" content="Een eerste schets van hoe CalmCampus er voor studenten van de TUU uit zou kunnen zien.">
   <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalmCampus">
+  <meta property="og:title" content="CalmCampus: concept voor een gesprek">
+  <meta property="og:description" content="Een eerste schets van hoe CalmCampus er voor studenten van de TUU uit zou kunnen zien.">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CalmCampus: concept voor een gesprek">
+  <meta name="twitter:description" content="Een eerste schets van hoe CalmCampus er voor studenten van de TUU uit zou kunnen zien.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#201E1D">
+  <meta name="theme-color" content="#F5EAD8">
   <meta name="color-scheme" content="only light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Alle tekst staat in config.js. -->
+  <!-- Alle tekst staat in strings.nl.js en strings.en.js; app.js vult de pagina. -->
   <a class="skip" href="#welkom"></a>
-  <noscript><p class="banner">Zet JavaScript aan om dit voorbeeld te bekijken.</p></noscript>
+  <header class="top"><div class="brand"><span class="wordmark">CalmCampus</span></div><span id="lang-slot"></span></header>
+  <noscript><p class="demo-banner">Zet JavaScript aan om dit voorbeeld te bekijken.</p></noscript>
   <div class="page">
     <header id="intro"></header>
     <main id="stage"><div class="phone"><div id="app"></div></div></main>
     <nav id="nav" aria-labelledby="nav-h"></nav>
   </div>
-  <footer id="footer"></footer>
+  <footer id="footer" class="foot"></footer>
   <script type="module" src="app.js"></script>
 </body>
 </html>

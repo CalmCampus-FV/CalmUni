@@ -12,6 +12,10 @@ npm run build     # check + build into dist/ (default at the root, one folder pe
 npm run dev       # build and serve dist/ at http://localhost:8080
 npm run e2e       # end to end in WebKit and Chromium (phones, a desktop window, offline)
 E2E_URL=https://uni.calmcampus.app/<id>/ npm run e2e     # the same checks against a deployed copy that still matches its build
+npm run build:unil   # UNIL showcase (unil/) into ../published/unil/, with the shared styles, then its tests
+npm run build:tuu    # TUU concept page (tuu/) into ../published/tuu/, with the shared styles, then its tests
+npm run e2e:unil     # UNIL and TUU end to end in WebKit and Chromium, served from ../published/
+npm run e2e:tuu
 ```
 
 Node 20+. No `npm install` is needed to build or run. Playwright is only needed for `npm run e2e` and `scripts/make-icons.mjs`; install it outside the project's dependencies with `npm i --no-save playwright && npx playwright install webkit chromium`. CI (`.github/workflows/ci.yml`, job `web`) runs check, test, build and e2e.
@@ -76,7 +80,9 @@ Checklist before sending to a university: every `todo` is resolved or accepted, 
 
 The files that go live are kept in `published/<id>/` at the root of this repo. Vercel serves them at `https://uni.calmcampus.app/<id>/` (the address in `publicUrl` and the QR codes), configured by `vercel.json` at the root of this repo. The links already sent on cc.braunf.com redirect to the same address there, so nothing is copied to another repo.
 
-The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL is built from `web/unil/` on `unil-web-demo` and its `published/unil/` copy is kept in step by hand. Make the same string changes in `src/i18n/` and `config/` here, bump the `CACHE` string in that demo's `sw.js`, run `python3 scripts/check-published.py`, open a PR into `main` and merge it once CI is green.
+The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. Make the same string changes in `src/i18n/` and `config/` here, bump the `CACHE` string in that demo's `sw.js`, run `python3 scripts/check-published.py`, open a PR into `main` and merge it once CI is green.
+
+UNIL and TUU are built from `unil/` and `tuu/` with `npm run build:unil` and `npm run build:tuu`: each copies its folder and the shared house styles (`shared/`: `tokens.css`, `components.css`, `fonts/`) into `published/<id>/`, writes the English entry page `published/<id>/en/index.html` (`scripts/entry-page.mjs`), then runs its tests (no service worker, so no `CACHE` string). Both are in two languages: UNIL French and English (`unil/strings.fr.js`, `unil/strings.en.js`), TUU Dutch and English (`tuu/strings.nl.js`, `tuu/strings.en.js`; the settings without text stay in `tuu/config.js`). The two files of a page must keep the same keys and placeholders, which the tests check. `?lang=en` or `/<id>/en/` opens English, the header pill switches in memory, and nothing is stored. `npm run e2e:unil` and `npm run e2e:tuu` click through them in WebKit and Chromium.
 
 Only for a brand-new demo whose `published/<id>/` folder does not exist yet, start from a build. Copy only its own folder, never all of `dist/`:
 

@@ -9,13 +9,14 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F5EAD8">
   <meta name="color-scheme" content="only light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Démo non officielle : maquette de CalmCampus dans UNIL Campus">
   <meta property="og:description" content="Une démo faite par des étudiant·es : CalmCampus intégré discrètement dans UNIL Campus. Les données ne quittent jamais le téléphone.">
   <meta property="og:url" content="https://uni.calmcampus.app/unil/">
   <meta property="og:site_name" content="CalmCampus">
   <meta property="og:locale" content="fr_CH">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:image" content="https://uni.calmcampus.app/unil/share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -24,52 +25,28 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Démo non officielle : maquette de CalmCampus dans UNIL Campus">
   <meta name="twitter:description" content="Une démo faite par des étudiant·es : CalmCampus intégré discrètement dans UNIL Campus.">
+  <link rel="alternate" hreflang="fr" href="https://uni.calmcampus.app/unil/">
+  <link rel="alternate" hreflang="en" href="https://uni.calmcampus.app/unil/en/">
   <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#maquette">Aller à la maquette</a>
-  <p class="mock-label" role="note"><strong>Maquette&#8239;:</strong> à quoi CalmCampus pourrait ressembler dans UNIL Campus. Ce n’est pas l’app officielle et CalmCampus n’est pas affilié à l’UNIL.</p>
+  <!-- Tout le texte est dans strings.fr.js et strings.en.js ; app.js remplit la page (views.js). -->
+  <a class="skip" href="#maquette"></a>
+  <header class="top"><div class="brand"><span class="wordmark">CalmCampus</span></div><span id="lang-slot"></span></header>
+  <noscript><p class="demo-banner">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p></noscript>
+  <div class="banner-row" id="banner"></div>
 
   <div class="page">
-    <header class="intro">
-      <p class="eyebrow">Démo non officielle</p>
-      <h1>Un point bien-être discret, dans UNIL Campus</h1>
-      <p class="lead">Une démo faite par des étudiant·es&#8239;: CalmCampus intégré discrètement dans UNIL Campus.</p>
-      <ul class="points">
-        <li><strong>Intégré à l’app existante.</strong> Une petite carte une fois par semaine et une rubrique «&#8239;Santé et bien-être&#8239;». Pas d’app à télécharger en plus.</li>
-        <li><strong>Avec l’équipe ou le prestataire d’UNIL Campus.</strong> Nous construirions le module, l’UNIL déciderait de l’intégration et validerait chaque texte.</li>
-        <li><strong>Les données ne quittent jamais le téléphone.</strong> Ni CalmCampus ni l’UNIL ne reçoivent de réponses ou de données.</li>
-      </ul>
-    </header>
+    <header class="intro" id="intro"></header>
 
-    <section class="sim" aria-labelledby="sim-h">
-      <h2 id="sim-h">Simuler un étudiant</h2>
-      <p class="hint">Choisissez un cas, puis touchez la carte dans le téléphone et répondez aux questions (pré-remplies selon le cas, modifiables). La rubrique «&#8239;Santé et bien-être&#8239;» est en bas de la liste de l’app.</p>
-      <fieldset class="cases">
-        <legend class="sr">Cas simulé</legend>
-        <label class="case"><input type="radio" name="case" value="A" checked><span><b>A</b> Une semaine normale</span></label>
-        <label class="case"><input type="radio" name="case" value="B"><span><b>B</b> Une semaine difficile</span></label>
-        <label class="case"><input type="radio" name="case" value="C"><span><b>C</b> Plusieurs semaines difficiles</span></label>
-        <label class="case"><input type="radio" name="case" value="D"><span><b>D</b> Refuse l’accès aux données</span></label>
-      </fieldset>
-      <div class="logic" aria-live="polite">
-        <p class="logic-title">Logique du cas <span id="case-letter">A</span></p>
-        <p id="case-logic"></p>
-      </div>
-      <div class="sim-actions">
-        <button type="button" class="btn-ghost" id="jump-result">Voir directement l’écran final</button>
-        <button type="button" class="btn-ghost" id="reset">Recommencer</button>
-      </div>
-      <p class="hint small">Les semaines précédentes et les données de sommeil sont simulées pour la démo.</p>
-      <ul class="notes small">
-        <li>Trois questions de 1 à 5 et une note facultative&#8239;: c’est un point de départ. Les questions et le ton seraient choisis avec les psychologues de l’UNIL.</li>
-        <li>Le point de la semaine est pensé pour tout le semestre, y compris les périodes plus chargées comme les examens, avec le même ton.</li>
-        <li>Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, traités uniquement sur le téléphone. Ce n’est pas encore dans la version actuelle de l’app.</li>
-      </ul>
-    </section>
+    <section class="sim card" id="sim" aria-labelledby="sim-h"></section>
 
-    <section class="stage" id="maquette" aria-label="Maquette de téléphone : UNIL Campus avec CalmCampus" tabindex="-1">
+    <section class="stage" id="maquette" tabindex="-1">
       <div class="phone">
         <div class="phone-screen" id="screen">
           <div class="status" aria-hidden="true"><span>9:41</span><span class="status-r"><i></i><i></i><i></i></span></div>
@@ -77,26 +54,13 @@
           <div id="sheet-layer" class="sheet-layer" hidden></div>
         </div>
       </div>
-      <p class="disclaimer" role="note">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p>
+      <p class="disclaimer" role="note" id="stage-disc"></p>
     </section>
 
-    <section class="offer" aria-labelledby="offer-h">
-      <h2 id="offer-h">Conditions</h2>
-      <p>Un test gratuit avec de vrais étudiant·es, aussi longtemps que l’UNIL le souhaite. Ensuite, éventuellement, une licence au prix fixé ensemble.</p>
-      <p>Les étudiant·es ne paient jamais. Aucune donnée vendue, pas de publicité.</p>
-      <h2 id="privacy-h">Protection des données</h2>
-      <p>Les réponses et les données de sommeil restent sur le téléphone de l’étudiant·e. CalmCampus et l’UNIL ne reçoivent aucune donnée personnelle. Le module est pensé pour la loi fédérale sur la protection des données (LPD, révisée en 2023, souvent appelée nLPD)&#8239;: pas de collecte, donc pas de transfert ni de traitement de notre côté.</p>
-      <p>Cette page elle-même ne contient aucun outil de suivi ni de statistiques.</p>
-      <h2 id="contact-h">Contact</h2>
-      <p><a href="mailto:helene@calmcampus.app">helene@calmcampus.app</a></p>
-      <p><a class="btn-ghost" href="https://calendar.app.google/NNy3jPpwusD2g5699" target="_blank" rel="noopener">Réserver un appel de 20 minutes</a></p>
-    </section>
+    <section class="offer" id="offer" aria-labelledby="offer-h"></section>
   </div>
 
-  <footer class="foot">
-    <p>Hélène David &amp; Florian Braùn, cofondatrice et cofondateur de CalmCampus</p>
-    <p class="small">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p>
-  </footer>
+  <footer class="foot" id="foot"></footer>
 
   <script type="module" src="app.js"></script>
 </body>

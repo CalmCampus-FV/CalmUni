@@ -637,3 +637,13 @@ a.pick { text-decoration: none; }
 }
 /* Keep the first and last tab labels clear of the phone frame's rounded corners. */
 @media (min-width: 600px) { .qv-tabs { padding-inline: 10px; } }
+
+/* House chrome around the Quivr mockup: the explanation panel, the note above the phone and the
+   line under it use the CalmCampus fonts, and the language buttons are 44 px high like the house
+   .lang pill. The Quivr colours and the app inside the phone stay as they are.
+   The note sits inside #quivr, where --font-body means the host font, so it names the house stack. */
+.qv-panel, .qv-under { font-family: var(--font-body); }
+.qv-panel h2 { font-family: var(--font-head); font-weight: 400; letter-spacing: 0; }
+.qv-panel .lang { min-height: 44px; min-width: 44px; font-family: var(--font-body); }
+.qv-note > div:first-child, .qv-note .lang { font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.qv-note .lang { min-height: 44px; min-width: 44px; }

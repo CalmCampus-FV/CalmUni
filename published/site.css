@@ -1,3 +1,8 @@
-body{font-family:system-ui,sans-serif;max-width:36rem;margin:3rem auto;padding:0 1rem;line-height:1.5;color:#2b2a28;background:#f5ead8}
-a{color:#2b5d4f}
-small{color:#5b574f}
+/* Landing page (uni.calmcampus.app/): house tokens and components come from tokens.css and components.css. */
+.top { max-width: 40rem; }
+.landing { max-width: 40rem; margin: 0 auto; padding: 24px 20px 48px; }
+.landing h1 { margin-bottom: 16px; }
+.landing p + p { margin-top: 14px; }
+.landing a:not(.btn) { color: var(--terracotta-deep); font-weight: 700; }
+.landing .disclaimer { margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--line); }
+.landing small { font-size: inherit; }

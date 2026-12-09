@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <title>CalmCampus university demos</title>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <header class="top"><div class="brand"><span class="wordmark">CalmCampus</span></div></header>
+  <main class="landing">
   <h1>CalmCampus university demos</h1>
   <p>This address hosts the demo versions of CalmCampus that we share with universities. If you received a link to a demo, please use that link.</p>
-  <p><a href="demo/">Open the general demo</a></p>
+  <p><a class="btn sm" href="demo/">Open the general demo</a></p>
   <p><a href="https://calmcampus.app/universities/">About CalmCampus for universities</a></p>
-  <p><small>We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor or your student support service. If you are in crisis, contact your local emergency number.</small></p>
+  <p class="disclaimer"><small>We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor or your student support service. If you are in crisis, contact your local emergency number.</small></p>
+  </main>
 </body>
 </html>

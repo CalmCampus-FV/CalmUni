@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo non officielle : maquette de CalmCampus dans UNIL Campus</title>
+  <meta name="description" content="Une démo faite par des étudiant·es : CalmCampus intégré discrètement dans UNIL Campus. Maquette, ce n’est pas l’app officielle.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F5EAD8">
+  <meta name="color-scheme" content="only light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Démo non officielle : maquette de CalmCampus dans UNIL Campus">
+  <meta property="og:description" content="Une démo faite par des étudiant·es : CalmCampus intégré discrètement dans UNIL Campus. Les données ne quittent jamais le téléphone.">
+  <meta property="og:url" content="https://uni.calmcampus.app/unil/">
+  <meta property="og:site_name" content="CalmCampus">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="https://uni.calmcampus.app/unil/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Démo non officielle : à quoi CalmCampus pourrait ressembler dans UNIL Campus. Maquette.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Démo non officielle : maquette de CalmCampus dans UNIL Campus">
+  <meta name="twitter:description" content="Une démo faite par des étudiant·es : CalmCampus intégré discrètement dans UNIL Campus.">
+  <link rel="alternate" hreflang="fr" href="https://uni.calmcampus.app/unil/">
+  <link rel="alternate" hreflang="en" href="https://uni.calmcampus.app/unil/en/">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Tout le texte est dans strings.fr.js et strings.en.js ; app.js remplit la page (views.js). -->
+  <a class="skip" href="#maquette"></a>
+  <header class="top"><div class="brand"><span class="wordmark">CalmCampus</span></div><span id="lang-slot"></span></header>
+  <noscript><p class="demo-banner">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p></noscript>
+  <div class="banner-row" id="banner"></div>
+
+  <div class="page">
+    <header class="intro" id="intro"></header>
+
+    <section class="sim card" id="sim" aria-labelledby="sim-h"></section>
+
+    <section class="stage" id="maquette" tabindex="-1">
+      <div class="phone">
+        <div class="phone-screen" id="screen">
+          <div class="status" aria-hidden="true"><span>9:41</span><span class="status-r"><i></i><i></i><i></i></span></div>
+          <div id="phone-view" class="phone-view"></div>
+          <div id="sheet-layer" class="sheet-layer" hidden></div>
+        </div>
+      </div>
+      <p class="disclaimer" role="note" id="stage-disc"></p>
+    </section>
+
+    <section class="offer" id="offer" aria-labelledby="offer-h"></section>
+  </div>
+
+  <footer class="foot" id="foot"></footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/(demo|epfl|quivr|unil)(/.*)?",
+      "source": "/(demo|epfl|quivr|unil|tuu)(/.*)?",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
