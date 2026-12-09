@@ -55,7 +55,8 @@ test("presentation pages: fonts and styles only from their own folder, CSP allow
     const html = readFileSync(p, "utf8");
     assert.match(html, /font-src 'self'/, p);
     assert.match(html, /style-src 'self'[;"]/, p);
-    for (const ref of html.matchAll(/<(?:link|script)\b[^>]*(?:href|src)="([^"]+)"/g)) assert.ok(!/^(https?:)?\/\//.test(ref[1]), `${p}: ${ref[1]}`);
+    // rel="alternate" only names the other language's address; it loads nothing.
+    for (const ref of html.matchAll(/<(?:link|script)\b(?![^>]*rel="alternate")[^>]*(?:href|src)="([^"]+)"/g)) assert.ok(!/^(https?:)?\/\//.test(ref[1]), `${p}: ${ref[1]}`);
     for (const f of ["tokens.css", "components.css"]) assert.match(html, new RegExp(`href="(\\.\\./)?${f}"`), `${p} loads ${f}`);
   }
   for (const dir of Object.values(PAGES))

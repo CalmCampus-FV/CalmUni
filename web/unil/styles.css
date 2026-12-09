@@ -42,7 +42,7 @@ h1 { margin: 6px 0 10px; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .sim .small { margin-top: 12px; }
 
-.stage { display: grid; justify-items: center; gap: 12px; outline: none; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; outline: none; }
 .stage .disclaimer { max-width: 380px; text-align: center; }
 
 .offer h2 + p { margin-top: 6px; }
@@ -77,6 +77,7 @@ h1 { margin: 6px 0 10px; }
 .appbar-title:focus-visible { outline: 2px solid var(--app-blue); }
 .sc { font-variant: small-caps; letter-spacing: 0.02em; }
 .appbar-btn { display: flex; align-items: center; gap: 2px; min-height: 44px; background: none; border: 0; color: var(--app-blue); font-size: 16px; padding: 0 4px; }
+@media (max-width: 360px) { .appbar-title { white-space: normal; font-size: 17px; line-height: 1.2; } }
 @media (max-width: 420px) { .appbar-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .appbar-btn { min-width: 44px; } }
 .appbar-btn .ic { width: 22px; height: 22px; stroke-width: 2.2; }
 

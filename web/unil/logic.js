@@ -35,38 +35,11 @@ export function outcome(answers, previousWeeks = []) {
   return lowRun >= 2 ? "support" : "gentle";
 }
 
-/** Les cas simulés. Les réponses sont pré-remplies ; la personne qui teste peut les changer. */
+/** Les cas simulés. Les réponses sont pré-remplies ; la personne qui teste peut les changer.
+ *  Le titre, l'explication et le contexte de sommeil de chaque cas sont dans strings.fr.js / strings.en.js (cases). */
 export const CASES = {
-  A: {
-    title: "Une semaine normale",
-    answers: { now: 4, week: 4, sleep: 4, note: "" },
-    previous: [{ low: false }, { low: false }],
-    data: { sleep: true },
-    sleepContext: "proche de d’habitude",
-    logic: "Réponses dans la moyenne : seul l’écran de remerciement s’affiche. Pas de message, pas de lien en plus.",
-  },
-  B: {
-    title: "Une semaine difficile",
-    answers: { now: 2, week: 2, sleep: 3, note: "" },
-    previous: [{ low: false }, { low: false }],
-    data: { sleep: true },
-    sleepContext: "un peu plus court que d’habitude",
-    logic: "Une seule semaine plus basse : un mot rassurant et un lien discret vers les services, sans inciter à consulter.",
-  },
-  C: {
-    title: "Plusieurs semaines difficiles",
-    answers: { now: 2, week: 2, sleep: 2, note: "" },
-    previous: [{ low: true }, { low: true }],
-    data: { sleep: true },
-    sleepContext: "plus court que d’habitude depuis trois semaines",
-    logic: "Trois semaines plus basses d’affilée (humeur et sommeil) : un mot calme dans l’esprit du cas B, un seul lien vers le guide Santé et bien-être et une petite ligne avec les numéros d’urgence. Sans pression et sans inciter à consulter.",
-  },
-  D: {
-    title: "Refuse l’accès aux données",
-    answers: { now: 4, week: 3, sleep: 4, note: "" },
-    previous: [{ low: false }, { low: false }],
-    data: { sleep: false },
-    sleepContext: null,
-    logic: "Sommeil désactivé, aucune donnée du téléphone : tout fonctionne avec les trois réponses seules. Le message suit les mêmes règles que pour les autres cas. Les données de sommeil, quand elles sont activées, ne changent jamais le message.",
-  },
+  A: { answers: { now: 4, week: 4, sleep: 4, note: "" }, previous: [{ low: false }, { low: false }], data: { sleep: true } },
+  B: { answers: { now: 2, week: 2, sleep: 3, note: "" }, previous: [{ low: false }, { low: false }], data: { sleep: true } },
+  C: { answers: { now: 2, week: 2, sleep: 2, note: "" }, previous: [{ low: true }, { low: true }], data: { sleep: true } },
+  D: { answers: { now: 4, week: 3, sleep: 4, note: "" }, previous: [{ low: false }, { low: false }], data: { sleep: false } },
 };

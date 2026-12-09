@@ -13,7 +13,7 @@ University demos and prototypes for **CalmCampus**, a weekly wellbeing check-in 
 |---|---|
 | [`web/`](web/) | The reviewer preview, an installable web app (PWA). One config file per university, no backend, no analytics. See [`web/README.md`](web/README.md) |
 | [`web/shared/`](web/shared/) | The CalmCampus house style (tokens, components, fonts) shared by the presentation pages |
-| [`web/unil/`](web/unil/), [`web/tuu/`](web/tuu/) | The UNIL showcase and the TUU concept page, built into `published/` with `npm run build:unil` and `npm run build:tuu` |
+| [`web/unil/`](web/unil/), [`web/tuu/`](web/tuu/) | The UNIL showcase (French and English) and the TUU concept page (Dutch and English), built into `published/` with `npm run build:unil` and `npm run build:tuu` |
 | [`published/`](published/) | The exact files of each live demo: [`/quivr/`](https://uni.calmcampus.app/quivr/), [`/demo/`](https://uni.calmcampus.app/demo/), [`/epfl/`](https://uni.calmcampus.app/epfl/), [`/unil/`](https://uni.calmcampus.app/unil/), and the unlisted `/tuu/` |
 | [`scripts/`](scripts/) | `check-published.py`, the check CI runs on the published copies |
 

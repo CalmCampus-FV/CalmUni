@@ -19,8 +19,13 @@ const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe
 let server, base = process.env.E2E_URL;
 if (!base) {
   server = spawn("python3", ["-m", "http.server", "8094", "--bind", "127.0.0.1", "--directory", path.join(root, "../published")], { stdio: "ignore" });
-  await new Promise((r) => setTimeout(r, 800));
+  process.on("exit", () => server.kill());
   base = "http://127.0.0.1:8094/tuu/";
+  // Wait until the server answers (up to 10 s), not a fixed delay.
+  for (let i = 0; i < 100; i++) {
+    if (await fetch(base).then((r) => r.ok, () => false)) break;
+    await new Promise((r) => setTimeout(r, 100));
+  }
 }
 const origin = new URL(base).origin;
 
@@ -31,6 +36,14 @@ const LANGS = {
     privacy: "Lees over privacy", privacyDone: "In dit voorbeeld", banner: "De TUU heeft niets afgesproken of goedgekeurd.",
     more: "Meer informatie", noLink: "Link nog niet ingevuld", unlinked: ["Mentoraat", "Studentenpastor"],
     lead: { none: "geen vragen beantwoord", light: "goed te doen was", heavy: "veel van u vroeg", mixed: "twee kanten" },
+    title: "CalmCampus: concept voor een gesprek",
+  },
+  en: {
+    url: "en/", html: "en", start: "Start the check-in", step: (n) => `Question ${n} of 4`, week: "See your week", help: "See support at the TUU",
+    privacy: "Read about privacy", privacyDone: "In this example", banner: "The TUU has not agreed to or approved anything.",
+    more: "More information", noLink: "Link not added yet", unlinked: ["Mentoring (Mentoraat)", "Student chaplain (Studentenpastor)"],
+    lead: { none: "did not answer any questions", light: "manageable week", heavy: "asked a lot of you", mixed: "two sides" },
+    title: "CalmCampus: concept for a conversation",
   },
 };
 const LINKS = ["https://tuu.nl/contact/", "https://tuu.nl/over-ons/bestuur-en-organisatie/", "https://www.113.nl/"];
@@ -71,6 +84,7 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
     page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) fail(where, `request to ${r.url()}`); });
     await page.goto(base + L.url);
     if ((await page.locator("html").getAttribute("lang")) !== L.html) fail(where, "html lang");
+    if ((await page.title()) !== L.title) fail(where, "title");
     await audit(page, `${where} welkom`, L);
     await page.click(`text=${L.start}`);
     for (let i = 0; i < 4; i++) {
@@ -105,6 +119,32 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
     for (const link of await page.locator("#nav ol a").all()) { await link.click(); await page.waitForTimeout(20); }
     const store = await page.evaluate(async () => ({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie, idb: indexedDB.databases ? (await indexedDB.databases()).length : 0 }));
     if (store.ls || store.ss || store.ck || store.idb || (await ctx.cookies()).length) fail(where, `stored data ${JSON.stringify(store)}`);
+    if (sc === SCENARIOS[2]) {
+      // The language button, by keyboard: same screen, answers and switches; html lang, title, meta change;
+      // focus stays on the button. Also ?lang=en on /tuu/ opens English.
+      const other = lang === "nl" ? LANGS.en : LANGS.nl;
+      await page.goto(base + L.url + "#checkin");
+      await page.click('label.opt:has(input[value="no"])');
+      await page.click("#nav ol li:nth-child(3) a");
+      await page.locator(".sw").nth(1).click();
+      await page.click("#nav ol li:nth-child(2) a");
+      await page.locator("#lang-toggle").focus();
+      await page.keyboard.press("Enter");
+      const after = await page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title, focus: document.activeElement?.id, hash: location.hash,
+        og: document.querySelector('meta[property="og:title"]').content, checked: document.querySelector('input[name="answer"]:checked')?.value, step: document.querySelector(".step")?.textContent }));
+      if (after.lang !== other.html || after.title !== other.title || after.og !== other.title || after.focus !== "lang-toggle" || after.hash !== "#checkin" || after.checked !== "no" || after.step !== other.step(1))
+        fail(where, `language switch: ${JSON.stringify(after)}`);
+      await audit(page, `${where} after switch`, other);
+      await page.click("#nav ol li:nth-child(3) a");
+      if ((await page.locator('.sw[aria-checked="false"]').count()) !== 1) fail(where, "language switch lost the phone-data switches");
+      await page.locator("#lang-toggle").focus();
+      await page.keyboard.press("Space");
+      if ((await page.locator("html").getAttribute("lang")) !== L.html) fail(where, "switching back with Space");
+      if (lang === "nl") {
+        await page.goto(base + "?lang=en");
+        if ((await page.locator("html").getAttribute("lang")) !== "en" || !(await page.locator("body").innerText()).includes(LANGS.en.banner)) fail(where, "?lang=en");
+      }
+    }
     if (sc === SCENARIOS[0]) {
       // Keyboard: every tab stop shows a visible outline.
       await page.goto(base + L.url + "#welkom");

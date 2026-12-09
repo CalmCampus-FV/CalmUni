@@ -78,3 +78,6 @@ fieldset { border: 0; min-width: 0; }
   .scroll { flex: 1; min-height: 0; overflow-y: auto; }
 }
 @media (max-width: 799px) { .phone { width: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; } }
+
+/* Taal van een gelinkte pagina als die anders is dan deze pagina (Engelse versie: NL) */
+.lang-tag { font-size: 11px; font-weight: 700; border: 1.5px solid currentColor; border-radius: 4px; padding: 0 4px; line-height: 1.4; }

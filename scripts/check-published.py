@@ -8,7 +8,8 @@ published/<demo>/ holds the exact files Vercel serves at uni.calmcampus.app/<dem
 2. Every relative href/src in published/**/*.html points at a file inside the same demo folder.
 3. No page or stylesheet loads anything from another host (plain <a href> links are fine).
 4. No wording CalmCampus does not use ("early signs" and its French and Dutch forms, "stop burnout",
-   detection claims, em dashes) in any page, script, string file or manifest.
+   detection claims, em dashes) in any page, script, string file or manifest, in every language: this
+   includes the UNIL and TUU string modules (strings.*.js) and the en/ entry pages.
 """
 import pathlib, re, sys
 
