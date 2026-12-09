@@ -16,12 +16,15 @@ const walk = (d, base = d) => readdirSync(d).filter((f) => f !== ".DS_Store").fl
 const bytes = (p) => readFileSync(p);
 const PAGES = { landing: pub, tuu: path.join(pub, "tuu"), unil: path.join(pub, "unil") };
 const SHARED_FILES = walk(shared);
+// The university accent layer: copied to the university demos (tuu, unil; epfl by hand), never to the landing page.
+const UNI_ONLY = ["cobrand.css"];
+const HOUSE_FILES = SHARED_FILES.filter((f) => !UNI_ONLY.includes(f));
 
 const tokens = (css) => Object.fromEntries([...(css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const SHARED_TOKENS = tokens(readFileSync(path.join(shared, "tokens.css"), "utf8"));
 
 test("web/shared has the tokens, the components and the two fonts with their licences", () => {
-  assert.deepEqual(SHARED_FILES, ["components.css", "fonts/OFL-caprasimo.txt", "fonts/OFL-figtree.txt", "fonts/caprasimo-latin-400-normal.woff2", "fonts/figtree-latin-wght-normal.woff2", "tokens.css"]);
+  assert.deepEqual(SHARED_FILES, ["cobrand.css", "components.css", "fonts/OFL-caprasimo.txt", "fonts/OFL-figtree.txt", "fonts/caprasimo-latin-400-normal.woff2", "fonts/figtree-latin-wght-normal.woff2", "tokens.css"]);
   for (const f of readdirSync(path.join(shared, "fonts"))) assert.ok(bytes(path.join(shared, "fonts", f)).equals(bytes(path.join(web, "src/fonts", f))), `${f} is the PWA's file`);
   assert.deepEqual(Object.keys(SHARED_TOKENS), ["--cream", "--sand", "--terracotta", "--terracotta-deep", "--sage", "--sage-deep", "--ink", "--ink-soft", "--line", "--radius", "--radius-sm", "--font-head", "--font-body"]);
 });
@@ -33,9 +36,14 @@ test("the shared tokens are the PWA's tokens (source and the three published PWA
   }
 });
 
-test("published/, published/tuu/ and published/unil/ carry an exact copy of web/shared", () => {
+test("published/, published/tuu/ and published/unil/ carry an exact copy of web/shared; cobrand.css only in the university demos", () => {
   for (const [name, dir] of Object.entries(PAGES))
-    for (const f of SHARED_FILES) assert.ok(existsSync(path.join(dir, f)) && bytes(path.join(dir, f)).equals(bytes(path.join(shared, f))), `${name}: ${f} (run npm run build:shared)`);
+    for (const f of name === "landing" ? HOUSE_FILES : SHARED_FILES) assert.ok(existsSync(path.join(dir, f)) && bytes(path.join(dir, f)).equals(bytes(path.join(shared, f))), `${name}: ${f} (run npm run build:shared)`);
+  for (const f of UNI_ONLY) {
+    assert.ok(!existsSync(path.join(pub, f)), `landing: no ${f}`);
+    assert.ok(!readFileSync(path.join(pub, "index.html"), "utf8").includes(f), `landing does not load ${f}`);
+    assert.ok(bytes(path.join(pub, "epfl", f)).equals(bytes(path.join(shared, f))), `epfl: ${f} is an exact copy`);
+  }
 });
 
 test("house colours: text pairs pass WCAG AA 4.5:1", () => {
@@ -66,7 +74,7 @@ test("presentation pages: fonts and styles only from their own folder, CSP allow
 
 test("every file of the landing page, UNIL and TUU is used or there on purpose", () => {
   const ON_PURPOSE = /^(fonts\/OFL-[\w-]+\.txt|share\.png|en\/index\.html)$/; // licences; link preview (og:image); English entry page
-  const own = { landing: ["index.html", "site.css", ...SHARED_FILES], tuu: walk(PAGES.tuu), unil: walk(PAGES.unil) };
+  const own = { landing: ["index.html", "site.css", ...HOUSE_FILES], tuu: walk(PAGES.tuu), unil: walk(PAGES.unil) };
   for (const [name, dir] of Object.entries(PAGES)) {
     const text = own[name].filter((f) => /\.(html|css|js)$/.test(f)).map((f) => readFileSync(path.join(dir, f), "utf8")).join("\n");
     for (const f of own[name]) {

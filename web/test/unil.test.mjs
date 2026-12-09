@@ -258,7 +258,7 @@ test("language: French by default, ?lang=en or /unil/en/ for English, one button
 test("published/unil is web/unil plus share.png, the shared house styles and en/index.html (npm run build:unil)", () => {
   const pubDir = path.join(dir, "../../published/unil");
   const own = readdirSync(dir).filter((f) => f !== ".DS_Store");
-  const SHARED = ["components.css", "fonts", "tokens.css"]; // copied from web/shared, checked by shared.test.mjs
+  const SHARED = ["cobrand.css", "components.css", "fonts", "tokens.css"]; // copied from web/shared, checked by shared.test.mjs
   assert.deepEqual(readdirSync(pubDir).filter((f) => f !== ".DS_Store" && !SHARED.includes(f)).sort(), [...own, "en", "share.png"].sort());
   for (const f of own.filter((f) => !statSync(path.join(dir, f)).isDirectory())) assert.equal(readFileSync(path.join(pubDir, f), "utf8"), read(f), f);
   assert.ok(readFileSync(path.join(pubDir, "share.png")).equals(readFileSync(path.join(dir, "../config/share/unil.png"))), "share.png");

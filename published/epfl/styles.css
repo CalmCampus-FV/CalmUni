@@ -261,3 +261,8 @@ a.btn[target="_blank"] { text-align: center; text-wrap: balance; }
 /* Narrow phones: keep "Non officiel" on one line. */
 .uni-chip { white-space: nowrap; }
 @media (max-width: 359px) { .brand { gap: 5px; } .uni-chip { padding-inline: 6px; font-size: 11px; letter-spacing: 0; } }
+/* University accent (cobrand.css, data-uni on body): the reviewer guide numbers and the next step
+   take the EPFL colour. The week chart keeps its level colours, which carry meaning. */
+body[data-uni] .try .num,
+body[data-uni] .try .num.done { background: var(--uni-strong); color: var(--uni-on-strong); }
+body[data-uni] .next-try { border-color: var(--uni-strong); }

@@ -1,0 +1,77 @@
+/* University accent layer for the unofficial university demos (UNIL, TUU, EPFL).
+   CalmCampus stays the base: cream, sand, ink, terracotta buttons, Caprasimo and Figtree, the
+   wordmark. The university shows only as colour: a top stripe, a soft wash, the selected and
+   progress fills, the phone bezel and the demo banner. Colours read from each university's public
+   identity pages or live site, no logos, no images, fonts unchanged.
+   A page picks its university with <body data-uni="id">; without it nothing changes.
+   Load after tokens.css and components.css, before the page's own styles.css.
+
+   --uni-accent     brand colour, decoration only (stripe), never behind small text
+   --uni-strong     fill behind text (with --uni-on-strong), and text on cream and sand, 4.5:1 or more
+   --uni-on-strong  text and icons on --uni-strong
+   --uni-deep       darkest brand colour: phone bezel and banner, cream text on it
+   --uni-tint       pale wash at the top of the page, ink on it 4.5:1 or more
+   web/test/cobrand.test.mjs checks every pair. */
+
+/* Default: the house look, so a page without data-uni looks as before. */
+body {
+  --uni-accent: var(--sage);
+  --uni-strong: var(--sage);
+  --uni-on-strong: var(--ink);
+  --uni-deep: var(--ink);
+  --uni-tint: var(--cream);
+}
+
+/* UNIL web palette (uBlue, uBlueDark, uBlueLight at 30% over cream): https://brandbook-unil.ch/chapter/couleurs/ */
+body[data-uni="unil"] {
+  --uni-accent: #0037EB;
+  --uni-strong: #0037EB;
+  --uni-on-strong: #FFFFFF;
+  --uni-deep: #002664;
+  --uni-tint: #D6E7E4;
+}
+
+/* EPFL brand guidelines (Rouge, Groseille, Taupe, Rouge at 7% over cream): https://www.epfl.ch/about/overview/identity/ */
+body[data-uni="epfl"] {
+  --uni-accent: #FF0000;
+  --uni-strong: #B51F1F;
+  --uni-on-strong: #FFFFFF;
+  --uni-deep: #413D3A;
+  --uni-tint: #F6DAC9;
+}
+
+/* TUU colours read from the live site, not an official brand guide: https://tuu.nl/wp-content/themes/tuutrecht/style.css */
+body[data-uni="tuu"] {
+  --uni-accent: #E8492C;
+  --uni-strong: #1F4464;
+  --uni-on-strong: #FFFFFF;
+  --uni-deep: #172D38;
+  --uni-tint: #F4DAC7;
+}
+
+/* ---------- Page: stripe along the top and a soft wash that fades to cream ---------- */
+body[data-uni] { background: linear-gradient(var(--uni-tint), var(--cream) 360px) top left / 100% 360px no-repeat, var(--cream); }
+/* Absolute, so it takes no room and scrolls away with the page; left and right 0, so no sideways scroll. */
+body[data-uni]::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; z-index: 30;
+  background: var(--uni-accent); pointer-events: none;
+}
+
+/* ---------- Fills that were sage: progress, selected answers and cases, switches, nav ---------- */
+body[data-uni] .progress i.on,
+body[data-uni] .sw[aria-checked="true"] { background: var(--uni-strong); }
+body[data-uni] .sw[aria-checked="true"] span { background: var(--uni-on-strong); }
+body[data-uni] .opt input:checked + span,
+body[data-uni] .answers .btn.picked,
+body[data-uni] .btn.sage,
+body[data-uni] .lang.on { background: var(--uni-strong); color: var(--uni-on-strong); }
+/* A cream ring inside the selected fills keeps the ink focus ring readable next to dark fills. */
+body[data-uni] .opt input:checked:focus-visible + span,
+body[data-uni] .answers .btn.picked:focus-visible,
+body[data-uni] .btn.sage:focus-visible { box-shadow: inset 0 0 0 2px var(--cream); }
+
+/* ---------- Phone bezel and demo banners ---------- */
+/* :where keeps the bezel rule as weak as .phone, so a page can still drop the bezel (TUU below 800px). */
+:where(body[data-uni]) .phone { background: var(--uni-deep); }
+body[data-uni] .demo-banner,
+body[data-uni] .pill.demo { background: var(--uni-deep); color: var(--cream); }
