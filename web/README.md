@@ -20,10 +20,11 @@ npm run e2e:tuu
 
 Node 20+. No `npm install` is needed to build or run. Playwright is only needed for `npm run e2e` and `scripts/make-icons.mjs`; install it outside the project's dependencies with `npm i --no-save playwright && npx playwright install webkit chromium`. CI (`.github/workflows/ci.yml`, job `web`) runs check, test, build and e2e.
 
-## Branches: one general version, one branch per university
+## Branches: one general version, one branch per university config
 
 - `main` holds the general preview: the app and the `default` config ("your university", services without contact details, the European emergency number). It is what any university sees before it has its own version.
-- Each university gets its own branch, `<id>-web-demo`, created from `main`. It only adds what is specific to that university: `config/universities/<id>.json`, its QR code in `config/qr/`, `test/<id>.test.mjs` and a `HANDOFF.md` with the state of that demo. Everything else stays identical to `main`.
+- Each university that uses the reviewer preview as a config gets its own branch, `<id>-web-demo`, created from `main`. It only adds what is specific to that university: `config/universities/<id>.json`, its QR code in `config/qr/`, `test/<id>.test.mjs` and a `HANDOFF.md` with the state of that demo. Everything else stays identical to `main`.
+- UNIL and TUU are presentation pages, not configs of the reviewer preview. They live on `main` under `web/unil/` and `web/tuu/`, use the shared house styles in `web/shared/`, and are built with `npm run build:unil` and `npm run build:tuu`.
 - App changes are made on `main` (or a feature branch into `main`) and then merged from `main` into each university branch. A university branch is never merged into `main`.
 - `npm run e2e` tests the university of the branch it runs on (the one config besides `default`, else `default`), with every expected text taken from that config.
 

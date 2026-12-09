@@ -205,9 +205,28 @@ test("services link to unil.ch pages in the page's language, in a new tab, with 
     assert.equal(h.split(`target="_blank" rel="noopener noreferrer" hreflang="${l}"`).length - 1, 6);
     assert.equal(h.split(`<span class="lang-tag" aria-hidden="true">${l.toUpperCase()}</span>`).length - 1, 6);
     assert.ok(h.includes(STRINGS[l].link.sr));
-    for (const s of SERVICES) assert.ok(h.includes(s.name.replace("’", "’")), `${l}: ${s.name} keeps its name`);
+    // The French name is always shown in full; in English a name already ending in "(SASME)" or "(SOC)"
+    // takes its gloss inside that bracket: "Consultations sociales (SASME, social counselling)".
+    for (const s of SERVICES) {
+      assert.ok(s.nameEn.startsWith(s.name.replace(/\)$/, "")), `${s.id}: the English name starts with the French name`);
+      assert.ok(h.includes(`<h4 class="svc-h">${l === "en" ? s.nameEn : s.name}</h4>`), `${l}: ${s.name} keeps its name`);
+    }
     for (const n of ["021 692 25 77", "consult.psy-unil@chuv.ch", "021 692 60 30", "021 692 21 30", "021 692 20 00", "0848 133 133", ">144<"]) assert.ok(h.includes(n), `${l}: ${n}`);
   }
+  // English: the French name, then a short English gloss in brackets; French: the name alone.
+  const GLOSSES = [
+    "Accueil Santé (nursing consultations)",
+    "Consultation psychothérapeutique (psychotherapy consultation)",
+    "Consultations sociales (SASME, social counselling)",
+    "Aides financières de l’UNIL (SASME, financial aid)",
+    "Service d’orientation et carrières (SOC, vocational guidance and careers)",
+  ];
+  assert.deepEqual(SERVICES.map((s) => s.nameEn), GLOSSES);
+  const guideEn = renderHealth(en, stateFor("B"), "en"), guideFr = renderHealth(fr, stateFor("B"), "fr");
+  for (const g of GLOSSES) assert.ok(guideEn.includes(`<h4 class="svc-h">${g}</h4>`), `en guide: ${g}`);
+  for (const s of SERVICES) assert.ok(guideFr.includes(`<h4 class="svc-h">${s.name}</h4>`), `fr guide: ${s.name} alone`);
+  for (const g of GLOSSES) assert.ok(!visible("fr").includes(g), `fr: no gloss ${g}`);
+  assert.ok(!/nursing|psychotherapy|counselling|financial aid|vocational/i.test(textOnly(visible("fr"))), "fr: no English gloss anywhere");
   for (const l of LANGUAGES) assert.ok(!/https?:\/\/(?!www\.unil\.ch|uni\.calmcampus\.app|calendar\.app\.google\/NNy3jPpwusD2g5699")[a-z]/.test(visible(l)), `${l}: no other site is linked or loaded, except the booking link`);
   for (const f of ["app.js", "views.js", "logic.js", "index.html"]) assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|import\(/.test(read(f)), `${f}: no network, no storage`);
 });

@@ -42,16 +42,17 @@ const P = {
 const icon = (n, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 
 // ---------- Services de l'UNIL (vérifiés sur unil.ch le 18.11.2026, voir HANDOFF.md) ----------
-// Les noms, numéros, e-mails et pages ne se traduisent pas. Chaque page existe en français et en
+// Les noms, numéros, e-mails et pages ne se traduisent pas ; en anglais, le nom français est suivi
+// d'une courte explication entre parenthèses (nameEn). Chaque page existe en français et en
 // anglais sous le même chemin (vérifié le 9.12.2026, HTTP 200, même service) : la version anglaise
 // du site renvoie vers /unil/en/home/.
 export const unilHome = (lang) => `https://www.unil.ch/unil/${lang}/home/`;
 export const SERVICES = [
-  { id: "sante", name: "Accueil Santé", contact: [{ t: "021 692 25 77", tel: "+41216922577" }, { t: "accueilsante@unil.ch", mail: "accueilsante@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/sante.html" },
-  { id: "psy", name: "Consultation psychothérapeutique", contact: [{ t: "consult.psy-unil@chuv.ch", mail: "consult.psy-unil@chuv.ch" }], path: "menuinst/campus/aides-et-soutiens/sante/sante-mentale.html" },
-  { id: "social", name: "Consultations sociales (SASME)", contact: [{ t: "021 692 60 30", tel: "+41216926030" }, { t: "affaires.sociales@unil.ch", mail: "affaires.sociales@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/soutien-social.html" },
-  { id: "finance", name: "Aides financières de l’UNIL (SASME)", contact: [{ t: "affaires.sociales@unil.ch", mail: "affaires.sociales@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/aides-financieres-et-administratives/aides-financieres-unil.html" },
-  { id: "soc", name: "Service d’orientation et carrières (SOC)", contact: [{ t: "021 692 21 30", tel: "+41216922130" }, { t: "orientation@unil.ch", mail: "orientation@unil.ch" }], path: "menuinst/universite/organisation-universite/unites-et-services/service-orientation-et-carrieres.html" },
+  { id: "sante", name: "Accueil Santé", nameEn: "Accueil Santé (nursing consultations)", contact: [{ t: "021 692 25 77", tel: "+41216922577" }, { t: "accueilsante@unil.ch", mail: "accueilsante@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/sante.html" },
+  { id: "psy", name: "Consultation psychothérapeutique", nameEn: "Consultation psychothérapeutique (psychotherapy consultation)", contact: [{ t: "consult.psy-unil@chuv.ch", mail: "consult.psy-unil@chuv.ch" }], path: "menuinst/campus/aides-et-soutiens/sante/sante-mentale.html" },
+  { id: "social", name: "Consultations sociales (SASME)", nameEn: "Consultations sociales (SASME, social counselling)", contact: [{ t: "021 692 60 30", tel: "+41216926030" }, { t: "affaires.sociales@unil.ch", mail: "affaires.sociales@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/soutien-social.html" },
+  { id: "finance", name: "Aides financières de l’UNIL (SASME)", nameEn: "Aides financières de l’UNIL (SASME, financial aid)", contact: [{ t: "affaires.sociales@unil.ch", mail: "affaires.sociales@unil.ch" }], path: "menuinst/campus/aides-et-soutiens/aides-financieres-et-administratives/aides-financieres-unil.html" },
+  { id: "soc", name: "Service d’orientation et carrières (SOC)", nameEn: "Service d’orientation et carrières (SOC, vocational guidance and careers)", contact: [{ t: "021 692 21 30", tel: "+41216922130" }, { t: "orientation@unil.ch", mail: "orientation@unil.ch" }], path: "menuinst/universite/organisation-universite/unites-et-services/service-orientation-et-carrieres.html" },
 ];
 export const URGENCES_PATH = "urgences.html";
 export const EMERGENCY = [
@@ -163,7 +164,7 @@ const contactLinks = (s) => s.contact.map((c) => (c.tel ? `<a href="tel:${c.tel}
 /** Lien vers unil.ch dans la langue de la page, avec la langue de la page liée affichée et lue. */
 const pageLink = (S, lang, path, text = S.link.page) =>
   `<a class="ext" href="${unilHome(lang)}${path}" target="_blank" rel="noopener noreferrer" hreflang="${lang}">${esc(text)}<span class="lang-tag" aria-hidden="true">${esc(S.link.badge)}</span>${icon("out", "ic ext-ic")}<span class="sr"> ${esc(S.link.sr)}</span></a>`;
-const serviceCard = (S, lang, s) => `<li class="svc"><h4 class="svc-h">${esc(s.name)}</h4><p>${esc(S.services[s.id])}</p><p class="svc-c">${contactLinks(s)}</p><p>${pageLink(S, lang, s.path)}</p></li>`;
+const serviceCard = (S, lang, s) => `<li class="svc"><h4 class="svc-h">${esc(lang === "en" ? s.nameEn ?? s.name : s.name)}</h4><p>${esc(S.services[s.id])}</p><p class="svc-c">${contactLinks(s)}</p><p>${pageLink(S, lang, s.path)}</p></li>`;
 
 function switchRow(state, key, label, desc) {
   const on = !!state.data[key];

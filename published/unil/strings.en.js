@@ -157,7 +157,7 @@ export default {
     title: "Thank you.",
     stays: "Your answers stay on your phone.",
     calm: "See you next week.",
-    gentle: "A difficult week happens.",
+    gentle: "Difficult weeks happen.",
     gentleText: "If you would like to talk about it, UNIL offers free and confidential services.",
     gentleLink: "See UNIL services",
     support: "These last few weeks seem heavier than usual.",
