@@ -124,8 +124,8 @@ function renderHome() {
           <h3 id="cc-card-h">Votre point bien-être de la semaine</h3>
           <p>Trois questions et une note facultative, moins d’une minute. Vos réponses restent sur votre téléphone.</p>
           <div class="cc-card-actions">
-            <button type="button" class="app-btn" data-act="open">Commencer</button>
-            <button type="button" class="app-link" data-act="later">Plus tard</button>
+            <button type="button" class="btn sm" data-act="open">Commencer</button>
+            <button type="button" class="btn-link" data-act="later">Plus tard</button>
           </div>
         </div>
       </div>` : ""}
@@ -144,7 +144,7 @@ function contactLinks(s) {
     : `<a href="mailto:${c.mail}">${esc(c.t)}</a>`).join(" · ");
 }
 const pageLink = (url, text = "Page de l’UNIL") =>
-  `<a class="ext" href="${url}" target="_blank" rel="noopener noreferrer" hreflang="fr">${text}<span class="lang" aria-hidden="true">FR</span>${icon("out", "ic ext-ic")}<span class="sr"> (unil.ch, en français, s’ouvre dans un nouvel onglet)</span></a>`;
+  `<a class="ext" href="${url}" target="_blank" rel="noopener noreferrer" hreflang="fr">${text}<span class="lang-tag" aria-hidden="true">FR</span>${icon("out", "ic ext-ic")}<span class="sr"> (unil.ch, en français, s’ouvre dans un nouvel onglet)</span></a>`;
 
 function serviceCard(s, h = "h4") {
   return `<li class="svc"><${h} class="svc-h">${esc(s.name)}</${h}><p>${esc(s.what)}</p><p class="svc-c">${contactLinks(s)}</p><p>${pageLink(s.url)}</p></li>`;
@@ -166,7 +166,7 @@ function renderHealth() {
       <p>Un point de moins d’une minute par semaine, pour faire le point sur comment vous allez. Cette page liste aussi les services existants de l’UNIL, que vous pouvez ouvrir si vous le souhaitez.</p>
       ${state.done
         ? `<p class="done-note">Point de la semaine fait. Le prochain vous sera proposé la semaine prochaine.</p>`
-        : `<button type="button" class="app-btn wide" data-act="open">Faire le point de la semaine</button>`}
+        : `<button type="button" class="btn cc-wide" data-act="open">Faire le point de la semaine</button>`}
       <p class="phone-live sr" aria-live="polite">${esc(state.announce)}</p>
 
       <h3 class="sec-h">Les services de l’UNIL</h3>
@@ -230,8 +230,8 @@ function renderQuestion(i) {
     <div class="progress" data-step="${i + 1}" aria-hidden="true"><span></span></div>
     ${body}
     <div class="sheet-actions">
-      ${i > 0 ? `<button type="button" class="app-link" data-act="prev">Retour</button>` : "<span></span>"}
-      <button type="button" class="app-btn" data-act="${last ? "finish" : "next"}">${last ? "Terminer" : answered ? "Suivant" : "Passer"}</button>
+      ${i > 0 ? `<button type="button" class="btn-link" data-act="prev">Retour</button>` : "<span></span>"}
+      <button type="button" class="btn sm" data-act="${last ? "finish" : "next"}">${last ? "Terminer" : answered ? "Suivant" : "Passer"}</button>
     </div>`;
 }
 
@@ -241,10 +241,10 @@ function renderThanks() {
     calm: `<p>À la semaine prochaine.</p>`,
     gentle: `<p class="msg">Une semaine difficile, ça arrive.</p>
       <p>Si vous avez envie d’en parler, l’UNIL propose des services gratuits et confidentiels.</p>
-      <p><button type="button" class="app-link inline" data-act="health">Voir les services de l’UNIL</button></p>`,
+      <p><button type="button" class="btn-link inline" data-act="health">Voir les services de l’UNIL</button></p>`,
     support: `<p class="msg">Ces dernières semaines semblent plus lourdes que d’habitude.</p>
       <p>Si vous avez envie d’en parler, quand vous le souhaitez, l’UNIL propose des services gratuits et confidentiels.</p>
-      <p><button type="button" class="app-link inline" data-act="health">Voir le guide Santé et bien-être</button></p>
+      <p><button type="button" class="btn-link inline" data-act="health">Voir le guide Santé et bien-être</button></p>
       <p class="small-txt">Si c’est urgent&#8239;: <a href="tel:144">144</a>, ou <a href="tel:+41216922000">021 692 20 00</a> sur le campus.</p>`,
   }[res];
   const noData = !state.data.sleep
@@ -259,7 +259,7 @@ function renderThanks() {
       <p>Vos réponses restent sur votre téléphone.</p>
       ${extra}
       ${noData}
-      <button type="button" class="app-btn wide" data-act="close">Fermer</button>
+      <button type="button" class="btn cc-wide" data-act="close">Fermer</button>
       <p class="cc-disc">CalmCampus est un prototype. Nous sommes des étudiant·es, pas des professionnel·les de santé. CalmCampus ne pose pas de diagnostic et ne soigne pas. Nous vous conseillons vivement de parler à un médecin ou aux services de l’UNIL.</p>
     </div>`;
 }

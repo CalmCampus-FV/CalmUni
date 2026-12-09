@@ -1,0 +1,21 @@
+/* CalmCampus house tokens and fonts. The values are those of web/src/styles.css (the PWA);
+   test/shared.test.mjs checks that the published PWA demos still use the same ones.
+   Copied into each presentation page by scripts/build-shared.mjs. */
+@font-face { font-family: "Caprasimo"; src: url("fonts/caprasimo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --cream: #F5EAD8;
+  --sand: #EBDDC5;
+  --terracotta: #C67139;
+  --terracotta-deep: #8E4818;
+  --sage: #7E8E62;
+  --sage-deep: #5B6544;
+  --ink: #201E1D;
+  --ink-soft: #4A4540;
+  --line: rgba(32, 30, 29, 0.14);
+  --radius: 20px;
+  --radius-sm: 16px;
+  --font-head: "Caprasimo", Georgia, serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

@@ -1,7 +1,7 @@
 // TUU draft (web/tuu/): the config, every rendered screen and the wording rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import * as config from "../tuu/config.js";
@@ -127,8 +127,9 @@ test("not public: noindex, not linked from any other page, no network and no sto
   for (const f of files) assert.ok(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon/.test(read(f)), `${f}: network or storage`);
 });
 
-test("published/tuu is the same as web/tuu (npm run build:tuu)", () => {
+test("published/tuu is web/tuu plus the shared house styles (npm run build:tuu)", () => {
   assert.ok(existsSync(path.join(pub, "tuu")), "run npm run build:tuu");
-  assert.deepEqual(readdirSync(path.join(pub, "tuu")).filter((f) => f !== ".DS_Store"), files);
-  for (const f of files) assert.equal(read(f, path.join(pub, "tuu")), read(f), f);
+  const SHARED = ["components.css", "fonts", "tokens.css"]; // copied from web/shared, checked by shared.test.mjs
+  assert.deepEqual(readdirSync(path.join(pub, "tuu")).filter((f) => f !== ".DS_Store" && !SHARED.includes(f)), files);
+  for (const f of files.filter((f) => !statSync(path.join(dir, f)).isDirectory())) assert.equal(read(f, path.join(pub, "tuu")), read(f), f);
 });

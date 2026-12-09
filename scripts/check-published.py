@@ -3,7 +3,8 @@
 
 published/<demo>/ holds the exact files Vercel serves at uni.calmcampus.app/<demo>/. This checks that:
 
-1. Every demo folder has an index.html.
+1. Every demo folder has an index.html (fonts/ next to the landing page is not a demo), and each
+   en/ entry page (/unil/en/, /tuu/en/, /quivr/en/) loads the files of its demo folder.
 2. Every relative href/src in published/**/*.html points at a file inside the same demo folder.
 3. No page or stylesheet loads anything from another host (plain <a href> links are fine).
 4. No wording CalmCampus does not use ("early signs" and its French and Dutch forms, "stop burnout",
@@ -14,7 +15,9 @@ import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 pub = root / "published"
 bad = []
-demos = sorted(p for p in pub.iterdir() if p.is_dir())
+NOT_DEMOS = {"fonts"}  # the landing page's copy of the shared house fonts (web/shared/fonts)
+demos = sorted(p for p in pub.iterdir() if p.is_dir() and p.name not in NOT_DEMOS)
+entries = sorted(p.parent for p in pub.glob("*/en/index.html"))
 if not demos:
     bad.append("published/ has no demo folders")
 
@@ -48,5 +51,5 @@ for f in sorted(pub.rglob("*")):
             if re.search(pat, text, re.I):
                 bad.append(f"{f.relative_to(root)}: wording CalmCampus does not use /{pat}/")
 
-print("\n".join(bad) or f"ok ({len(demos)} demos)")
+print("\n".join(bad) or f"ok ({len(demos)} demos: {', '.join(d.name for d in demos)}; {len(entries)} English entry pages: {', '.join(str(e.relative_to(pub)) + '/' for e in entries)})")
 sys.exit(1 if bad else 0)
