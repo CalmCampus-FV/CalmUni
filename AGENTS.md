@@ -14,7 +14,8 @@ CalmUni is the source of truth for the CalmCampus university demos and prototype
 ## Branches
 
 - `main` holds the general preview (`default` config), the published copies and the repo docs.
-- Each university has its own branch `<id>-web-demo` (today `epfl-web-demo`, `quivr-web-demo`, `unil-web-demo`), made from `main`. It only adds its config, QR code, `test/<id>.test.mjs` and `web/HANDOFF.md`. Make app changes on `main` and merge `main` into the university branches, never the other way. The UNIL showcase source now lives on `main` in `web/unil/`; `unil-web-demo` keeps an older copy and is not the source any more.
+- The reviewer preview demos that are a config of the shared app have their own branch `<id>-web-demo` (today `epfl-web-demo` and `quivr-web-demo`), made from `main`. Such a branch only adds its config, QR code, `test/<id>.test.mjs` and `web/HANDOFF.md`. Make app changes on `main` and merge `main` into the university branches, never the other way.
+- UNIL and TUU are presentation pages, not configs of the shared app. They live on `main` under `web/unil/` and `web/tuu/`, use the shared house styles in `web/shared/`, and are built into `published/unil/` and `published/tuu/` (plus the English entry pages) with `npm run build:unil` and `npm run build:tuu`. `unil-web-demo` keeps an older copy of the UNIL source and is not the source any more.
 
 ## Publishing a demo (links already sent must keep working)
 

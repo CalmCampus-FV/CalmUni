@@ -17,7 +17,7 @@ University demos and prototypes for **CalmCampus**, a weekly wellbeing check-in 
 | [`published/`](published/) | The exact files of each live demo: [`/quivr/`](https://uni.calmcampus.app/quivr/), [`/demo/`](https://uni.calmcampus.app/demo/), [`/epfl/`](https://uni.calmcampus.app/epfl/), [`/unil/`](https://uni.calmcampus.app/unil/), and the unlisted `/tuu/` |
 | [`scripts/`](scripts/) | `check-published.py`, the check CI runs on the published copies |
 
-Each university's version lives on its own branch, `<id>-web-demo`. `main` holds the general preview.
+The reviewer preview demos that are a config of the shared app each have their own branch, `<id>-web-demo`; `main` holds the general preview. UNIL and TUU are presentation pages and live on `main` under `web/unil/` and `web/tuu/`, with the shared house styles in `web/shared/` and their own build scripts `npm run build:unil` and `npm run build:tuu`.
 
 ## How a demo goes live
 

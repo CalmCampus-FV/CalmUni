@@ -63,7 +63,7 @@ const LANGS = {
     title: "Unofficial demo: a mockup of CalmCampus in UNIL Campus",
     expect: {
       A: { has: "See you next week.", not: ["A difficult week", "These last few weeks"] },
-      B: { has: "A difficult week happens.", not: ["These last few weeks", "Accueil Santé"] },
+      B: { has: "Difficult weeks happen.", not: ["These last few weeks", "Accueil Santé"] },
       C: { has: "These last few weeks seem heavier than usual.", also: ["See the Health and wellbeing guide", "144", "021 692 20 00"], not: ["Accueil Santé", "Consultation psychothérapeutique"] },
       D: { has: "your three answers are enough", not: ["According to your phone"] },
     },
@@ -124,6 +124,10 @@ for (const run of runs) for (const [lang, L] of Object.entries(LANGS)) {
       await page.waitForSelector(".svc-list");
       await axe(page, `${where} health`);
       await noOverflow(page, `${where} health`);
+      // The five service names: French name alone in French, with a short English gloss in English.
+      const names = await page.locator(".svc-h").allInnerTexts();
+      if (names.length !== 5) fail(where, `${names.length} service names`);
+      if (names.some((n) => (lang === "en") !== /\((?:[^)]*, )?[a-z][a-z ]+\)$/.test(n))) fail(where, `service names ${JSON.stringify(names)}`);
       const sw = page.locator('.sw[data-key="sleep"]');
       const want = id === "D" ? "false" : "true";
       if ((await sw.getAttribute("aria-checked")) !== want) fail(where, `sleep switch should be ${want}`);
