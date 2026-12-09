@@ -1,13 +1,15 @@
 /* CalmCampus dans UNIL Campus. La page autour du téléphone et tout ce qui vient de CalmCampus
    (carte, feuille du point, écran de fin) suivent la maison CalmCampus : tokens.css et
    components.css (web/shared/). Dans le téléphone, l'app hôte garde le style d'une app de
-   campus (bleu, police du système, sans logo) : ces couleurs --app-* restent dans le téléphone. */
+   campus (bleu, police du système, sans logo) : ces couleurs --app-* restent dans le téléphone.
+   Le bleu est celui du site web de l'UNIL depuis 2025 (uBlue, uBlueDark), sans logo ; les accents
+   UNIL hors du téléphone viennent de cobrand.css (web/shared/). */
 :root {
   --app-bg: #FFFFFF;
   --app-ink: #1C1C1E;
   --app-muted: #5B5E66;
-  --app-blue: #006AAE;
-  --app-blue-dark: #00507F;
+  --app-blue: #0037EB;
+  --app-blue-dark: #002664;
   --app-card: #EFEFF2;
   --app-line: #DCDCE0;
   --ok: #2F6B3A;
@@ -34,9 +36,11 @@ h1 { margin: 6px 0 10px; }
   border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); font-weight: 600;
 }
 .case b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sand); flex: none; }
-.case input:checked + span { background: var(--sage); }
-.case input:checked + span b { background: var(--cream); }
+.case input:checked + span { background: var(--uni-strong); color: var(--uni-on-strong); }
+.case input:checked + span b { background: var(--cream); color: var(--ink); }
 .case input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* A cream ring inside the university fill keeps the ink focus ring readable next to it (cobrand.css). */
+.case input:checked:focus-visible + span, .scale-o input:checked:focus-visible + span { box-shadow: inset 0 0 0 2px var(--cream); }
 .logic { margin-top: 14px; border-left: 4px solid var(--terracotta); background: var(--cream); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; }
 .logic-title { font-weight: 700; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -147,7 +151,7 @@ button.app-row:hover { background: #F4F4F6; }
 .step { font-size: 14px; color: var(--ink-soft); font-weight: 700; }
 .x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--ink-soft); margin-right: -10px; }
 .sheet .progress { display: block; height: 8px; border-radius: 999px; background: var(--sand); margin: 4px 0 18px; }
-.sheet .progress span { display: block; height: 100%; border-radius: 999px; background: var(--sage); width: 25%; }
+.sheet .progress span { display: block; height: 100%; border-radius: 999px; background: var(--uni-strong); width: 25%; }
 .progress[data-step="2"] span { width: 50%; } .progress[data-step="3"] span { width: 75%; } .progress[data-step="4"] span { width: 100%; }
 .q { display: block; font-family: var(--font-head); font-weight: 400; font-size: 22px; line-height: 1.2; margin-bottom: 16px; }
 .q-sub { font-size: 14px; color: var(--ink-soft); margin: -8px 0 10px; }
@@ -156,7 +160,7 @@ button.app-row:hover { background: #F4F4F6; }
 .scale-o { position: relative; }
 .scale-o input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .scale-o span[aria-hidden] { display: grid; place-items: center; height: 56px; border-radius: var(--radius-sm); border: 2px solid transparent; background: var(--terracotta); font-size: 20px; font-weight: 700; }
-.scale-o input:checked + span { background: var(--sage); border-color: var(--ink); }
+.scale-o input:checked + span { background: var(--uni-strong); border-color: var(--ink); color: var(--uni-on-strong); }
 .scale-o input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .scale-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
 textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: var(--radius-sm); border: 2px solid var(--ink-soft); background: #fff; resize: vertical; color: var(--ink); }
