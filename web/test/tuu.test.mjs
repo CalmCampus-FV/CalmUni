@@ -78,18 +78,43 @@ test("help is an option, without invented TUU contact details", () => {
   assert.ok(!/@|mailto:|tel:/.test(JSON.stringify(support)), "no e-mail addresses or phone links");
 });
 
+test("support links: only Mentoraat and Studentenpastor are still unlinked, the rest go to the checked public pages", () => {
+  const LINKS = ["https://tuu.nl/contact/", "https://tuu.nl/over-ons/bestuur-en-organisatie/", "https://www.113.nl/"];
+  assert.deepEqual(support.filter((s) => s.link === "#").map((s) => s.name), ["Mentoraat", "Studentenpastor"]);
+  for (const s of support.filter((x) => x.link !== "#")) assert.ok(LINKS.includes(s.link), `${s.name}: ${s.link}`);
+  assert.deepEqual(support.filter((s) => s.link !== "#").map((s) => s.link), LINKS);
+  const html = screens.find((s) => s.id === "hulp").html;
+  assert.equal(html.split('target="_blank" rel="noopener noreferrer"').length - 1, LINKS.length, "every link opens in a new tab");
+  assert.equal(html.split(copy.help.noLink).length - 1, 2);
+});
+
+// Every text a visitor can see: config, every rendered screen, the intro, nav, footer and the page.
+const strings = (v) => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
+const visible = () => [...strings([questions, phoneData, support.map(({ name, text }) => ({ name, text })), copy]), ...screens.map((s) => s.html),
+  renderIntro(config), renderNav(config, "welkom"), renderFooter(config), read("index.html")].join("\n");
+
+test("adult students: formal u, nothing that assumes a young or full-time student", () => {
+  const text = visible().replace(/<[^>]*>/g, " ");
+  for (const w of [/\bje\s/i, /\bje\b/i, /\bjij\b/i, /\bjou\b/i, /\bjouw\b/i, /\bjullie\b/i,
+    /studentenleven/i, /\bkot\b/i, /ouders/i, /feest/i, /eerstejaars/i, /college missen/i, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u]) {
+    assert.ok(!w.test(text), `wording ${w}: ${text.match(w)?.[0]}`);
+  }
+  assert.match(questions[0].text, /naast uw andere taken\?$/);
+});
+
 test("wording: no claims, no clinical labels, no other universities, no dashes", () => {
-  const strings = (v) => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
   // All config text (also text only shown for some answers), everything rendered, and the page itself.
-  const text = [...strings([questions, phoneData, support, copy]), ...screens.map((s) => s.html), renderIntro(config), renderNav(config, "welkom"), renderFooter(config), read("index.html")]
-    .join("\n").replaceAll(DISCLAIMER, "").replaceAll("113 Zelfmoordpreventie", "");
+  const text = visible().replaceAll(DISCLAIMER, "").replaceAll("113 Zelfmoordpreventie", "");
   for (const w of [/detect/i, /herken/i, /opspo/i, /signale/i, /signaal/i, /diagnos/i, /voorspel/i, /voorkom/i, /preventie/i, /burn-?\s?out/i, /depress/i,
     /vroege? (signalen|tekenen)/i, /stopt /i, /hulp (te )?zoeken/i, /zoekt? (sneller |eerder )?hulp/i,
-    /pilot/i, /proefproject/i, /resultaten/i, /gebruikers/i, /partner/i, /klanten/i, /samenwerking/i,
+    /pilot/i, /proefproject/i, /proefperiode/i, /testperiode/i, /\bgetest\b/i, /goedgekeurd door/i, /in samenwerking/i, /resultaten/i, /gebruikers/i, /partner/i, /klanten/i, /samenwerking/i,
     /quivr/i, /stuvo/i, /leuven/i, /\bunil\b/i, /epfl/i, /lausanne/i, /\b(je|jij|jou|jouw)\b/i]) {
     assert.ok(!w.test(text), `forbidden wording ${w}: ${text.match(w)?.[0]}`);
   }
   for (const f of files) assert.ok(!/[–—]/.test(read(f)), `${f}: en or em dash`);
+  assert.ok(!/[–—]/.test(text), "en or em dash in visible text");
+  assert.match(copy.banner, /De TUU heeft niets afgesproken of goedgekeurd\./);
+  assert.match(copy.help.draft, /De TUU heeft deze lijst niet bevestigd\./);
   assert.match(renderFooter(config), /Florian Braùn en Hélène David.*calmcampus\.app/);
 });
 
