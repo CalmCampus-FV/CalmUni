@@ -1297,8 +1297,8 @@
                   "en": "Phone data (optional)"
                 },
                 "intro": {
-                  "nl": "De iPhone-app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie. Hier zijn het voorbeelden, niet je echte gegevens.",
-                  "en": "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet. Here these are examples, not your real data."
+                  "nl": "De iPhone-app leest optionele gezondheidsgegevens, zoals slaap en stappen, alleen op de telefoon. Schermtijd is gepland. Hier zijn het voorbeelden, niet je echte gegevens.",
+                  "en": "The iPhone app reads optional health data, such as sleep and steps, only on the phone. Screen time is planned. Here these are examples, not your real data."
                 },
                 "items": [
                   {

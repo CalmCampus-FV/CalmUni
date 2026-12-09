@@ -40,7 +40,7 @@ Node 20+. No `npm install` is needed to build or run. Playwright is only needed 
 
 Opened inside another app's own browser (an iOS WKWebView or an Android WebView, for example from a student app's link), the app hides the home-screen steps, works without a service worker, and falls back to memory if storage is switched off. `npm run e2e` checks the check-in in both.
 
-In the web preview, the result depends on the four answers and the phone data is example data. The iPhone app is designed to read health data (sleep, steps) and screen time on the phone and combine it with the answers. In the preview, the example data only decides which question comes first and what context is shown. A browser cannot read Apple Health, Screen Time or Health Connect, so the web preview uses examples; the native iOS app ([CalmApp](https://github.com/CalmCampus-FV/CalmApp)) is where real phone data belongs.
+In the web preview, the result depends on the four answers and the phone data is example data. The iPhone app reads optional health data (sleep and steps, from Apple Health) only on the phone and is designed to combine it with the answers; screen time is planned. In the preview, the example data only decides which question comes first and what context is shown. A browser cannot read Apple Health, Screen Time or Health Connect, so the web preview uses examples; the native iOS app ([CalmApp](https://github.com/CalmCampus-FV/CalmApp)) is where real phone data belongs.
 
 ## Choosing a university
 

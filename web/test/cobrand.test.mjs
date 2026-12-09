@@ -15,7 +15,7 @@ const walk = (d) => readdirSync(d).filter((f) => f !== ".DS_Store").flatMap((f) 
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 
-const block = (sel) => Object.fromEntries([...(code.match(new RegExp(`${sel.replace(/[[\]"]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "").matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const block = (sel) => Object.fromEntries([...(code.match(new RegExp(`${sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "").matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const house = Object.fromEntries([...readFileSync(path.join(web, "shared/tokens.css"), "utf8").matchAll(/(--[\w-]+)\s*:\s*(#[0-9A-Fa-f]{6})\s*;/g)].map((m) => [m[1], m[2]]));
 const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const lum = (h) => { const [r, g, b] = h.replace("#", "").match(/\w\w/g).map((x) => lin(parseInt(x, 16) / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
