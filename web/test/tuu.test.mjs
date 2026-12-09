@@ -219,7 +219,7 @@ test("not public: noindex, not linked from any other page, covered by the vercel
 
 test("published/tuu is web/tuu plus the shared house styles and en/index.html (npm run build:tuu)", () => {
   assert.ok(existsSync(path.join(pub, "tuu")), "run npm run build:tuu");
-  const SHARED = ["components.css", "fonts", "tokens.css"]; // copied from web/shared, checked by shared.test.mjs
+  const SHARED = ["cobrand.css", "components.css", "fonts", "tokens.css"]; // copied from web/shared, checked by shared.test.mjs
   assert.deepEqual(readdirSync(path.join(pub, "tuu")).filter((f) => f !== ".DS_Store" && !SHARED.includes(f) && f !== "en"), files);
   for (const f of files) assert.equal(read(f, path.join(pub, "tuu")), read(f), f);
   assert.deepEqual(readdirSync(path.join(pub, "tuu/en")).filter((f) => f !== ".DS_Store"), ["index.html"]);
