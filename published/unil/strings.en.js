@@ -33,7 +33,7 @@ export default {
       notes: [
         "Three questions from 1 to 5 and an optional note: this is a starting point. The questions and the tone would be chosen with UNIL’s psychologists.",
         "The weekly check-in is designed for the whole semester, including busier periods such as exams, with the same tone.",
-        "In this demo, only sleep can be used, as optional context, and it never changes the message. The iPhone app is designed to also read screen time and steps, handled only on the phone. This is not in the current version of the app yet.",
+        "In this demo, only sleep can be used, as optional context, and it never changes the message. The iPhone app also reads optional step data, only on the phone. Screen time is planned.",
       ],
     },
     stageLabel: "Phone mockup: UNIL Campus with CalmCampus",
@@ -109,7 +109,7 @@ export default {
       "Neither CalmCampus nor UNIL receives your answers or your data.",
       "Sleep only adds context and never changes the message. Your answers are what count.",
       "If you decline access to data, the three answers are enough.",
-      "This demo only uses sleep. The iPhone app is designed to also read screen time and steps, only on the phone, but this is not in the current version of the app yet.",
+      "This demo only uses sleep. The iPhone app also reads optional step data, only on the phone. Screen time is planned.",
       "Once a week at most. You can always answer “Later”.",
       "CalmCampus does not replace medical advice. It is a weekly check-in to take stock of how you are doing. UNIL’s existing services are listed on this page, and you can open them if you wish.",
     ],

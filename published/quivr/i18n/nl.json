@@ -129,7 +129,7 @@
   },
   "signals": {
     "heading": "Deze week op je telefoon",
-    "simulated": "In de volledige app zou dit uit de eigen gezondheids- en schermtijdgegevens van de telefoon komen, vergeleken met je gewone week. Hier is het een voorbeeld.",
+    "simulated": "In de iPhone-app komen slaap en stappen uit de eigen gezondheidsgegevens van de telefoon, vergeleken met je gewone week. Schermtijd is gepland. Hier is het een voorbeeld.",
     "scenarioLabel": "Probeer een andere voorbeeldweek",
     "scenarios": {
       "steady": "Rustig",
@@ -199,7 +199,7 @@
       },
       {
         "h": "Dit is een preview om te beoordelen",
-        "p": "Ze gebruikt geen echte studentengegevens. De eerdere weken en de telefoongegevens die je ziet zijn verzonnen en gemarkeerd als Voorbeeld. Deze webversie kan Apple Gezondheid of Schermtijd niet lezen; de volledige app is daarvoor ontworpen, alleen op de telefoon."
+        "p": "Ze gebruikt geen echte studentengegevens. De eerdere weken en de telefoongegevens die je ziet zijn verzonnen en gemarkeerd als Voorbeeld. Deze webversie kan Apple Gezondheid of Schermtijd niet lezen. De iPhone-app leest optionele slaap- en stappengegevens uit Apple Gezondheid, alleen op de telefoon. Schermtijd is gepland."
       }
     ],
     "principles": "We volgen de ontwerpprincipes van de AVG (GDPR): dataminimalisatie, doelbinding, transparantie en controle voor de gebruiker. Dit beschrijft hoe de app ontworpen is. Het is geen certificering of audit."
@@ -212,7 +212,7 @@
     "lead": "Dit is een preview voor {name}: probeer het zoals een student het zou doen. Het duurt ongeveer vijf minuten.",
     "points": [
       "Beantwoord vier ja-of-neevragen over je week. Het duurt minder dan een minuut.",
-      "De iPhone-app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie. Hier zijn het voorbeelden, niet je echte gegevens.",
+      "De iPhone-app leest optionele gezondheidsgegevens, zoals slaap en stappen, alleen op de telefoon. Schermtijd is gepland. Hier zijn het voorbeelden, niet je echte gegevens.",
       "Niets wat je invult, verlaat deze telefoon."
     ],
     "start": "Start de preview",

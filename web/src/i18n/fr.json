@@ -131,7 +131,7 @@
   },
   "signals": {
     "heading": "Cette semaine sur ton téléphone",
-    "simulated": "Dans l'application complète, cela viendrait des données de santé et de temps d'écran du téléphone, comparées à ta semaine habituelle. Ici, c'est un exemple.",
+    "simulated": "Dans l'app iPhone, le sommeil et les pas viennent des données de santé du téléphone, comparés à ta semaine habituelle. Le temps d'écran est prévu. Ici, c'est un exemple.",
     "scenarioLabel": "Essayer une autre semaine d'exemple",
     "scenarios": {
       "steady": "Calme",
@@ -201,7 +201,7 @@
       },
       {
         "h": "Ceci est un aperçu pour relecture",
-        "p": "Il n'utilise aucune donnée réelle d'étudiant·e. Les semaines précédentes et les données du téléphone affichées sont inventées et marquées Exemple. Cette version web ne peut pas lire Santé ni Temps d'écran ; l'application complète est conçue pour le faire, uniquement sur le téléphone."
+        "p": "Il n'utilise aucune donnée réelle d'étudiant·e. Les semaines précédentes et les données du téléphone affichées sont inventées et marquées Exemple. Cette version web ne peut pas lire Santé ni Temps d'écran. L'app iPhone lit les données facultatives de sommeil et de pas de Santé, uniquement sur le téléphone. Le temps d'écran est prévu."
       }
     ],
     "principles": "Nous suivons les principes de conception du RGPD : minimisation des données, limitation des finalités, transparence et maîtrise par la personne qui utilise l'application. C'est une déclaration sur la conception de l'application. Ce n'est ni une certification ni un audit."
@@ -214,7 +214,7 @@
     "lead": "CalmCampus est un check-in hebdomadaire qui donne aux étudiant·es une vue d'ensemble de comment ils et elles vont. Voici un aperçu pour {name} : essaie-le comme le ferait un·e étudiant·e. Cela prend environ cinq minutes.",
     "points": [
       "Réponds à quatre questions par oui ou non sur ta semaine. Moins d'une minute.",
-      "L'app iPhone est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d'écran, uniquement sur le téléphone. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle. Ici, ce sont des exemples, pas tes vraies données.",
+      "L'app iPhone lit des données de santé facultatives, comme le sommeil et les pas, uniquement sur le téléphone. Le temps d'écran est prévu. Ici, ce sont des exemples, pas tes vraies données.",
       "Rien de ce que tu saisis ne quitte ce téléphone."
     ],
     "start": "Commencer l'aperçu",

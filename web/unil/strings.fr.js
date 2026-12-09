@@ -36,7 +36,7 @@ export default {
       notes: [
         `Trois questions de 1 à 5 et une note facultative${NB}: c’est un point de départ. Les questions et le ton seraient choisis avec les psychologues de l’UNIL.`,
         "Le point de la semaine est pensé pour tout le semestre, y compris les périodes plus chargées comme les examens, avec le même ton.",
-        "Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, traités uniquement sur le téléphone. Ce n’est pas encore dans la version actuelle de l’app.",
+        "Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone lit aussi les pas, de façon facultative, uniquement sur le téléphone. Le temps d’écran est prévu.",
       ],
     },
     stageLabel: "Maquette de téléphone : UNIL Campus avec CalmCampus",
@@ -111,7 +111,7 @@ export default {
       "Ni CalmCampus ni l’UNIL ne reçoivent vos réponses ou vos données.",
       "Le sommeil ajoute seulement du contexte et ne change jamais le message. Ce sont vos réponses qui comptent.",
       "Si vous refusez l’accès aux données, les trois réponses suffisent.",
-      "Cette démo n’utilise que le sommeil. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, uniquement sur le téléphone, mais ce n’est pas encore dans la version actuelle de l’app.",
+      "Cette démo n’utilise que le sommeil. L’app iPhone lit aussi les pas, de façon facultative, uniquement sur le téléphone. Le temps d’écran est prévu.",
       `Une fois par semaine au plus. Vous pouvez toujours répondre «${NB}Plus tard${NB}».`,
       "CalmCampus ne remplace pas un avis médical. C’est un point hebdomadaire pour faire le point sur comment vous allez. Les services existants de l’UNIL sont listés sur cette page, et vous pouvez les ouvrir si vous le souhaitez.",
     ],

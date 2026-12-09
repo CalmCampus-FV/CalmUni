@@ -126,8 +126,8 @@ export default {
     phone: {
       nav: "Phone data",
       title: "Phone data",
-      intro: "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone.",
-      planned: "Reading phone data is planned and not in the current version yet. Here these are examples, not your real data: the values below are made up, and this example reads nothing from your phone.",
+      intro: "The iPhone app reads optional health data, such as sleep and steps, only on the phone. Screen time is planned.",
+      planned: "Here these are examples, not your real data: the values below are made up, and this example reads nothing from your phone.",
       choose: "You choose what counts. You may also switch everything off.",
       off: "Off",
       next: "See your week"
@@ -143,7 +143,7 @@ export default {
       },
       answers: "What you said",
       phone: "From your phone",
-      phoneNote: "Made-up values. This is planned and not in the current version of the app yet.",
+      phoneNote: "Made-up values. Screen time is planned.",
       phoneOff: "All phone data is switched off. Your answers are enough.",
       phoneOnly: "All phone data is switched off.",
       close: "This is a general picture. You know best how your week was.",
