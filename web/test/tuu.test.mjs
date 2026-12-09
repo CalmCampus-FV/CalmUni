@@ -79,14 +79,17 @@ test("Uw week: skipped questions and switched-off sources are left out", () => {
   assert.equal(weekSummary(questions, heavy, phoneData, off).lead, "heavy", "phone data never changes the opening line");
 });
 
-test("phone data: sleep, steps and screen time, on by default, made-up examples, planned and not in the current version", () => {
+test("phone data: sleep and steps read by the iPhone app, screen time planned, all on by default here as made-up examples", () => {
   assert.deepEqual(settings.phoneData.map((s) => s.id), ["slaap", "stappen", "schermtijd"]);
   assert.ok(settings.phoneData.every((s) => s.on === true));
   const html = { nl: SCREENS_OF.nl.find((s) => s.id === "telefoon").html, en: SCREENS_OF.en.find((s) => s.id === "telefoon").html };
   assert.match(html.nl, /verzonnen voorbeelden/);
-  assert.match(html.nl, /nog niet in de huidige versie van de app/);
-  assert.ok(html.en.includes("The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone."));
-  assert.ok(html.en.includes("Reading phone data is planned and not in the current version yet. Here these are examples, not your real data"));
+  assert.ok(html.nl.includes("De iPhone-app leest optionele gezondheidsgegevens, zoals slaap en stappen, alleen op de telefoon. Schermtijd is gepland."));
+  assert.ok(html.nl.includes("De waarden hieronder zijn verzonnen voorbeelden. Dit voorbeeld leest niets van uw telefoon."));
+  assert.ok(html.en.includes("The iPhone app reads optional health data, such as sleep and steps, only on the phone. Screen time is planned."));
+  assert.ok(html.en.includes("Here these are examples, not your real data: the values below are made up, and this example reads nothing from your phone."));
+  assert.equal(CFG.nl.copy.week.phoneNote, "Verzonnen waarden. Schermtijd is gepland.");
+  assert.equal(CFG.en.copy.week.phoneNote, "Made-up values. Screen time is planned.");
   for (const l of LANGUAGES) assert.equal(html[l].split(`class="tag">${CFG[l].copy.example}`).length - 1, settings.phoneData.length, `${l}: every value is marked as an example`);
   for (const l of LANGUAGES) assert.ok(!/locati|GPS|\bno (sleep|steps)\b|(won't|will not) read/i.test(visible(l)), `${l}: no location and no 'we will not read' lines`);
 });

@@ -126,8 +126,8 @@ export default {
     phone: {
       nav: "Telefoongegevens",
       title: "Telefoongegevens",
-      intro: "De app zou ook uw slaap, stappen en schermtijd meenemen, alleen op uw telefoon.",
-      planned: "Dit is gepland en zit nog niet in de huidige versie van de app. De waarden hieronder zijn verzonnen voorbeelden. Dit voorbeeld leest niets van uw telefoon.",
+      intro: "De iPhone-app leest optionele gezondheidsgegevens, zoals slaap en stappen, alleen op de telefoon. Schermtijd is gepland.",
+      planned: "De waarden hieronder zijn verzonnen voorbeelden. Dit voorbeeld leest niets van uw telefoon.",
       choose: "U kiest zelf wat meetelt. Alles uitzetten mag ook.",
       off: "Staat uit",
       next: "Bekijk uw week"
@@ -143,7 +143,7 @@ export default {
       },
       answers: "Wat u zelf vertelde",
       phone: "Van uw telefoon",
-      phoneNote: "Verzonnen waarden. Dit is gepland en zit nog niet in de huidige versie van de app.",
+      phoneNote: "Verzonnen waarden. Schermtijd is gepland.",
       phoneOff: "Alle telefoongegevens staan uit. Uw antwoorden zijn genoeg.",
       phoneOnly: "Alle telefoongegevens staan uit.",
       close: "Dit is een algemeen beeld. U weet zelf het beste hoe uw week was.",

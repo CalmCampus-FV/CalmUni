@@ -194,7 +194,7 @@
       },
       {
         "h": "This is a reviewer preview",
-        "p": "It uses no real student data. The earlier weeks and the phone data you see are made up and labelled Example. This web version cannot read Apple Health or Screen Time; the full app is designed to, on the phone only."
+        "p": "It uses no real student data. The earlier weeks and the phone data you see are made up and labelled Example. This web version cannot read Apple Health or Screen Time. The iPhone app reads optional sleep and step data from Apple Health, on the phone only. Screen time is planned."
       }
     ],
     "principles": "We follow the design principles of the Swiss nLPD and the GDPR: data minimisation, purpose limitation, transparency and user control. This is a statement of how the app is designed. It is not a certification or an audit."
@@ -207,7 +207,7 @@
     "lead": "CalmCampus is a weekly check-in that gives students a general picture of how they're doing. This is a preview for {name}: try it the way a student would. It takes about five minutes.",
     "points": [
       "Answer four yes or no questions about your week. It takes less than a minute.",
-      "The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet. Here these are examples, not your real data.",
+      "The iPhone app reads optional health data, such as sleep and steps, only on the phone. Screen time is planned. Here these are examples, not your real data.",
       "Nothing you enter leaves this phone."
     ],
     "start": "Start the preview",

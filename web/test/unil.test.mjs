@@ -58,7 +58,7 @@ test("each case leads to what it promises", () => {
   for (const l of LANGUAGES) assert.equal(STRINGS[l].cases.D.sleepContext, undefined, `${l}: D has no sleep data`);
 });
 
-test("the demo uses sleep only, and the page says what the iPhone app is designed to read", () => {
+test("the demo uses sleep only, and the page says what the iPhone app reads (steps) and what is planned (screen time)", () => {
   for (const l of LANGUAGES) for (const id of Object.keys(CASES)) {
     const h = renderHealth(STRINGS[l], stateFor(id), l);
     assert.equal((h.match(/role="switch"/g) || []).length, 1, `${l}: one switch`);
@@ -66,9 +66,10 @@ test("the demo uses sleep only, and the page says what the iPhone app is designe
     assert.ok(!/data-key="(steps|screen)"/.test(h), "no steps or screen-time switch");
   }
   assert.ok(!/Nombre de pas \(facultatif\)/.test(visible("fr")));
-  assert.ok(fr.guide.howItems.includes("Cette démo n’utilise que le sommeil. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, uniquement sur le téléphone, mais ce n’est pas encore dans la version actuelle de l’app."));
-  assert.ok(fr.page.sim.notes.includes("Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone est conçue pour lire aussi le temps d’écran et les pas, traités uniquement sur le téléphone. Ce n’est pas encore dans la version actuelle de l’app."));
-  assert.ok(en.page.sim.notes.includes("In this demo, only sleep can be used, as optional context, and it never changes the message. The iPhone app is designed to also read screen time and steps, handled only on the phone. This is not in the current version of the app yet."));
+  assert.ok(fr.guide.howItems.includes("Cette démo n’utilise que le sommeil. L’app iPhone lit aussi les pas, de façon facultative, uniquement sur le téléphone. Le temps d’écran est prévu."));
+  assert.ok(en.guide.howItems.includes("This demo only uses sleep. The iPhone app also reads optional step data, only on the phone. Screen time is planned."));
+  assert.ok(fr.page.sim.notes.includes("Dans cette démo, seul le sommeil peut être utilisé, comme contexte facultatif, et il ne change jamais le message. L’app iPhone lit aussi les pas, de façon facultative, uniquement sur le téléphone. Le temps d’écran est prévu."));
+  assert.ok(en.page.sim.notes.includes("In this demo, only sleep can be used, as optional context, and it never changes the message. The iPhone app also reads optional step data, only on the phone. Screen time is planned."));
   assert.ok(!/signes? de santé mentale/i.test(visible("fr")), "no claim about signs of mental health, either way");
   assert.match(fr.guide.sleepDesc, /ne change jamais le message/);
   assert.match(en.guide.sleepDesc, /never changes the message/);
