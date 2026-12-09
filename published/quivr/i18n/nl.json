@@ -129,7 +129,7 @@
   },
   "signals": {
     "heading": "Deze week op je telefoon",
-    "simulated": "In de volledige app zou dit uit de eigen gezondheids- en schermtijdgegevens van de telefoon komen, vergeleken met je gewone week. Hier is het een voorbeeld.",
+    "simulated": "In de iPhone-app komen slaap en stappen uit de eigen gezondheidsgegevens van de telefoon, vergeleken met je gewone week. Schermtijd is gepland. Hier is het een voorbeeld.",
     "scenarioLabel": "Probeer een andere voorbeeldweek",
     "scenarios": {
       "steady": "Rustig",

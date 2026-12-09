@@ -131,7 +131,7 @@
   },
   "signals": {
     "heading": "Cette semaine sur ton téléphone",
-    "simulated": "Dans l'application complète, cela viendrait des données de santé et de temps d'écran du téléphone, comparées à ta semaine habituelle. Ici, c'est un exemple.",
+    "simulated": "Dans l'app iPhone, le sommeil et les pas viennent des données de santé du téléphone, comparés à ta semaine habituelle. Le temps d'écran est prévu. Ici, c'est un exemple.",
     "scenarioLabel": "Essayer une autre semaine d'exemple",
     "scenarios": {
       "steady": "Calme",

@@ -124,7 +124,7 @@
   },
   "signals": {
     "heading": "This week on your phone",
-    "simulated": "In the full app, this would come from the phone's own health and screen time data, compared with your usual week. Here it is an example.",
+    "simulated": "In the iPhone app, sleep and steps come from the phone's own health data, compared with your usual week. Screen time is planned. Here it is an example.",
     "scenarioLabel": "Try another example week",
     "scenarios": {
       "steady": "Calm",

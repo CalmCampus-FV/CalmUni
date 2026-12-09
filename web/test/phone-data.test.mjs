@@ -28,6 +28,10 @@ const OLD = [
   /designed to (also )?read (health data|screen time)/i,
   /conçue pour lire (aussi )?(le temps|les données de santé)/i,
   /ontworpen om gezondheidsgegevens/i,
+  // The phone-data card's old "simulated" line named screen time as a source of the full app.
+  /would come from the phone's own health and screen time data/i,
+  /temps d'écran du téléphone, comparées/i,
+  /schermtijdgegevens van de telefoon komen/i,
 ];
 
 test("no file says that reading phone data is not in the current version yet", () => {
