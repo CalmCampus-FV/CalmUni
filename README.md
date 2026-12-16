@@ -28,7 +28,7 @@ The demos are live at [uni.calmcampus.app](https://uni.calmcampus.app/), hosted 
 - [CalmApp](https://github.com/CalmCampus-FV/CalmApp): the iOS app
 - [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb): the website at calmcampus.app
 - [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz): company demos
-- [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus): research and design archive
+- [CalmApp/archive](https://github.com/CalmCampus-FV/CalmApp/tree/main/archive): research and design archive
 
 ## Team
 

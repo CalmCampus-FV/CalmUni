@@ -1,6 +1,6 @@
 # CalmUni
 
-CalmUni is the source of truth for the CalmCampus university demos and prototypes: the reviewer preview web app (PWA) in `web/`, one config per university, and the published copies of every demo that is live on uni.calmcampus.app. Company demos live in [CalmCampus-FV/CalmBiz](https://github.com/CalmCampus-FV/CalmBiz), the website in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+CalmUni is the source of truth for the CalmCampus university demos and prototypes: the reviewer preview web app (PWA) in `web/`, one config per university, and the published copies of every demo that is live on uni.calmcampus.app. Company demos live in [CalmCampus-FV/CalmBiz](https://github.com/CalmCampus-FV/CalmBiz), the website in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp) under `archive/`.
 
 ## Layout
 
