@@ -35,8 +35,8 @@ Live at `https://uni.calmcampus.app/quivr/` (noindex, not linked from the site's
 
 | University | 1-2 yes | 3-4 yes | Campus number |
 |---|---|---|---|
-| KU Leuven | Eerstelijnspsycholoog (Stuvo), 016 32 43 43 | Psycholoog-psychotherapeut (Stuvo), same line | Noodlijn KU Leuven 016 32 22 22 |
-| Kulak | Studentenwelzijn en gezondheid (Stuvo Kulak), 056 24 61 38 | same | Noodlijn KU Leuven 016 32 22 22 |
+| KU Leuven | Eerstelijnspsycholoog (Stuvo), 016 32 43 75 | Psycholoog-psychotherapeut (Stuvo), same line | Noodlijn KU Leuven 016 32 22 22 |
+| Kulak | Studentenwelzijn en gezondheid (Stuvo Kulak), student psychologist 056 49 27 46 | same | Noodlijn KU Leuven 016 32 22 22 |
 | UGent | Studentenpsychologen, Studentencentrum studentencentrum@ugent.be, 09 331 00 31 | same | Permanentie UGent 09 264 88 88 |
 | UAntwerpen | Studentenpsychologen (STIP), stip@uantwerpen.be, 03 265 48 72 | same (PSY-NET is listed; STIP refers to it) | none published |
 | VUB | Studentenpsychologen, begeleiding@vub.be, 02 629 23 06 | same (BRUCC is listed) | Security Etterbeek 02 629 11 11 |

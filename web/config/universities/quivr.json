@@ -377,10 +377,10 @@
               "fr": "https://www.kuleuven.be/stuvo/english/stuvo/health/mental-health/psychologists-and-psychiatrists/index.html"
             },
             "email": null,
-            "phone": "016 32 43 43",
+            "phone": "016 32 43 75",
             "hours": {
-              "nl": "Onthaal (telefoon): lesweken van 8 tot 17.30 uur, lesvrije weken van 8 tot 17 uur.",
-              "en": "Reception (phone): 8:00 to 17:30 in teaching weeks, 8:00 to 17:00 in weeks without classes.",
+              "nl": "Contactlijn van Stuvo: elke werkdag van 9 tot 12.30 uur.",
+              "en": "Stuvo contact line: every working day from 9:00 to 12:30.",
               "fr": "Accueil (téléphone) : de 8 h à 17 h 30 pendant les semaines de cours, de 8 h à 17 h les autres semaines."
             },
             "linkLang": {
@@ -421,10 +421,10 @@
               "fr": "https://www.kuleuven.be/stuvo/english/stuvo/health/mental-health/psychologists-and-psychiatrists/index.html"
             },
             "email": null,
-            "phone": "016 32 43 43",
+            "phone": "016 32 43 75",
             "hours": {
-              "nl": "Onthaal (telefoon): lesweken van 8 tot 17.30 uur, lesvrije weken van 8 tot 17 uur.",
-              "en": "Reception (phone): 8:00 to 17:30 in teaching weeks, 8:00 to 17:00 in weeks without classes.",
+              "nl": "Contactlijn van Stuvo: elke werkdag van 9 tot 12.30 uur.",
+              "en": "Stuvo contact line: every working day from 9:00 to 12:30.",
               "fr": "Accueil (téléphone) : de 8 h à 17 h 30 pendant les semaines de cours, de 8 h à 17 h les autres semaines."
             },
             "linkLang": {
@@ -519,8 +519,8 @@
             "fr": "Pour des difficultés personnelles, ou si tu t'inquiètes pour un·e autre étudiant·e : un·e psychologue pour étudiant·es et un·e accompagnateur·rice psychosocial·e sont là pour toi."
           },
           "note": {
-            "nl": "Afspraak maken via de boekingslinks op de website. Algemeen nummer van Stuvo Kulak hieronder.",
-            "en": "Book through the links on the website. The number below is Stuvo Kulak's general line.",
+            "nl": "Afspraak maken via de boekingslinks op de website. Nummer van de studentenpsycholoog hieronder.",
+            "en": "Book through the links on the website. The number below is the student psychologist's.",
             "fr": "Rendez-vous via les liens du site. Le numéro ci-dessous est la ligne générale de Stuvo Kulak."
           },
           "contact": {
@@ -530,7 +530,7 @@
               "fr": "https://kulak.kuleuven.be/nl/studeren/studentenvoorzieningen/studentenzorgen"
             },
             "email": null,
-            "phone": "056 24 61 38",
+            "phone": "056 49 27 46",
             "hours": null
           },
           "source": "https://kulak.kuleuven.be/nl/studeren/studentenvoorzieningen/studentenzorgen",
