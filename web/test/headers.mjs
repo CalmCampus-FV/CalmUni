@@ -26,11 +26,13 @@ const TYPES = {
  * Resolves to the server; port 0 picks a free port.
  */
 export async function serveWithHeaders({ dir = path.join(repo, "published"), port = 0, host = "127.0.0.1", headers = securityHeaders() } = {}) {
+  const base = path.resolve(dir);
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (p.endsWith("/")) p += "index.html";
-    const f = path.join(dir, p);
-    if (!f.startsWith(dir) || !existsSync(f) || statSync(f).isDirectory()) { res.writeHead(404, headers); return res.end(); }
+    // Resolve inside the served folder only: anything outside it (../, a sibling folder) is a 404.
+    const f = path.resolve(base, "." + path.posix.normalize(p));
+    if (!f.startsWith(base + path.sep) || !existsSync(f) || statSync(f).isDirectory()) { res.writeHead(404, headers); return res.end(); }
     res.writeHead(200, { ...headers, "Content-Type": TYPES[path.extname(f)] ?? "application/octet-stream", "Cache-Control": "no-cache" });
     res.end(readFileSync(f));
   });
