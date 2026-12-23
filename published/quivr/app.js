@@ -60,8 +60,24 @@ const pageOf = (id) => (Array.isArray(app.base?.pages) ? app.base.pages : []).fi
 /** Folder of the app files: "" at /quivr/, "../" on the static English entry at /quivr/en/. */
 const ROOT = document.querySelector('meta[name="cc-root"]')?.content || "";
 
+function buildValidatedUrl(baseUrl, lang) {
+  try {
+    if (baseUrl.includes("/../") || /\/%2e%2e\//i.test(baseUrl)) {
+      throw new Error("Invalid path");
+    }
+    const url = new URL(baseUrl);
+    if (!/^[A-Za-z0-9_-]+$/.test(lang)) {
+      throw new Error("Invalid parameter");
+    }
+    url.pathname = `${url.pathname}${lang}.json`;
+    return url.href;
+  } catch {
+    throw new Error("Invalid URL");
+  }
+}
+
 async function loadUi(lang) {
-  const res = await fetch(`${ROOT}i18n/${lang}.json`);
+  const res = await fetch(buildValidatedUrl(new URL(`${ROOT}i18n/`, document.baseURI).href, lang));
   if (!res.ok) throw new Error(`i18n ${lang}`);
   return res.json();
 }
