@@ -147,7 +147,7 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
         const ok = await page.evaluate(() => {
           const el = document.activeElement; if (!el || el === document.body) return true;
           const s = getComputedStyle(el.matches("input[type=radio]") ? el.nextElementSibling : el);
-          return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2;
+          return s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) >= 2;
         });
         if (!ok) { fail(where, `no visible focus on tab stop ${i + 1}: ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80))}`); break; }
       }

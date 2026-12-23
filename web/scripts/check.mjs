@@ -46,7 +46,7 @@ function lintVoice(text, lang, where) {
 const uiDir = path.join(root, "src/i18n");
 const uiLangs = readdirSync(uiDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
 const ui = Object.fromEntries(uiLangs.map((l) => [l, flatten(read(`src/i18n/${l}.json`))]));
-const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b)).join(",");
 const baseKeys = Object.keys(ui.en);
 for (const lang of uiLangs) {
   for (const k of baseKeys) {

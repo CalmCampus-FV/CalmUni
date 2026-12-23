@@ -12,7 +12,6 @@
 //
 // Needs Playwright and axe-core, which the app itself does not use. Install them once, outside the
 // project's dependencies:  npm i --no-save playwright axe-core && npx playwright install webkit chromium
-import http from "node:http";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +20,7 @@ import { loc, translate, typography } from "../src/lib/i18n.js";
 import { levelFor, levelRanges } from "../src/lib/scoring.js";
 import { orderQuestions, signalsFor, weekSignals } from "../src/lib/signals.js";
 import { institutionsOf, institutionConfig, linkLanguage } from "../src/lib/config.js";
-import { securityHeaders, guardBrowserType } from "./headers.mjs";
+import { serveWithHeaders, guardBrowserType } from "./headers.mjs";
 
 let pw;
 try { pw = await import("playwright"); } catch {
@@ -74,18 +73,10 @@ const live = process.env.E2E_URL;
 const folder = uniId === "default" ? "" : `${uniId}/`;
 if (!live && !existsSync(path.join(dist, folder, "index.html"))) { console.error("Run npm run build first."); process.exit(2); }
 
-// The headers of vercel.json's "/(.*)" rule, so the browsers see the live Content-Security-Policy.
-const headers = securityHeaders();
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
-const server = http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  if (p.endsWith("/")) p += "index.html";
-  const f = path.join(dist, p);
-  if (!f.startsWith(dist) || !existsSync(f) || statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { ...headers, "Content-Type": types[path.extname(f)] ?? "application/octet-stream", "Cache-Control": "no-cache" });
-  res.end(readFileSync(f));
-});
-if (!live) { server.listen(0); await new Promise((r) => server.once("listening", r)); }
+// dist/ with the headers of vercel.json's "/(.*)" rule (the live Content-Security-Policy), from the
+// shared server in headers.mjs, which answers 404 for any path outside dist/. On localhost, where
+// the app registers its service worker.
+const server = live ? null : await serveWithHeaders({ dir: dist, host: "localhost" });
 const base = live ?? `http://localhost:${server.address().port}/${folder}`;
 const origin = new URL(base).origin;
 
@@ -700,7 +691,7 @@ async function focusRing(p, ok, where) {
       bg ??= rgb(getComputedStyle(document.body).backgroundColor);
       const cs = getComputedStyle(el), oc = rgb(cs.outlineColor);
       const ratio = oc && bg ? (Math.max(lum(oc), lum(bg)) + 0.05) / (Math.min(lum(oc), lum(bg)) + 0.05) : 0;
-      return { what: el.outerHTML.slice(0, 70), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) || 0, ratio: Math.round(ratio * 10) / 10 };
+      return { what: el.outerHTML.slice(0, 70), style: cs.outlineStyle, width: Number.parseFloat(cs.outlineWidth) || 0, ratio: Math.round(ratio * 10) / 10 };
     });
     if (info.done) break;
     if (info.skip) continue;
@@ -771,7 +762,7 @@ async function accessibility() {
     await p.waitForSelector("[data-welcome]");
     const moving = () => p.evaluate(() => [...document.querySelectorAll("*")].filter((e) => {
       const cs = getComputedStyle(e);
-      return [cs.transitionDuration, cs.animationDuration].some((d) => d.split(",").some((x) => parseFloat(x) > 0));
+      return [cs.transitionDuration, cs.animationDuration].some((d) => d.split(",").some((x) => Number.parseFloat(x) > 0));
     }).map((e) => e.className || e.tagName));
     const pages = [null, ...(cfg.pages ?? []).map((pg) => pg.id)];
     let any = [];
@@ -957,7 +948,7 @@ try {
     try { await run(); } catch (e) { fails.push(`${name}: stopped: ${String(e.message ?? e).split("\n")[0]}`); }
   }
 } finally {
-  if (!live) server.close();
+  server?.close();
 }
 console.log(`${checks} checks`);
 if (axeMinor.size) console.log(`axe, moderate or minor (not failing): ${[...axeMinor].map(([id, w]) => `${id} (${w})`).join("; ")}`);
