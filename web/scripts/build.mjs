@@ -16,6 +16,11 @@ const onlyIdx = process.argv.indexOf("--only");
 const only = onlyIdx > -1 ? process.argv[onlyIdx + 1] : null;
 
 const ids = readdirSync(path.join(root, "config/universities")).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
+// The id comes from a file name and is written into sw.js, index.html and folder names:
+// only lowercase letters, digits and hyphens are accepted, so it can never close a JS string.
+const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const badIds = ids.filter((id) => !SAFE_ID.test(id));
+if (badIds.length) { console.error(`Invalid university id(s) ${badIds.map((i) => JSON.stringify(i)).join(", ")}: use only a-z, 0-9 and single hyphens in config/universities/<id>.json`); process.exit(1); }
 if (only && !ids.includes(only)) { console.error(`Unknown university "${only}". Known: ${ids.join(", ")}`); process.exit(1); }
 
 const list = (dir, base = dir) =>
