@@ -21,6 +21,7 @@ import { levelFor, levelRanges } from "../src/lib/scoring.js";
 import { orderQuestions, signalsFor, weekSignals } from "../src/lib/signals.js";
 import { institutionsOf, institutionConfig, linkLanguage } from "../src/lib/config.js";
 import { serveWithHeaders, guardBrowserType } from "./headers.mjs";
+import { createCoverageCollector } from "./coverage.mjs";
 
 let pw;
 try { pw = await import("playwright"); } catch {
@@ -32,7 +33,13 @@ const { devices } = pw;
 // a console message about the policy, or a securitypolicyviolation event (window.__csp).
 let current = "";
 const webkit = guardBrowserType(pw.webkit, (msg) => fails.push(`${current}: ${msg}`));
-const chromium = guardBrowserType(pw.chromium, (msg) => fails.push(`${current}: ${msg}`));
+// E2E_COVERAGE=<file>: Chromium's JavaScript coverage of the app, as LCOV (coverage.mjs). Served
+// /app.js and /lib/<name>.js (at the root or in a university folder) are web/src/ files, copied 1:1.
+const coverage = createCoverageCollector((p) => {
+  const m = /^\/(?:[a-z0-9-]+\/)?(app\.js|lib\/[a-z0-9-]+\.js)$/.exec(p);
+  return m ? `web/src/${m[1]}` : null;
+});
+const chromium = guardBrowserType(coverage.wrapChromium(pw.chromium), (msg) => fails.push(`${current}: ${msg}`));
 // axe-core (accessibility rules), installed next to Playwright: npm i --no-save axe-core
 let axeSource = null;
 try { axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"); } catch { axeSource = null; }
@@ -952,5 +959,7 @@ try {
 }
 console.log(`${checks} checks`);
 if (axeMinor.size) console.log(`axe, moderate or minor (not failing): ${[...axeMinor].map(([id, w]) => `${id} (${w})`).join("; ")}`);
+const written = coverage.writeLcov();
+if (written) console.log(`coverage: ${written.target} (${written.files.map((f) => `${f.rel} ${f.covered}/${f.lines}`).join(", ")})`);
 if (fails.length) { fails.forEach(annotate); console.error(fails.join("\n")); process.exit(1); }
 console.log("all pass");

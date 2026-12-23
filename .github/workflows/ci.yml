@@ -40,10 +40,10 @@ jobs:
         run: |
           npm i --no-save --ignore-scripts playwright@1.48.2 axe-core@4.10.2
           ./node_modules/.bin/playwright install --with-deps webkit chromium
-          npm run e2e
+          E2E_COVERAGE=lcov-e2e.info npm run e2e
       - name: UNIL and TUU pages end-to-end (served from published/)
         working-directory: web
-        run: npm run e2e:unil && npm run e2e:tuu
+        run: E2E_COVERAGE=lcov-unil.info npm run e2e:unil && E2E_COVERAGE=lcov-tuu.info npm run e2e:tuu
       - name: SonarCloud Scan
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0

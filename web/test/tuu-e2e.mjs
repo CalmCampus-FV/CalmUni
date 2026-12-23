@@ -7,10 +7,19 @@
 //   npm i --no-save playwright axe-core && npx playwright install webkit chromium
 //   npm run build:tuu && npm run e2e:tuu      (serves published/ with the vercel.json headers)
 //   E2E_URL=https://uni.calmcampus.app/tuu/ npm run e2e:tuu
-import { chromium, webkit } from "playwright";
+import { chromium as chromiumType, webkit } from "playwright";
+import { createCoverageCollector } from "./coverage.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { serveWithHeaders, cspGuard } from "./headers.mjs";
+
+// E2E_COVERAGE=<file>: Chromium's JavaScript coverage of the page, as LCOV (coverage.mjs). Every
+// /tuu/<name>.js is web/tuu/<name>.js, copied 1:1 by npm run build:tuu.
+const coverage = createCoverageCollector((p) => {
+  const m = /^\/tuu\/([a-z0-9.-]+\.js)$/.exec(p);
+  return m ? `web/tuu/${m[1]}` : null;
+});
+const chromium = coverage.wrapChromium(chromiumType);
 
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
@@ -161,4 +170,6 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
 server?.close();
 console.log(`\n${checks} screen checks`);
 console.log(fails.length ? `${fails.length} failure(s)` : "all checks passed");
+const written = coverage.writeLcov();
+if (written) console.log(`coverage: ${written.target} (${written.files.map((f) => `${f.rel} ${f.covered}/${f.lines}`).join(", ")})`);
 process.exit(fails.length ? 1 : 0);
