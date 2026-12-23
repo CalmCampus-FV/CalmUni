@@ -6,3 +6,4 @@ web/node_modules/
 web/package-lock.json
 lcov.info
 web/lcov.info
+web/lcov-*.info

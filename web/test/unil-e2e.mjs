@@ -7,11 +7,20 @@
 //   npm run build:unil && npm run e2e:unil      (serves published/ with the vercel.json headers)
 //   E2E_URL=https://uni.calmcampus.app/unil/ node test/unil-e2e.mjs
 //   SHOTS=<dir> also saves a screenshot of each case's final screen.
-import { chromium, webkit } from "playwright";
+import { chromium as chromiumType, webkit } from "playwright";
+import { createCoverageCollector } from "./coverage.mjs";
 import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { serveWithHeaders, cspGuard } from "./headers.mjs";
+
+// E2E_COVERAGE=<file>: Chromium's JavaScript coverage of the page, as LCOV (coverage.mjs). Every
+// /unil/<name>.js is web/unil/<name>.js, copied 1:1 by npm run build:unil.
+const coverage = createCoverageCollector((p) => {
+  const m = /^\/unil\/([a-z0-9.-]+\.js)$/.exec(p);
+  return m ? `web/unil/${m[1]}` : null;
+});
+const chromium = coverage.wrapChromium(chromiumType);
 
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const shots = process.env.SHOTS;
@@ -186,4 +195,6 @@ for (const run of runs) for (const [lang, L] of Object.entries(LANGS)) {
 
 server?.close();
 console.log(fails.length ? `\n${fails.length} failure(s)` : "\nall checks passed");
+const written = coverage.writeLcov();
+if (written) console.log(`coverage: ${written.target} (${written.files.map((f) => `${f.rel} ${f.covered}/${f.lines}`).join(", ")})`);
 process.exit(fails.length ? 1 : 0);
