@@ -44,8 +44,11 @@ function applyUni() { app.config = institutionConfig(app.base, app.store.getUni(
 /** Extra pages from the config (`pages`), reached at #/<id> (or #<id>). */
 const pageOf = (id) => (Array.isArray(app.base?.pages) ? app.base.pages : []).find((pg) => pg.id === id);
 
-/** A language the config ships, else its default: only those strings are ever fetched. */
-const supportedLang = (lang) => (app.config.languages.includes(lang) ? lang : app.config.defaultLanguage);
+/**
+ * A language the config ships, else its default: only those strings are ever fetched. The value
+ * comes from the config's own list, never from the caller (URL, storage or a data attribute).
+ */
+const supportedLang = (lang) => app.config.languages.find((l) => l === lang) ?? app.config.defaultLanguage;
 
 async function loadUi(lang) {
   const safe = supportedLang(lang);
