@@ -92,6 +92,8 @@ if (!files.includes("default.json")) err("config", "default.json is required");
 for (const f of files) {
   const id = f.replace(".json", "");
   const where = `config/${f}`;
+  // The id is built into the service worker source (sw.js), so the file name must be a plain slug.
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) { err(where, "file name (the university id) may only use a-z, 0-9 and single hyphens"); continue; }
   const c = read(`config/universities/${f}`);
   if (c.id !== id) err(where, `"id" must equal the file name (${id})`);
   if (!c.name) err(where, "name is required");
