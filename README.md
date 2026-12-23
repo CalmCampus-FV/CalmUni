@@ -2,6 +2,11 @@
 
 [![CI](https://github.com/CalmCampus-FV/CalmUni/actions/workflows/ci.yml/badge.svg)](https://github.com/CalmCampus-FV/CalmUni/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmUni&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmUni)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmUni&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmUni)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmUni&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmUni)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmUni&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmUni)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmUni&metric=coverage)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmUni)
 
 University demos and prototypes for **CalmCampus**, a weekly wellbeing check-in for students that takes less than a minute and keeps every answer on the phone.
 

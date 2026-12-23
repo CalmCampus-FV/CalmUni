@@ -20,12 +20,21 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Full history, for SonarCloud's new-code period and blame.
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Configs and strings, unit tests, build
+      - name: Configs and strings, unit tests (with coverage), build
         working-directory: web
-        run: npm run check && npm test && npm run build
+        # Node's LCOV reporter writes paths relative to web/; SonarCloud reads them from the repo
+        # root, so each relative SF: path gets a web/ prefix.
+        run: |
+          npm run check
+          node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info test/*.test.mjs
+          sed -i -E 's#^SF:([^/])#SF:web/\1#' lcov.info
+          npm run build
       - name: End-to-end in WebKit and Chromium
         working-directory: web
         run: |
@@ -35,3 +44,8 @@ jobs:
       - name: UNIL and TUU pages end-to-end (served from published/)
         working-directory: web
         run: npm run e2e:unil && npm run e2e:tuu
+      - name: SonarCloud Scan
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
