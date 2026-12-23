@@ -23,6 +23,8 @@ The reviewer preview demos that are a config of the shared app each have their o
 
 The demos are live at [uni.calmcampus.app](https://uni.calmcampus.app/), hosted on Vercel (configured by [`vercel.json`](vercel.json)). Vercel deploys `published/` on every push to `main`, after `scripts/check-published.py` passes. The general preview, EPFL and Quivr copies in `published/demo/`, `published/epfl/` and `published/quivr/` are hand-maintained and no longer match a source build: edit them directly and never copy a build over them. UNIL and TUU are built from `web/unil/` and `web/tuu/` on `main` with `npm run build:unil` and `npm run build:tuu`, which also copy the shared house styles from `web/shared/`. Open a PR into main and merge it. The links already sent on cc.braunf.com redirect to the same address on uni.calmcampus.app, so nothing has to be copied to another repo. Details in [AGENTS.md](AGENTS.md).
 
+Security headers (Content-Security-Policy, frame protection, HSTS and the rest) live in [`vercel.json`](vercel.json) on every path: `script-src` is `'self'` only, `style-src` keeps `'unsafe-inline'` because the demos use `style` attributes (chart bar heights among them), `img-src` also allows `data:` for the empty favicon of UNIL and TUU, and [`web/test/security-headers.test.mjs`](web/test/security-headers.test.mjs) guards the values; the end-to-end tests serve them and fail on any CSP violation.
+
 ## Related repositories
 
 - [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus): the iOS app

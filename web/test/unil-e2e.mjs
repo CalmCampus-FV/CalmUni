@@ -1,34 +1,27 @@
 // End to end for the UNIL showcase (published/unil/): every simulated case at 320, 390, 768 and
 // 1280 px, in French and English, in WebKit and Chromium. Fails on any axe WCAG 2.1 A/AA finding,
-// horizontal overflow, a broken keyboard path, a console error, stored data, a broken language
-// switch, or a request to another origin.
+// horizontal overflow, a broken keyboard path, a console error, a Content-Security-Policy
+// violation, stored data, a broken language switch, or a request to another origin.
 //
 //   npm i --no-save playwright axe-core && npx playwright install webkit chromium
-//   npm run build:unil && npm run e2e:unil      (serves published/)
+//   npm run build:unil && npm run e2e:unil      (serves published/ with the vercel.json headers)
 //   E2E_URL=https://uni.calmcampus.app/unil/ node test/unil-e2e.mjs
 //   SHOTS=<dir> also saves a screenshot of each case's final screen.
 import { chromium, webkit } from "playwright";
-import { spawn } from "node:child_process";
 import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { serveWithHeaders, cspGuard } from "./headers.mjs";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 let server, base = process.env.E2E_URL;
 if (!base) {
-  server = spawn("python3", ["-m", "http.server", "8093", "--bind", "127.0.0.1", "--directory", path.join(root, "../published")], { stdio: "ignore" });
-  process.on("exit", () => server.kill());
-  base = "http://127.0.0.1:8093/unil/";
-  // Wait until the server answers (up to 10 s), not a fixed delay.
-  for (let i = 0; i < 100; i++) {
-    if (await fetch(base).then((r) => r.ok, () => false)) break;
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  // published/, with the security headers of vercel.json (the live Content-Security-Policy).
+  server = await serveWithHeaders();
+  base = `http://127.0.0.1:${server.address().port}/unil/`;
 }
 const origin = new URL(base).origin;
 
@@ -36,7 +29,7 @@ const fails = [];
 const fail = (where, msg) => { fails.push(`${where}: ${msg}`); console.log(`  FAIL ${where}: ${msg}`); };
 
 async function axe(page, where) {
-  await page.addScriptTag({ content: axeSrc });
+  if (!(await page.evaluate(() => !!window.axe))) await page.evaluate(axeSrc);
   const r = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }));
   for (const v of r.violations)
     fail(where, `axe ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
@@ -78,7 +71,8 @@ for (const run of runs) for (const [lang, L] of Object.entries(LANGS)) {
   console.log(run.name, lang);
   const EXPECT = L.expect;
   const browser = await run.engine.launch();
-  const ctx = await browser.newContext({ viewport: run.viewport, isMobile: run.mobile && run.engine === chromium, hasTouch: run.mobile, reducedMotion: "reduce", locale: L.locale, bypassCSP: true });
+  const ctx = await browser.newContext({ viewport: run.viewport, isMobile: run.mobile && run.engine === chromium, hasTouch: run.mobile, reducedMotion: "reduce", locale: L.locale });
+  const cspCheck = await cspGuard(ctx, (m) => fail(run.name, m));
   const page = await ctx.newPage();
   page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) fail(run.name, `request to ${r.url()}`); });
   page.on("pageerror", (e) => fail(run.name, `page error ${e.message}`));
@@ -186,9 +180,10 @@ for (const run of runs) for (const [lang, L] of Object.entries(LANGS)) {
     });
     if (!ok) { fail(run.name, `no visible focus on tab stop ${i + 1}: ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80))}`); break; }
   }
+  await cspCheck();
   await browser.close();
 }
 
-server?.kill();
+server?.close();
 console.log(fails.length ? `\n${fails.length} failure(s)` : "\nall checks passed");
 process.exit(fails.length ? 1 : 0);
