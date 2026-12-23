@@ -29,6 +29,7 @@ jobs:
       deployments: write
       checks: read
       contents: read
+      statuses: read
     steps:
       - uses: actions/github-script@v9
         env:
