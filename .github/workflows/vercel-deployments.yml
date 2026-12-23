@@ -15,11 +15,7 @@ on:
         required: true
         type: string
 
-permissions:
-  deployments: write
-  statuses: read
-  checks: read
-  contents: read
+permissions: {}
 
 concurrency:
   group: vercel-deployments
@@ -29,6 +25,10 @@ jobs:
   mirror:
     if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state == 'success')
     runs-on: ubuntu-latest
+    permissions:
+      deployments: write
+      checks: read
+      contents: read
     steps:
       - uses: actions/github-script@v9
         env:
