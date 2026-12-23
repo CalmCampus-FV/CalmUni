@@ -29,8 +29,8 @@ jobs:
       - name: End-to-end in WebKit and Chromium
         working-directory: web
         run: |
-          npm i --no-save playwright@1.48.2 axe-core@4.10.2
-          npx playwright install --with-deps webkit chromium
+          npm i --no-save --ignore-scripts playwright@1.48.2 axe-core@4.10.2
+          ./node_modules/.bin/playwright install --with-deps webkit chromium
           npm run e2e
       - name: UNIL and TUU pages end-to-end (served from published/)
         working-directory: web

@@ -1,6 +1,6 @@
 import { icon } from "./lib/icons.js";
 import { loadConfig, resolveUniversityId, institutionsOf, institutionConfig, linkLanguage } from "./lib/config.js";
-import { loc, pickLanguage, translate, typography } from "./lib/i18n.js";
+import { UI_LANGUAGES, loc, pickLanguage, translate, typography } from "./lib/i18n.js";
 import { resultFor, answersForLevel, levelRanges } from "./lib/scoring.js";
 import { createStore } from "./lib/store.js";
 import { demoEntries } from "./lib/demo.js";
@@ -44,9 +44,19 @@ function applyUni() { app.config = institutionConfig(app.base, app.store.getUni(
 /** Extra pages from the config (`pages`), reached at #/<id> (or #<id>). */
 const pageOf = (id) => (Array.isArray(app.base?.pages) ? app.base.pages : []).find((pg) => pg.id === id);
 
+/**
+ * A language the config ships, else its default: only those strings are ever fetched. The value
+ * returned is an entry of UI_LANGUAGES, never the caller's string (URL, storage or a data attribute).
+ */
+const supportedLang = (lang) => {
+  const ships = (l) => UI_LANGUAGES.find((u) => u === l && app.config.languages.includes(u));
+  return ships(lang) ?? ships(app.config.defaultLanguage) ?? UI_LANGUAGES[0];
+};
+
 async function loadUi(lang) {
-  const res = await fetch(`i18n/${lang}.json`);
-  if (!res.ok) throw new Error(`i18n ${lang}`);
+  const safe = supportedLang(lang);
+  const res = await fetch(`i18n/${safe}.json`);
+  if (!res.ok) throw new Error(`i18n ${safe}`);
   return res.json();
 }
 
@@ -121,9 +131,9 @@ function syncDock() {
 }
 
 async function setLang(lang, fromEl = null, focusSel = null) {
-  app.lang = lang;
-  app.store.setLang(lang);
-  app.ui = await loadUi(lang);
+  app.lang = supportedLang(lang);
+  app.store.setLang(app.lang);
+  app.ui = await loadUi(app.lang);
   refresh(fromEl, focusSel, renderShell);
 }
 
@@ -797,7 +807,7 @@ function onClick(ev) {
     location.replace(el.getAttribute("href"));
     return;
   }
-  if (el.dataset.hlang) { if (el.dataset.hlang !== app.lang) setLang(el.dataset.hlang); return; }
+  if (el.dataset.hlang) { if (el.dataset.hlang !== app.lang) setLang(el.dataset.hlang).catch((err) => console.error(err)); return; }
   if (el.dataset.uni) {
     if (!institutionsOf(app.base).some((i) => i.id === el.dataset.uni)) return;
     app.store.setUni(el.dataset.uni);
@@ -841,7 +851,7 @@ function onClick(ev) {
     if (SCENARIO_IDS.includes(el.dataset.scenario)) app.store.setScenario(el.dataset.scenario);
     refresh(el, `[data-scenario="${el.dataset.scenario}"]`);
   } else if (el.dataset.lang) {
-    setLang(el.dataset.lang, el, `[data-lang="${el.dataset.lang}"]`);
+    setLang(el.dataset.lang, el, `[data-lang="${el.dataset.lang}"]`).catch((err) => console.error(err));
   } else if (el.dataset.demo) {
     app.store.setDemo(el.dataset.demo === "on", el.dataset.demo === "on" ? demoEntries(app.config) : []);
     refresh(el, "[data-demo]", renderShell);

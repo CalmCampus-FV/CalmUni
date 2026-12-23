@@ -176,7 +176,7 @@ for (const run of runs) for (const [lang, L] of Object.entries(LANGS)) {
       const el = document.activeElement; if (!el || el === document.body) return true;
       let s = getComputedStyle(el);
       if (el.matches("input[type=radio]")) s = getComputedStyle(el.nextElementSibling);
-      return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2;
+      return s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) >= 2;
     });
     if (!ok) { fail(run.name, `no visible focus on tab stop ${i + 1}: ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80))}`); break; }
   }

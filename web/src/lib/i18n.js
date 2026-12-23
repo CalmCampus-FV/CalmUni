@@ -1,3 +1,9 @@
+/**
+ * The languages the app has strings for: one src/i18n/<lang>.json each (scripts/check.mjs fails
+ * if this list and that folder differ). Strings are only ever fetched for one of these.
+ */
+export const UI_LANGUAGES = Object.freeze(["en", "fr", "nl"]);
+
 /** Pick the text for `lang` from a {lang: text} object, falling back to any language. */
 export function loc(value, lang, fallbackLang) {
   if (value == null) return null;
