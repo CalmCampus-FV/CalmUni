@@ -1,31 +1,24 @@
 // End to end for the TUU concept page (published/tuu/): all six screens and every question,
 // in every language, at 320, 390, 768 and 1280 px, in Chromium and WebKit. Fails on a console
-// error, a request to another origin, sideways scrolling, stored data, an axe WCAG 2.1 A/AA
-// finding, a tab stop without a visible outline, or a wrong help link.
+// error, a Content-Security-Policy violation, a request to another origin, sideways scrolling,
+// stored data, an axe WCAG 2.1 A/AA finding, a tab stop without a visible outline, or a wrong
+// help link.
 //
 //   npm i --no-save playwright axe-core && npx playwright install webkit chromium
-//   npm run build:tuu && npm run e2e:tuu      (serves published/)
+//   npm run build:tuu && npm run e2e:tuu      (serves published/ with the vercel.json headers)
 //   E2E_URL=https://uni.calmcampus.app/tuu/ npm run e2e:tuu
 import { chromium, webkit } from "playwright";
-import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+import { serveWithHeaders, cspGuard } from "./headers.mjs";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
 let server, base = process.env.E2E_URL;
 if (!base) {
-  server = spawn("python3", ["-m", "http.server", "8094", "--bind", "127.0.0.1", "--directory", path.join(root, "../published")], { stdio: "ignore" });
-  process.on("exit", () => server.kill());
-  base = "http://127.0.0.1:8094/tuu/";
-  // Wait until the server answers (up to 10 s), not a fixed delay.
-  for (let i = 0; i < 100; i++) {
-    if (await fetch(base).then((r) => r.ok, () => false)) break;
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  // published/, with the security headers of vercel.json (the live Content-Security-Policy).
+  server = await serveWithHeaders();
+  base = `http://127.0.0.1:${server.address().port}/tuu/`;
 }
 const origin = new URL(base).origin;
 
@@ -78,6 +71,7 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
   for (const width of [320, 390, 768, 1280]) for (const [lang, L] of Object.entries(LANGS)) for (const sc of SCENARIOS) {
     const where = `${bname} ${width} ${lang} ${sc.name}`;
     const ctx = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 }, reducedMotion: "reduce" });
+    const cspCheck = await cspGuard(ctx, (m) => fail(where, m));
     const page = await ctx.newPage();
     page.on("console", (m) => { if (m.type() === "error") fail(where, `console: ${m.text()}`); });
     page.on("pageerror", (e) => fail(where, `page error ${e.message}`));
@@ -158,12 +152,13 @@ for (const [bname, engine] of [["chromium", chromium], ["webkit", webkit]]) {
         if (!ok) { fail(where, `no visible focus on tab stop ${i + 1}: ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80))}`); break; }
       }
     }
+    await cspCheck();
     await ctx.close();
   }
   await browser.close();
 }
 
-server?.kill();
+server?.close();
 console.log(`\n${checks} screen checks`);
 console.log(fails.length ? `${fails.length} failure(s)` : "all checks passed");
 process.exit(fails.length ? 1 : 0);

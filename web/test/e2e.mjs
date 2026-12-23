@@ -21,13 +21,19 @@ import { loc, translate, typography } from "../src/lib/i18n.js";
 import { levelFor, levelRanges } from "../src/lib/scoring.js";
 import { orderQuestions, signalsFor, weekSignals } from "../src/lib/signals.js";
 import { institutionsOf, institutionConfig, linkLanguage } from "../src/lib/config.js";
+import { securityHeaders, guardBrowserType } from "./headers.mjs";
 
 let pw;
 try { pw = await import("playwright"); } catch {
   console.error("Playwright is not installed. Run: npm i --no-save playwright && npx playwright install webkit chromium");
   process.exit(2);
 }
-const { webkit, chromium, devices } = pw;
+const { devices } = pw;
+// Every browser context fails the run on a Content-Security-Policy violation (headers.mjs):
+// a console message about the policy, or a securitypolicyviolation event (window.__csp).
+let current = "";
+const webkit = guardBrowserType(pw.webkit, (msg) => fails.push(`${current}: ${msg}`));
+const chromium = guardBrowserType(pw.chromium, (msg) => fails.push(`${current}: ${msg}`));
 // axe-core (accessibility rules), installed next to Playwright: npm i --no-save axe-core
 let axeSource = null;
 try { axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"); } catch { axeSource = null; }
@@ -68,13 +74,15 @@ const live = process.env.E2E_URL;
 const folder = uniId === "default" ? "" : `${uniId}/`;
 if (!live && !existsSync(path.join(dist, folder, "index.html"))) { console.error("Run npm run build first."); process.exit(2); }
 
+// The headers of vercel.json's "/(.*)" rule, so the browsers see the live Content-Security-Policy.
+const headers = securityHeaders();
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (p.endsWith("/")) p += "index.html";
   const f = path.join(dist, p);
   if (!f.startsWith(dist) || !existsSync(f) || statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { "Content-Type": types[path.extname(f)] ?? "application/octet-stream", "Cache-Control": "no-cache" });
+  res.writeHead(200, { ...headers, "Content-Type": types[path.extname(f)] ?? "application/octet-stream", "Cache-Control": "no-cache" });
   res.end(readFileSync(f));
 });
 if (!live) { server.listen(0); await new Promise((r) => server.once("listening", r)); }
@@ -945,6 +953,7 @@ const runs = [
 try {
   // E2E_ONLY=<part of a name> runs only the matching parts (while working on one).
   for (const [name, run] of runs.filter(([n]) => !process.env.E2E_ONLY || n.includes(process.env.E2E_ONLY))) {
+    current = name;
     try { await run(); } catch (e) { fails.push(`${name}: stopped: ${String(e.message ?? e).split("\n")[0]}`); }
   }
 } finally {
