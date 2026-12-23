@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { SIGNAL_IDS } from "../src/lib/signals.js";
+import { UI_LANGUAGES } from "../src/lib/i18n.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(path.join(root, p), "utf8"));
@@ -46,6 +47,9 @@ function lintVoice(text, lang, where) {
 const uiDir = path.join(root, "src/i18n");
 const uiLangs = readdirSync(uiDir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
 const ui = Object.fromEntries(uiLangs.map((l) => [l, flatten(read(`src/i18n/${l}.json`))]));
+// The app fetches strings only for a language in UI_LANGUAGES (src/lib/i18n.js): it must match src/i18n/.
+if ([...UI_LANGUAGES].sort((a, b) => a.localeCompare(b)).join(",") !== [...uiLangs].sort((a, b) => a.localeCompare(b)).join(","))
+  err("src/lib/i18n.js", `UI_LANGUAGES (${UI_LANGUAGES}) must list exactly the files in src/i18n/ (${uiLangs})`);
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b)).join(",");
 const baseKeys = Object.keys(ui.en);
 for (const lang of uiLangs) {
