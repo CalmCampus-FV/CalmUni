@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Published demo copies are complete and load nothing from third parties
         run: python3 scripts/check-published.py
 
@@ -23,6 +25,7 @@ jobs:
         with:
           # Full history, for SonarCloud's new-code period and blame.
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
